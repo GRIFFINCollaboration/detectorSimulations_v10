@@ -55,215 +55,185 @@ DetectionSystemDescant::DetectionSystemDescant(G4bool leadShield)
    // Saint Gobain data files, 6 points around the front face of the can, and 6 on the back
    // from Dan Brennan
 
-   fBlueDetector = {{
-		{{40.60 * mm, 61.10 * mm, 0.00 * mm}},
-      {{-34.70 * mm, 61.10 * mm, 0.00 * mm}},
-      {{-75.10 * mm, 0.00 * mm, 0.00 * mm}},
-      {{-34.70 * mm, -61.10 * mm, 0.00 * mm}},
-      {{40.60 * mm, -61.10 * mm, 0.00 * mm}},
-      {{76.30 * mm - fTrimBlueX, 0.00 * mm, 0.00 * mm}},
-      {{52.80 * mm, 79.40 * mm, -150.00 * mm}},
-      {{-45.10 * mm, 79.40 * mm, -150.00 * mm}},
-      {{-97.60 * mm, 0.00 * mm, -150.00 * mm}},
-      {{-45.10 * mm, -79.40 * mm, -150.00 * mm}},
-      {{52.80 * mm, -79.40 * mm, -150.00 * mm}},
-      {{99.20 * mm - fTrimBlueX, 0.00 * mm, -150.00 * mm}}
-	}};
+   fBlueDetector = {{{{40.60 * mm, 61.10 * mm, 0.00 * mm}},
+                     {{-34.70 * mm, 61.10 * mm, 0.00 * mm}},
+                     {{-75.10 * mm, 0.00 * mm, 0.00 * mm}},
+                     {{-34.70 * mm, -61.10 * mm, 0.00 * mm}},
+                     {{40.60 * mm, -61.10 * mm, 0.00 * mm}},
+                     {{76.30 * mm - fTrimBlueX, 0.00 * mm, 0.00 * mm}},
+                     {{52.80 * mm, 79.40 * mm, -150.00 * mm}},
+                     {{-45.10 * mm, 79.40 * mm, -150.00 * mm}},
+                     {{-97.60 * mm, 0.00 * mm, -150.00 * mm}},
+                     {{-45.10 * mm, -79.40 * mm, -150.00 * mm}},
+                     {{52.80 * mm, -79.40 * mm, -150.00 * mm}},
+                     {{99.20 * mm - fTrimBlueX, 0.00 * mm, -150.00 * mm}}}};
 
-   fGreenDetector = {{
-		{{31.90 * mm, 61.20 * mm - fTrimGreenY, 0.00 * mm}},
-      {{-31.90 * mm, 61.20 * mm - fTrimGreenY, 0.00 * mm}},
-      {{-71.50 * mm, 0.00 * mm, 0.00 * mm}},
-      {{-31.90 * mm, -55.30 * mm + fTrimGreenY, 0.00 * mm}},
-      {{31.90 * mm, -55.30 * mm + fTrimGreenY, 0.00 * mm}},
-      {{47.90 * mm, 36.60 * mm, 0.00 * mm}},
-      {{41.50 * mm, 79.60 * mm - fTrimGreenY, -150.00 * mm}},
-      {{-41.50 * mm, 79.60 * mm - fTrimGreenY, -150.00 * mm}},
-      {{-93.00 * mm, 0.00 * mm, -150.00 * mm}},
-      {{-41.50 * mm, -71.90 * mm + fTrimGreenY, -150.00 * mm}},
-      {{41.50 * mm, -71.90 * mm + fTrimGreenY, -150.00 * mm}},
-      {{62.30 * mm, 47.60 * mm, -150.00 * mm}}
-	}};
+   fGreenDetector = {{{{31.90 * mm, 61.20 * mm - fTrimGreenY, 0.00 * mm}},
+                      {{-31.90 * mm, 61.20 * mm - fTrimGreenY, 0.00 * mm}},
+                      {{-71.50 * mm, 0.00 * mm, 0.00 * mm}},
+                      {{-31.90 * mm, -55.30 * mm + fTrimGreenY, 0.00 * mm}},
+                      {{31.90 * mm, -55.30 * mm + fTrimGreenY, 0.00 * mm}},
+                      {{47.90 * mm, 36.60 * mm, 0.00 * mm}},
+                      {{41.50 * mm, 79.60 * mm - fTrimGreenY, -150.00 * mm}},
+                      {{-41.50 * mm, 79.60 * mm - fTrimGreenY, -150.00 * mm}},
+                      {{-93.00 * mm, 0.00 * mm, -150.00 * mm}},
+                      {{-41.50 * mm, -71.90 * mm + fTrimGreenY, -150.00 * mm}},
+                      {{41.50 * mm, -71.90 * mm + fTrimGreenY, -150.00 * mm}},
+                      {{62.30 * mm, 47.60 * mm, -150.00 * mm}}}};
 
-   fRedDetector = {{
-		{{28.80 * mm, 67.00 * mm, 0.00 * mm}},
-      {{-39.70 * mm, 64.10 * mm, 0.00 * mm}},
-      {{-78.30 * mm, 0.00 * mm, 0.00 * mm}},
-      {{-39.70 * mm, -64.10 * mm, 0.00 * mm}},
-      {{28.80 * mm, -67.00 * mm, 0.00 * mm}},
-      {{56.20 * mm, 0.00 * mm, 0.00 * mm}},
-      {{37.40 * mm, 87.10 * mm, -150.00 * mm}},
-      {{-51.60 * mm, 83.30 * mm, -150.00 * mm}},
-      {{-101.80 * mm, 0.00 * mm, -150.00 * mm}},
-      {{-51.60 * mm, -83.30 * mm, -150.00 * mm}},
-      {{37.40 * mm, -87.10 * mm, -150.00 * mm}},
-      {{73.10 * mm, 0.00 * mm, -150.00 * mm}}
-		}};
+   fRedDetector = {{{{28.80 * mm, 67.00 * mm, 0.00 * mm}},
+                    {{-39.70 * mm, 64.10 * mm, 0.00 * mm}},
+                    {{-78.30 * mm, 0.00 * mm, 0.00 * mm}},
+                    {{-39.70 * mm, -64.10 * mm, 0.00 * mm}},
+                    {{28.80 * mm, -67.00 * mm, 0.00 * mm}},
+                    {{56.20 * mm, 0.00 * mm, 0.00 * mm}},
+                    {{37.40 * mm, 87.10 * mm, -150.00 * mm}},
+                    {{-51.60 * mm, 83.30 * mm, -150.00 * mm}},
+                    {{-101.80 * mm, 0.00 * mm, -150.00 * mm}},
+                    {{-51.60 * mm, -83.30 * mm, -150.00 * mm}},
+                    {{37.40 * mm, -87.10 * mm, -150.00 * mm}},
+                    {{73.10 * mm, 0.00 * mm, -150.00 * mm}}}};
 
-   fWhiteDetector = {{
-		{{31.90 * mm, 61.20 * mm, 0.00 * mm}},
-      {{-31.90 * mm, 61.20 * mm, 0.00 * mm}},
-      {{-71.50 * mm, 0.00 * mm, 0.00 * mm}},
-      {{-31.90 * mm, -55.30 * mm, 0.00 * mm}},
-      {{31.90 * mm, -55.30 * mm, 0.00 * mm}},
-      {{71.50 * mm, 0.00 * mm, 0.00 * mm}},
-      {{41.50 * mm, 79.60 * mm, -150.00 * mm}},
-      {{-41.50 * mm, 79.60 * mm, -150.00 * mm}},
-      {{-93.00 * mm, 0.00 * mm, -150.00 * mm}},
-      {{-41.50 * mm, -71.90 * mm, -150.00 * mm}},
-      {{41.50 * mm, -71.90 * mm, -150.00 * mm}},
-      {{93.00 * mm, 0.00 * mm, -150.00 * mm}}
-		}};
+   fWhiteDetector = {{{{31.90 * mm, 61.20 * mm, 0.00 * mm}},
+                      {{-31.90 * mm, 61.20 * mm, 0.00 * mm}},
+                      {{-71.50 * mm, 0.00 * mm, 0.00 * mm}},
+                      {{-31.90 * mm, -55.30 * mm, 0.00 * mm}},
+                      {{31.90 * mm, -55.30 * mm, 0.00 * mm}},
+                      {{71.50 * mm, 0.00 * mm, 0.00 * mm}},
+                      {{41.50 * mm, 79.60 * mm, -150.00 * mm}},
+                      {{-41.50 * mm, 79.60 * mm, -150.00 * mm}},
+                      {{-93.00 * mm, 0.00 * mm, -150.00 * mm}},
+                      {{-41.50 * mm, -71.90 * mm, -150.00 * mm}},
+                      {{41.50 * mm, -71.90 * mm, -150.00 * mm}},
+                      {{93.00 * mm, 0.00 * mm, -150.00 * mm}}}};
 
-   fYellowDetector = {{
-		{{31.90 * mm, 61.20 * mm - fTrimYellowY, 0.00 * mm}},
-      {{-31.90 * mm, 61.20 * mm - fTrimYellowY, 0.00 * mm}},
-      {{-47.90 * mm, 36.60 * mm, 0.00 * mm}},
-      {{-31.90 * mm, -55.30 * mm + fTrimYellowY, 0.00 * mm}},
-      {{31.90 * mm, -55.30 * mm + fTrimYellowY, 0.00 * mm}},
-      {{71.50 * mm, 0.00 * mm, 0.00 * mm}},
-      {{41.50 * mm, 79.60 * mm - fTrimYellowY, -150.00 * mm}},
-      {{-41.50 * mm, 79.60 * mm - fTrimYellowY, -150.00 * mm}},
-      {{-62.30 * mm, 47.60 * mm, -150.00 * mm}},
-      {{-41.50 * mm, -71.90 * mm + fTrimYellowY, -150.00 * mm}},
-      {{41.50 * mm, -71.90 * mm + fTrimYellowY, -150.00 * mm}},
-      {{93.00 * mm, 0.00 * mm, -150.00 * mm}}
-		}};
+   fYellowDetector = {{{{31.90 * mm, 61.20 * mm - fTrimYellowY, 0.00 * mm}},
+                       {{-31.90 * mm, 61.20 * mm - fTrimYellowY, 0.00 * mm}},
+                       {{-47.90 * mm, 36.60 * mm, 0.00 * mm}},
+                       {{-31.90 * mm, -55.30 * mm + fTrimYellowY, 0.00 * mm}},
+                       {{31.90 * mm, -55.30 * mm + fTrimYellowY, 0.00 * mm}},
+                       {{71.50 * mm, 0.00 * mm, 0.00 * mm}},
+                       {{41.50 * mm, 79.60 * mm - fTrimYellowY, -150.00 * mm}},
+                       {{-41.50 * mm, 79.60 * mm - fTrimYellowY, -150.00 * mm}},
+                       {{-62.30 * mm, 47.60 * mm, -150.00 * mm}},
+                       {{-41.50 * mm, -71.90 * mm + fTrimYellowY, -150.00 * mm}},
+                       {{41.50 * mm, -71.90 * mm + fTrimYellowY, -150.00 * mm}},
+                       {{93.00 * mm, 0.00 * mm, -150.00 * mm}}}};
 
    // These are the angles of the cuts for each of the 6 sides of the detectors
    // These were worked out by hand.
-   fBluePhi = {{
-      (90.0 * deg),
-      (180.0 * deg - (33.4731 * deg)),
-      -1.0 * (180.0 * deg - (33.4731 * deg)),
-      -1.0 * (90.0 * deg),
-      -1.0 * (30.2972 * deg),
-      (30.2972 * deg)
-	}};
+   fBluePhi = {{(90.0 * deg),
+                (180.0 * deg - (33.4731 * deg)),
+                -1.0 * (180.0 * deg - (33.4731 * deg)),
+                -1.0 * (90.0 * deg),
+                -1.0 * (30.2972 * deg),
+                (30.2972 * deg)}};
 
-   fGreenPhi = {{
-      (90.0 * deg),
-      (180.0 * deg - (32.9052 * deg)),
-      -1.0 * (180.0 * deg - (35.6062 * deg)),
-      -1.0 * (90.0 * deg),
-      -1.0 * (9.8763 * deg),
-      (33.0402 * deg)
-	}};
+   fGreenPhi = {{(90.0 * deg),
+                 (180.0 * deg - (32.9052 * deg)),
+                 -1.0 * (180.0 * deg - (35.6062 * deg)),
+                 -1.0 * (90.0 * deg),
+                 -1.0 * (9.8763 * deg),
+                 (33.0402 * deg)}};
 
-   fRedPhi = {{
-      (90.0 * deg + 2.4242 * deg),
-      (180.0 * deg - (31.0557 * deg)),
-      -1.0 * (180.0 * deg - (31.0557 * deg)),
-      -1.0 * (90.0 * deg + 2.4242 * deg),
-      -1.0 * (22.2424 * deg),
-      (22.2424 * deg)
-	}};
+   fRedPhi = {{(90.0 * deg + 2.4242 * deg),
+               (180.0 * deg - (31.0557 * deg)),
+               -1.0 * (180.0 * deg - (31.0557 * deg)),
+               -1.0 * (90.0 * deg + 2.4242 * deg),
+               -1.0 * (22.2424 * deg),
+               (22.2424 * deg)}};
 
-   fWhitePhi = {{
-      (90.0 * deg),
-      (180.0 * deg - (32.9052 * deg)),
-      -1.0 * (180.0 * deg - (35.6062 * deg)),
-      -1.0 * (90.0 * deg),
-      -1.0 * (35.6062 * deg),
-      (32.9052 * deg)
-	}};
+   fWhitePhi = {{(90.0 * deg),
+                 (180.0 * deg - (32.9052 * deg)),
+                 -1.0 * (180.0 * deg - (35.6062 * deg)),
+                 -1.0 * (90.0 * deg),
+                 -1.0 * (35.6062 * deg),
+                 (32.9052 * deg)}};
 
-   fYellowPhi = {{
-      (90.0 * deg),
-      (180.0 * deg - (33.0402 * deg)),
-      -1.0 * (180.0 * deg - (9.8763 * deg)),
-      -1.0 * (90.0 * deg),
-      -1.0 * (35.6062 * deg),
-      1.0 * (32.9052 * deg)
-	}};
+   fYellowPhi = {{(90.0 * deg),
+                  (180.0 * deg - (33.0402 * deg)),
+                  -1.0 * (180.0 * deg - (9.8763 * deg)),
+                  -1.0 * (90.0 * deg),
+                  -1.0 * (35.6062 * deg),
+                  1.0 * (32.9052 * deg)}};
 
    // The Euler angles from James' MSc thesis which gives us the detector positions
    // Some of the angles for the green and yellow detectors are wrong in James' thesis,
    // note the +180 on a few angles.
-   fBlueAlphaBetaGamma = {{
-		{{-22.39 * deg, -33.76 * deg, -71.19 * deg}},
-      {{-49.61 * deg, -33.76 * deg, 71.19 * deg}},
-      {{-36.00 * deg, -46.06 * deg, 180.00 * deg}},
-      {{85.61 * deg, 33.76 * deg, 108.81 * deg}},
-      {{58.39 * deg, 33.76 * deg, 251.19 * deg}},
-      {{72.00 * deg, 46.06 * deg, 360.00 * deg}},
-      {{13.61 * deg, 33.76 * deg, 108.81 * deg}},
-      {{-13.61 * deg, 33.76 * deg, 251.19 * deg}},
-      {{0.00 * deg, 46.06 * deg, 360.00 * deg}},
-      {{-58.39 * deg, 33.76 * deg, 108.81 * deg}},
-      {{-85.61 * deg, 33.76 * deg, 251.19 * deg}},
-      {{-72.00 * deg, 46.06 * deg, 360.00 * deg}},
-      {{49.61 * deg, -33.76 * deg, -71.19 * deg}},
-      {{22.39 * deg, -33.76 * deg, 71.19 * deg}},
-      {{36.00 * deg, -46.06 * deg, 180.00 * deg}}
-	}};
+   fBlueAlphaBetaGamma = {{{{-22.39 * deg, -33.76 * deg, -71.19 * deg}},
+                           {{-49.61 * deg, -33.76 * deg, 71.19 * deg}},
+                           {{-36.00 * deg, -46.06 * deg, 180.00 * deg}},
+                           {{85.61 * deg, 33.76 * deg, 108.81 * deg}},
+                           {{58.39 * deg, 33.76 * deg, 251.19 * deg}},
+                           {{72.00 * deg, 46.06 * deg, 360.00 * deg}},
+                           {{13.61 * deg, 33.76 * deg, 108.81 * deg}},
+                           {{-13.61 * deg, 33.76 * deg, 251.19 * deg}},
+                           {{0.00 * deg, 46.06 * deg, 360.00 * deg}},
+                           {{-58.39 * deg, 33.76 * deg, 108.81 * deg}},
+                           {{-85.61 * deg, 33.76 * deg, 251.19 * deg}},
+                           {{-72.00 * deg, 46.06 * deg, 360.00 * deg}},
+                           {{49.61 * deg, -33.76 * deg, -71.19 * deg}},
+                           {{22.39 * deg, -33.76 * deg, 71.19 * deg}},
+                           {{36.00 * deg, -46.06 * deg, 180.00 * deg}}}};
 
-   fGreenAlphaBetaGamma = {{
-		{{-12.45 * deg, -60.47 * deg, -12.45 * deg}},
-      {{-27.73 * deg, -58.55 * deg, -4.54 * deg}},
-      {{-84.45 * deg, -60.47 * deg, -12.45 * deg}},
-      {{80.27 * deg, 58.55 * deg, (-4.54 + 180) * deg}},
-      {{23.55 * deg, 60.47 * deg, 167.55 * deg}},
-      {{8.27 * deg, 58.55 * deg, 175.46 * deg}},
-      {{-48.45 * deg, 60.47 * deg, 167.55 * deg}},
-      {{-63.73 * deg, 58.55 * deg, 175.46 * deg}},
-      {{59.55 * deg, -60.47 * deg, -12.45 * deg}},
-      {{44.27 * deg, -58.55 * deg, -4.54 * deg}}
-	}};
+   fGreenAlphaBetaGamma = {{{{-12.45 * deg, -60.47 * deg, -12.45 * deg}},
+                            {{-27.73 * deg, -58.55 * deg, -4.54 * deg}},
+                            {{-84.45 * deg, -60.47 * deg, -12.45 * deg}},
+                            {{80.27 * deg, 58.55 * deg, (-4.54 + 180) * deg}},
+                            {{23.55 * deg, 60.47 * deg, 167.55 * deg}},
+                            {{8.27 * deg, 58.55 * deg, 175.46 * deg}},
+                            {{-48.45 * deg, 60.47 * deg, 167.55 * deg}},
+                            {{-63.73 * deg, 58.55 * deg, 175.46 * deg}},
+                            {{59.55 * deg, -60.47 * deg, -12.45 * deg}},
+                            {{44.27 * deg, -58.55 * deg, -4.54 * deg}}}};
 
-   fRedAlphaBetaGamma = {{
-		{{-36.00 * deg, -20.39 * deg, 180.00 * deg}},
-      {{-16.04 * deg, -47.84 * deg, 45.10 * deg}},
-      {{-55.96 * deg, -47.84 * deg, 314.90 * deg}},
-      {{72.00 * deg, 20.39 * deg, 0.00 * deg}},
-      {{-88.04 * deg, -47.84 * deg, 45.10 * deg}},
-      {{52.04 * deg, 47.84 * deg, 134.90 * deg}},
-      {{0.00 * deg, 20.39 * deg, 0.00 * deg}},
-      {{19.96 * deg, 47.84 * deg, 225.10 * deg}},
-      {{-19.96 * deg, 47.84 * deg, 134.90 * deg}},
-      {{-72.00 * deg, 20.39 * deg, 0.00 * deg}},
-      {{-52.04 * deg, 47.84 * deg, 225.10 * deg}},
-      {{88.04 * deg, -47.84 * deg, 314.90 * deg}},
-      {{36.00 * deg, -20.39 * deg, 180.00 * deg}},
-      {{55.96 * deg, -47.84 * deg, 45.10 * deg}},
-      {{16.04 * deg, -47.84 * deg, 314.90 * deg}}
-	}};
+   fRedAlphaBetaGamma = {{{{-36.00 * deg, -20.39 * deg, 180.00 * deg}},
+                          {{-16.04 * deg, -47.84 * deg, 45.10 * deg}},
+                          {{-55.96 * deg, -47.84 * deg, 314.90 * deg}},
+                          {{72.00 * deg, 20.39 * deg, 0.00 * deg}},
+                          {{-88.04 * deg, -47.84 * deg, 45.10 * deg}},
+                          {{52.04 * deg, 47.84 * deg, 134.90 * deg}},
+                          {{0.00 * deg, 20.39 * deg, 0.00 * deg}},
+                          {{19.96 * deg, 47.84 * deg, 225.10 * deg}},
+                          {{-19.96 * deg, 47.84 * deg, 134.90 * deg}},
+                          {{-72.00 * deg, 20.39 * deg, 0.00 * deg}},
+                          {{-52.04 * deg, 47.84 * deg, 225.10 * deg}},
+                          {{88.04 * deg, -47.84 * deg, 314.90 * deg}},
+                          {{36.00 * deg, -20.39 * deg, 180.00 * deg}},
+                          {{55.96 * deg, -47.84 * deg, 45.10 * deg}},
+                          {{16.04 * deg, -47.84 * deg, 314.90 * deg}}}};
 
-   fWhiteAlphaBetaGamma = {{
-		{{0.00 * deg, -11.37 * deg, 90.00 * deg}},
-      {{0.00 * deg, -24.67 * deg, 90.00 * deg}},
-      {{0.00 * deg, -38.76 * deg, -90.00 * deg}},
-      {{0.00 * deg, -52.06 * deg, -90.00 * deg}},
-      {{-72.00 * deg, -11.37 * deg, 90.00 * deg}},
-      {{-72.00 * deg, -24.67 * deg, 90.00 * deg}},
-      {{-72.00 * deg, -38.76 * deg, -90.00 * deg}},
-      {{-72.00 * deg, -52.06 * deg, -90.00 * deg}},
-      {{36.00 * deg, 11.37 * deg, 270.00 * deg}},
-      {{36.00 * deg, 24.67 * deg, 270.00 * deg}},
-      {{36.00 * deg, 38.76 * deg, 90.00 * deg}},
-      {{36.00 * deg, 52.06 * deg, 90.00 * deg}},
-      {{-36.00 * deg, 11.37 * deg, 270.00 * deg}},
-      {{-36.00 * deg, 24.67 * deg, 270.00 * deg}},
-      {{-36.00 * deg, 38.76 * deg, 90.00 * deg}},
-      {{-36.00 * deg, 52.06 * deg, 90.00 * deg}},
-      {{72.00 * deg, -11.37 * deg, 90.00 * deg}},
-      {{72.00 * deg, -24.67 * deg, 90.00 * deg}},
-      {{72.00 * deg, -38.76 * deg, -90.00 * deg}},
-      {{72.00 * deg, -52.06 * deg, -90.00 * deg}}
-	}};
+   fWhiteAlphaBetaGamma = {{{{0.00 * deg, -11.37 * deg, 90.00 * deg}},
+                            {{0.00 * deg, -24.67 * deg, 90.00 * deg}},
+                            {{0.00 * deg, -38.76 * deg, -90.00 * deg}},
+                            {{0.00 * deg, -52.06 * deg, -90.00 * deg}},
+                            {{-72.00 * deg, -11.37 * deg, 90.00 * deg}},
+                            {{-72.00 * deg, -24.67 * deg, 90.00 * deg}},
+                            {{-72.00 * deg, -38.76 * deg, -90.00 * deg}},
+                            {{-72.00 * deg, -52.06 * deg, -90.00 * deg}},
+                            {{36.00 * deg, 11.37 * deg, 270.00 * deg}},
+                            {{36.00 * deg, 24.67 * deg, 270.00 * deg}},
+                            {{36.00 * deg, 38.76 * deg, 90.00 * deg}},
+                            {{36.00 * deg, 52.06 * deg, 90.00 * deg}},
+                            {{-36.00 * deg, 11.37 * deg, 270.00 * deg}},
+                            {{-36.00 * deg, 24.67 * deg, 270.00 * deg}},
+                            {{-36.00 * deg, 38.76 * deg, 90.00 * deg}},
+                            {{-36.00 * deg, 52.06 * deg, 90.00 * deg}},
+                            {{72.00 * deg, -11.37 * deg, 90.00 * deg}},
+                            {{72.00 * deg, -24.67 * deg, 90.00 * deg}},
+                            {{72.00 * deg, -38.76 * deg, -90.00 * deg}},
+                            {{72.00 * deg, -52.06 * deg, -90.00 * deg}}}};
 
-   fYellowAlphaBetaGamma = {{
-		{{-44.27 * deg, -58.55 * deg, (4.54 + 180) * deg}},
-      {{-59.55 * deg, -60.47 * deg, 192.45 * deg}},
-      {{63.73 * deg, 58.55 * deg, 4.54 * deg}},
-      {{48.45 * deg, 60.47 * deg, (192.45 + 180) * deg}},
-      {{-8.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
-      {{-23.55 * deg, 60.47 * deg, 372.45 * deg}},
-      {{-80.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
-      {{84.45 * deg, -60.47 * deg, (372.45 + 180) * deg}},
-      {{27.73 * deg, -58.55 * deg, (4.54 + 180) * deg}},
-      {{12.45 * deg, -60.47 * deg, 192.45 * deg}}
-	}};
+   fYellowAlphaBetaGamma = {{{{-44.27 * deg, -58.55 * deg, (4.54 + 180) * deg}},
+                             {{-59.55 * deg, -60.47 * deg, 192.45 * deg}},
+                             {{63.73 * deg, 58.55 * deg, 4.54 * deg}},
+                             {{48.45 * deg, 60.47 * deg, (192.45 + 180) * deg}},
+                             {{-8.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
+                             {{-23.55 * deg, 60.47 * deg, 372.45 * deg}},
+                             {{-80.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
+                             {{84.45 * deg, -60.47 * deg, (372.45 + 180) * deg}},
+                             {{27.73 * deg, -58.55 * deg, (4.54 + 180) * deg}},
+                             {{12.45 * deg, -60.47 * deg, 192.45 * deg}}}};
 
    fBlueColour    = G4Colour(0.0 / 255.0, 0.0 / 255.0, 255.0 / 255.0);
    fGreenColour   = G4Colour(0.0 / 255.0, 255.0 / 255.0, 0.0 / 255.0);
@@ -1226,19 +1196,19 @@ G4int DetectionSystemDescant::BuildCanVolume()
    G4SubtractionSolid* blueVolume1     = CanVolume(false, fCanLength + fCanBackThickness, fBlueDetector, fBluePhi);
    G4SubtractionSolid* blueVolume1_cut = CanVolume(true, fCanLength - fCanThickness, fBlueDetector, fBluePhi);
 
-   G4ThreeVector moveCut                         = G4ThreeVector(0.0 * mm, 0.0 * mm, (fCanBackThickness) / 2.0 - (fCanThickness) / 2.0);
-   auto* rotateCut                       = new G4RotationMatrix;
-   auto* blueVolume2 = new G4SubtractionSolid("blueVolume2", blueVolume1, blueVolume1_cut, rotateCut, moveCut);
+   G4ThreeVector moveCut     = G4ThreeVector(0.0 * mm, 0.0 * mm, (fCanBackThickness) / 2.0 - (fCanThickness) / 2.0);
+   auto*         rotateCut   = new G4RotationMatrix;
+   auto*         blueVolume2 = new G4SubtractionSolid("blueVolume2", blueVolume1, blueVolume1_cut, rotateCut, moveCut);
 
-   moveCut                         = G4ThreeVector(fBluePMTOffsetX, 0.0, -1.0 * (fCanLength));
-   rotateCut                       = new G4RotationMatrix;
+   moveCut           = G4ThreeVector(fBluePMTOffsetX, 0.0, -1.0 * (fCanLength));
+   rotateCut         = new G4RotationMatrix;
    auto* blueVolume3 = new G4SubtractionSolid("blueVolume3", blueVolume2, windowCut5inch, rotateCut, moveCut);
 
    // Define rotation and movement objects
    G4ThreeVector direction = G4ThreeVector(0, 0, 1);
-   G4double zPosition = -1.0 * (fCanLength + fCanBackThickness) / 2.0;
+   G4double      zPosition = -1.0 * (fCanLength + fCanBackThickness) / 2.0;
    G4ThreeVector move      = zPosition * direction;
-   auto* rotate    = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    // logical volume blue
    if(fBlueVolumeLog == nullptr) {
@@ -1274,7 +1244,7 @@ G4int DetectionSystemDescant::BuildCanVolume()
 
    if(fIncludeLead) {
       fAssemblyBlue->AddPlacedVolume(fBlueLeadVolumeLog, move, rotate);
-	}
+   }
 
    // GREEN
    // Set visualization attributes
@@ -1335,7 +1305,7 @@ G4int DetectionSystemDescant::BuildCanVolume()
 
    if(fIncludeLead) {
       fAssemblyGreen->AddPlacedVolume(fGreenLeadVolumeLog, move, rotate);
-	}
+   }
 
    // RED
    // Set visualization attributes
@@ -1395,7 +1365,7 @@ G4int DetectionSystemDescant::BuildCanVolume()
 
    if(fIncludeLead) {
       fAssemblyRed->AddPlacedVolume(fRedLeadVolumeLog, move, rotate);
-	}
+   }
 
    // WHITE
    // Set visualization attributes
@@ -1456,7 +1426,7 @@ G4int DetectionSystemDescant::BuildCanVolume()
 
    if(fIncludeLead) {
       fAssemblyWhite->AddPlacedVolume(fWhiteLeadVolumeLog, move, rotate);
-	}
+   }
 
    // YELLOW
    // Set visualization attributes
@@ -1517,7 +1487,7 @@ G4int DetectionSystemDescant::BuildCanVolume()
 
    if(fIncludeLead) {
       fAssemblyYellow->AddPlacedVolume(fYellowLeadVolumeLog, move, rotate);
-	}
+   }
 
    return 1;
 }
@@ -1539,7 +1509,7 @@ G4int DetectionSystemDescant::BuildDetectorVolume()
 
    // Define rotation and movement objects
    G4ThreeVector direction = G4ThreeVector(0, 0, 1);
-   G4double zPosition = -1.0 * (fCanLength + fCanThickness) / 2.0;
+   G4double      zPosition = -1.0 * (fCanLength + fCanThickness) / 2.0;
    G4ThreeVector move      = zPosition * direction;
 
    auto* rotate = new G4RotationMatrix;
@@ -1666,8 +1636,8 @@ G4SubtractionSolid* DetectionSystemDescant::CanVolume(G4bool insideVol, G4double
 
    auto* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
-   G4ThreeVector     moveCut   = G4ThreeVector(0, outerRadius, 1.0 * volumeLength / 2.0);
-   auto* rotateCut = new G4RotationMatrix;
+   G4ThreeVector moveCut   = G4ThreeVector(0, outerRadius, 1.0 * volumeLength / 2.0);
+   auto*         rotateCut = new G4RotationMatrix;
 
    // snip snip
    auto* canVolumeCut1 = new G4SubtractionSolid("canVolumeCut1", canVolume, cutPlate, rotateCut, moveCut);
@@ -1754,13 +1724,13 @@ G4SubtractionSolid* DetectionSystemDescant::CutVolumeOnFourPoints(G4int idx, G4b
 
    if(insideVol) {
       moveZCut = 1.0 * (volumeLength / 2.0 + maxZ - (((fCanThickness) / (sin(theta))) - fCanThickness));
-	} else {
+   } else {
       moveZCut = 1.0 * (volumeLength / 2.0 + maxZ);
-	}
+   }
 
    if(volumeLength == fLeadShieldThickness) {   // this is the lead shield, push it a bit closer so the tapers match up
       moveZCut = moveZCut - volumeLength;
-	}
+   }
 
    auto* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 

@@ -110,7 +110,7 @@ private:
    G4double fTeflonAnnulusBotDist;
 
    // detector placement and orientation scalars
-	std::array<G4double, 5> fPacesPlacementDistance;
+   std::array<G4double, 5> fPacesPlacementDistance;
    std::array<G4double, 5> fPacesPlacementTheta;
    std::array<G4double, 5> fPacesPlacementPhi;
    std::array<G4double, 5> fPacesOrientationTheta;

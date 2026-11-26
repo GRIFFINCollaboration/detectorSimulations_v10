@@ -121,7 +121,7 @@ void PhysListHadron::ConstructProcess()
    theTheoModel->SetMaxEnergy(100 * TeV);
 
    G4VLongitudinalStringDecay* theFragmentation = new G4QGSMFragmentation;
-   auto*       theStringDecay =
+   auto*                       theStringDecay =
       new G4ExcitedStringDecay(theFragmentation);
    theStringModel->SetFragmentationModel(theStringDecay);
 
@@ -168,9 +168,9 @@ void PhysListHadron::ConstructProcess()
    pManager = G4Neutron::Neutron()->GetProcessManager();
    // add process
    // elastic scattering
-   fTheNeutronElasticProcess             = new G4HadronElasticProcess();
-   auto*    theElasticModel1  = new G4HadronElastic;
-   auto* theElasticNeutron = new G4NeutronHPElastic;
+   fTheNeutronElasticProcess = new G4HadronElasticProcess();
+   auto* theElasticModel1    = new G4HadronElastic;
+   auto* theElasticNeutron   = new G4NeutronHPElastic;
    fTheNeutronElasticProcess->RegisterMe(theElasticModel1);
    theElasticModel1->SetMinEnergy(19. * MeV);
    fTheNeutronElasticProcess->RegisterMe(theElasticNeutron);
@@ -200,13 +200,13 @@ void PhysListHadron::ConstructProcess()
    pManager->AddDiscreteProcess(fTheNeutronInelastic);
 
    // fission
-   fTheFissionProcess          = new G4NeutronFissionProcess;
+   fTheFissionProcess    = new G4NeutronFissionProcess;
    auto* theFissionModel = new G4LFission;
    fTheFissionProcess->RegisterMe(theFissionModel);
    pManager->AddDiscreteProcess(fTheFissionProcess);
 
    //capture
-   fTheCaptureProcess                   = new G4NeutronCaptureProcess;
+   fTheCaptureProcess    = new G4NeutronCaptureProcess;
    auto* theCaptureModel = new G4NeutronRadCapture;
    theCaptureModel->SetMinEnergy(19. * MeV);
    fTheCaptureProcess->RegisterMe(theCaptureModel);

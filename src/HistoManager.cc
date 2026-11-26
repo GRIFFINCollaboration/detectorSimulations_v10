@@ -39,7 +39,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 HistoManager::HistoManager(DetectorConstruction* detectorConstruction)
-	: fDetectorConstruction(detectorConstruction), fMessenger(new HistoMessenger(this))
+   : fDetectorConstruction(detectorConstruction), fMessenger(new HistoMessenger(this))
 {
    for(G4int k = 0; k < MAXNTCOL; k++) {
       //        fNtColId[k] = 0;

@@ -128,11 +128,11 @@ private:
 
    G4UIcmdWith3Vector* fAddDetectionSystemTestcanCmd{nullptr};
 
-   G4UIcmdWithAnInteger* fAddDetectionSystemSceptarCmd{nullptr};
-   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinForwardCmd{nullptr};
-   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinForwardDetectorCmd{nullptr};
-   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinBackCmd{nullptr};
-   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinBackDetectorCmd{nullptr};
+   G4UIcmdWithAnInteger*    fAddDetectionSystemSceptarCmd{nullptr};
+   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinForwardCmd{nullptr};
+   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinForwardDetectorCmd{nullptr};
+   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinBackCmd{nullptr};
+   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinBackDetectorCmd{nullptr};
    G4UIcmdWithoutParameter* fAddDetectionSystemSpiceCmd{nullptr};
    G4UIcmdWithAString*      fAddDetectionSystemTrificCmd{nullptr};
    G4UIcmdWithAString*      fAddMagnetSystemSpiceCmd{nullptr};

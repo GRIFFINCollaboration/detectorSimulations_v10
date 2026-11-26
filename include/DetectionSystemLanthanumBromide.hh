@@ -117,8 +117,8 @@ private:
    G4double fCanFrontLidThickness;
    G4double fCanBackLidThickness;
 
-   G4double fDetectorLengthZ;
-	std::array<std::array<G4double, 5>, 8> fDetectorAngles;
+   G4double                               fDetectorLengthZ;
+   std::array<std::array<G4double, 5>, 8> fDetectorAngles;
 
    G4double fSetRadialPos;
 

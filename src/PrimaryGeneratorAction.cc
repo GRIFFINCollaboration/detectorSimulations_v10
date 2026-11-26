@@ -103,12 +103,12 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       // We need to figure out how atoms of La are in our simulation.
       // Of the total number of La atoms, 0.08881(71)% are 139La and are radioative.
       // Calculated activity = 146.82908820569 Bq
-      G4int    detnumber = 0;
+      G4int detnumber = 0;
 
       // Choose random detector
       // this is done in a weird way, why not just use numberOfDecayingLaBrDetectors*G4UniformRand() and cast it to a integer?
-      G4double prob               = 1.0 / fNumberOfDecayingLaBrDetectors;
-      G4double sumProb            = 0.0;
+      G4double prob      = 1.0 / fNumberOfDecayingLaBrDetectors;
+      G4double sumProb   = 0.0;
       G4double randomDet = G4UniformRand();
       for(G4int j = 0; j < fNumberOfDecayingLaBrDetectors; j++) {   // get the number of particles in decay and loop over them
          sumProb = sumProb + prob;
@@ -120,9 +120,9 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
       // Choose energy
       // 33.6% Beta Decay 788.742 keV Gamma-ray and 66.4% EC Decay 1435.795 keV Gamma-Ray
-      prob    = 0.336;
-      sumProb = 0;
-      G4double thisEnergy = 0.;
+      prob                  = 0.336;
+      sumProb               = 0;
+      G4double thisEnergy   = 0.;
       G4double randomEnergy = G4UniformRand();
 
       if(randomEnergy <= prob) {
@@ -226,8 +226,11 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
             G4double cmin     = cos(fAngleMinInit);
             G4double cmax     = cos(fAngleInit);
             G4double CosTheta = G4UniformRand() * abs(cmax - cmin);
-            if(cmin < cmax) { CosTheta += cmin;
-				} else { CosTheta += cmax; }
+            if(cmin < cmax) {
+               CosTheta += cmin;
+            } else {
+               CosTheta += cmax;
+            }
 
             // 	      G4cout<<asin(SinTheta)<<G4endl;
             G4double SinTheta = sqrt(1. - pow(CosTheta, 2.0));
@@ -342,7 +345,7 @@ void PrimaryGeneratorAction::LaBrinit()
 void PrimaryGeneratorAction::SetKentuckyEnergy(G4double val)
 {
    if(fVerbosityLevel > 0) {
-      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
    if(fKentucky == nullptr) {
       fKentucky = new Kentucky(fMinimumPhi, fMaximumPhi, fMinimumTheta, fMaximumTheta);
@@ -350,14 +353,14 @@ void PrimaryGeneratorAction::SetKentuckyEnergy(G4double val)
    fKentucky->Energy(val);
    fKentucky->VerbosityLevel(fVerbosityLevel);
    if(fVerbosityLevel > 0) {
-      G4cout << __PRETTY_FUNCTION__ << ": set energy to " << val << ", verbosity to " << fVerbosityLevel << ", fKentucky is now " << fKentucky << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cout << __PRETTY_FUNCTION__ << ": set energy to " << val << ", verbosity to " << fVerbosityLevel << ", fKentucky is now " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
 }
 
 void PrimaryGeneratorAction::SetKentuckyReaction(G4String reaction)
 {
    if(fVerbosityLevel > 0) {
-      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
    if(fKentucky == nullptr) {
       fKentucky = new Kentucky(fMinimumPhi, fMaximumPhi, fMinimumTheta, fMaximumTheta);
@@ -405,7 +408,7 @@ void PrimaryGeneratorAction::SetMaximumTheta(G4double val)
 void PrimaryGeneratorAction::GenerateKentuckyPrimaries(G4Event* anEvent)
 {
    if(fVerbosityLevel > 1) {
-      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
    // we always use neutrons
    fParticleGun->SetParticleDefinition(G4ParticleTable::GetParticleTable()->FindParticle("neutron"));
@@ -428,7 +431,7 @@ void PrimaryGeneratorAction::GenerateKentuckyPrimaries(G4Event* anEvent)
 
    if(fHistoManager->RecordGun()) {
       if(fVerbosityLevel > 0) {
-         G4cout << __PRETTY_FUNCTION__ << ": setting beam parameters " << fParticleGun->GetParticleEnergy() << ", " << fParticleGun->GetParticleMomentumDirection().theta() << ", " << fParticleGun->GetParticleMomentumDirection().phi() << ", " << position.x() << ", " << position.y() << ", " << position.z() << ", from " << rho << ", " << theta << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+         G4cout << __PRETTY_FUNCTION__ << ": setting beam parameters " << fParticleGun->GetParticleEnergy() << ", " << fParticleGun->GetParticleMomentumDirection().theta() << ", " << fParticleGun->GetParticleMomentumDirection().phi() << ", " << position.x() << ", " << position.y() << ", " << position.z() << ", from " << rho << ", " << theta << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       }
       fHistoManager->BeamEnergy(fParticleGun->GetParticleEnergy());
       fHistoManager->BeamTheta(fParticleGun->GetParticleMomentumDirection().theta());

@@ -57,14 +57,14 @@ private:
    //------------------------------------------------//
    // logical and physical volumes
    //------------------------------------------------//
-   G4AssemblyVolume* fAssembly{nullptr};
-	std::array<G4AssemblyVolume*, 24> fAssemblyS3Ring;
+   G4AssemblyVolume*                 fAssembly{nullptr};
+   std::array<G4AssemblyVolume*, 24> fAssemblyS3Ring;
 
    G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi);
 
-   G4LogicalVolume* fS3InnerGuardRingLog{nullptr};
-   G4LogicalVolume* fS3OuterGuardRingLog{nullptr};
-	std::array<G4LogicalVolume*, 24> fSiDetS3RingLog;
+   G4LogicalVolume*                 fS3InnerGuardRingLog{nullptr};
+   G4LogicalVolume*                 fS3OuterGuardRingLog{nullptr};
+   std::array<G4LogicalVolume*, 24> fSiDetS3RingLog;
 
    //--------------------------------------------------------//
    // SPICE physical properties

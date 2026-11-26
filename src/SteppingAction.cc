@@ -75,9 +75,9 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
    const G4VProcess* process = aStep->GetPostStepPoint()->GetProcessDefinedStep();
    G4int             targetZ = -1;
    if(process != nullptr && process->GetProcessType() == fHadronic) {
-      auto* hadrProcess = const_cast<G4HadronicProcess*>(static_cast<const G4HadronicProcess*>(process)); // NOLINT(cppcoreguidelines-pro-type-const-cast)
-      const G4Isotope*   target      = nullptr;
-      target                         = hadrProcess->GetTargetIsotope();  // for some reason this is not const (underlying G4Nucleus::GetIsotope() is though).
+      auto*            hadrProcess = const_cast<G4HadronicProcess*>(static_cast<const G4HadronicProcess*>(process));   // NOLINT(cppcoreguidelines-pro-type-const-cast)
+      const G4Isotope* target      = nullptr;
+      target                       = hadrProcess->GetTargetIsotope();   // for some reason this is not const (underlying G4Nucleus::GetIsotope() is though).
       if(target != nullptr) {
          targetZ = target->GetZ();
       }

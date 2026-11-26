@@ -87,9 +87,9 @@ private:
    G4double fHevimetThickness;
    G4String fHevimetMaterial;
 
-	std::array<std::array<G4double, 5>, 8> fDetectorAngles;
+   std::array<std::array<G4double, 5>, 8> fDetectorAngles;
 
-	// private functions
+   // private functions
    G4SubtractionSolid* BGOPiece() const;
    G4SubtractionSolid* VacuumPiece() const;
    G4SubtractionSolid* AluminumCanPiece();

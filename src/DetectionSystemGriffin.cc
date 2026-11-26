@@ -146,7 +146,7 @@ G4double DetectionSystemGriffin::TransZ(G4double x, G4double z, G4double theta)
 G4int DetectionSystemGriffin::PlaceEverythingButCrystals(G4LogicalVolume* expHallLog, G4int detectorNumber, G4int positionNumber, G4bool posTigress)
 {
    if(expHallLog == nullptr) {
-      G4cerr << __PRETTY_FUNCTION__ << ": expHallLog == nullptr!" << std::endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": expHallLog == nullptr!" << std::endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       exit(1);
    }
 
@@ -196,7 +196,7 @@ G4int DetectionSystemGriffin::PlaceEverythingButCrystals(G4LogicalVolume* expHal
       G4double y0 = (fDetectorTotalWidth / 4.0);
       G4double z0 = (fBackBGOThickness - fCanFaceThickness) / 2.0 + fSuppressorShellThickness + fDetectorTotalLength + fBGOCanSeperation + fShift + fAppliedBackShift + distFromOriginDet;
 
-		std::array<G4RotationMatrix*, 4> rotateBackQuarterSuppressor;
+      std::array<G4RotationMatrix*, 4> rotateBackQuarterSuppressor;
       std::array<G4ThreeVector, 4>     moveBackQuarterSuppressor;
 
       for(int i = 0; i < 4; i++) {
@@ -242,7 +242,7 @@ G4int DetectionSystemGriffin::PlaceEverythingButCrystals(G4LogicalVolume* expHal
    G4double extensionRadialShift = extensionBackShift * tan(fBentEndAngle);
 
    if(fIncludeSideSuppressors) {
-		std::array<G4RotationMatrix*, 8> rotateSideSuppressor;
+      std::array<G4RotationMatrix*, 8> rotateSideSuppressor;
       std::array<G4ThreeVector, 8>     moveInnerSuppressor;
 
       G4double x0 = fSideBGOThickness / 2.0 + fSuppressorShellThickness + fDetectorTotalWidth / 2.0 + fBGOCanSeperation;
@@ -287,7 +287,7 @@ G4int DetectionSystemGriffin::PlaceEverythingButCrystals(G4LogicalVolume* expHal
    fCopyNumber    = fRightSuppressorExtensionCopyNumber + detectorNumber * 4;
    fCopyNumberTwo = fLeftSuppressorExtensionCopyNumber + detectorNumber * 4;
 
-	std::array<G4RotationMatrix*, 8> rotateExtension;
+   std::array<G4RotationMatrix*, 8> rotateExtension;
    std::array<G4ThreeVector, 8>     moveInnerExtension;
 
    G4double x0 = -((fSuppressorExtensionThickness / 2.0 + fSuppressorShellThickness) / cos(fBentEndAngle) + (shellSuppressorExtensionLength / 2.0 - (fSuppressorExtensionThickness + fSuppressorShellThickness * 2.0) * tan(fBentEndAngle) / 2.0) * sin(fBentEndAngle) - (fSuppressorBackRadius + fBentEndLength + (fBGOCanSeperation + fSideBGOThickness + fSuppressorShellThickness * 2.0) / tan(fBentEndAngle) - (fSuppressorExtensionThickness + fSuppressorShellThickness * 2.0) * sin(fBentEndAngle)) * tan(fBentEndAngle));
@@ -400,7 +400,7 @@ G4int DetectionSystemGriffin::PlaceDeadLayerSpecificCrystal(G4LogicalVolume* exp
    /////////////////////////////////////////////////////////////////////
    fCopyNumber = fGermaniumCopyNumber + detectorNumber * 4;
 
-	std::array<G4RotationMatrix*, 4> rotateGermanium;
+   std::array<G4RotationMatrix*, 4> rotateGermanium;
    std::array<G4ThreeVector, 4>     moveGermanium;
 
    for(int i = 0; i < 4; i++) {
@@ -482,7 +482,7 @@ void DetectionSystemGriffin::BuildOneDetector(G4int det)
 
    if(fSuppressorPositionSelector != 0 && fHevimetSelector != 0) {
       ConstructNewHeavyMet();
-	}
+   }
 
 }   // end BuildOneDetector()
 
@@ -523,7 +523,7 @@ void DetectionSystemGriffin::BuildEverythingButCrystals(G4int det)
 
    if(fSuppressorPositionSelector != 0 && fHevimetSelector != 0) {
       ConstructNewHeavyMet();
-	}
+   }
 
 }   // end BuildEverythingButCrystals()
 
@@ -639,7 +639,7 @@ void DetectionSystemGriffin::ConstructComplexDetectorBlockWithDeadLayer()
    G4double deadLayerHalfLengthZ = (fGermaniumLength - fGermaniumHoleDistFromFace + fInnerDeadLayerThickness) / 2.0;
 
    auto* deadLayerTubs = new G4Tubs("deadLayerTubs", fGermaniumHoleRadius,
-                                      deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
+                                    deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
 
    G4ThreeVector moveDeadLayer(fGermaniumShift, -(fGermaniumShift),
                                -((fGermaniumHoleDistFromFace - fInnerDeadLayerThickness) / 2.0));
@@ -654,7 +654,7 @@ void DetectionSystemGriffin::ConstructComplexDetectorBlockWithDeadLayer()
    G4double deadLayerCapHalfLengthZ = (fInnerDeadLayerThickness) / 2.0;
 
    auto* deadLayerCap = new G4Tubs("deadLayerCap", 0.0,
-                                     deadLayerRadius, deadLayerCapHalfLengthZ, startAngle, finalAngle);
+                                   deadLayerRadius, deadLayerCapHalfLengthZ, startAngle, finalAngle);
 
    G4ThreeVector moveDeadLayerCap(fGermaniumShift, -(fGermaniumShift),
                                   -((fGermaniumHoleDistFromFace - fInnerDeadLayerThickness) / 2.0 - deadLayerHalfLengthZ + fInnerDeadLayerThickness / 2.0));
@@ -731,7 +731,7 @@ void DetectionSystemGriffin::ConstructComplexDetectorBlockWithDetectorSpecificDe
    G4double deadLayerHalfLengthZ = (fGermaniumLength - fGermaniumHoleDistFromFace + fGriffinDeadLayers[det][cry]) / 2.0;
 
    auto* deadLayerTubs = new G4Tubs("deadLayerTubs", fGermaniumHoleRadius,
-                                      deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
+                                    deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
 
    G4ThreeVector moveDeadLayer(fGermaniumShift, -(fGermaniumShift),
                                -((fGermaniumHoleDistFromFace - fGriffinDeadLayers[det][cry]) / 2.0));
@@ -746,7 +746,7 @@ void DetectionSystemGriffin::ConstructComplexDetectorBlockWithDetectorSpecificDe
    G4double deadLayerCapHalfLengthZ = (fGriffinDeadLayers[det][cry]) / 2.0;
 
    auto* deadLayerCap = new G4Tubs("deadLayerCap", 0.0,
-                                     deadLayerRadius, deadLayerCapHalfLengthZ, startAngle, finalAngle);
+                                   deadLayerRadius, deadLayerCapHalfLengthZ, startAngle, finalAngle);
 
    G4ThreeVector moveDeadLayerCap(fGermaniumShift, -(fGermaniumShift),
                                   -((fGermaniumHoleDistFromFace - fGriffinDeadLayers[det][cry]) / 2.0 - deadLayerHalfLengthZ + fGriffinDeadLayers[det][cry] / 2.0));
@@ -825,7 +825,7 @@ void DetectionSystemGriffin::BuildelectrodeMatElectrodes()
 ///////////////////////////////////////////////////////////////////////
 void DetectionSystemGriffin::ConstructDetector()
 {
-	std::array<G4RotationMatrix*, 4> rotatePiece;
+   std::array<G4RotationMatrix*, 4> rotatePiece;
    std::array<G4ThreeVector, 4>     movePiece;
 
    G4Material* structureMat = G4Material::GetMaterial(fStructureMaterial);
@@ -852,7 +852,7 @@ void DetectionSystemGriffin::ConstructDetector()
 
    G4double z0 = ((fCanFaceThickness - fBentEndLength) * tan(fBentEndAngle) + fDetectorTotalWidth - fCanFaceThickness) / 2.0;
 
-	std::array<G4Para*, 4> sidePiece;
+   std::array<G4Para*, 4> sidePiece;
 
    for(int i = 0; i < 4; i++) {
       // Top, Right, Bottom, Left
@@ -889,7 +889,7 @@ void DetectionSystemGriffin::ConstructDetector()
    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
    // now we add the wedges to the edges of the face. These complete the angled side pieces
-	std::array<G4Trap*, 4> sideWedge;
+   std::array<G4Trap*, 4> sideWedge;
 
    x0 = fShift + fAppliedBackShift;
 
@@ -929,8 +929,8 @@ void DetectionSystemGriffin::ConstructDetector()
    // Correction factor used to move the corner cones so as to avoid
    // holes left in the can caused by the bent side pieces
 
-   G4double holeEliminator = fCanFaceThickness * (1.0 - tan(fBentEndAngle));
-	std::array<G4Cons*, 4>  coneLocation;
+   G4double               holeEliminator = fCanFaceThickness * (1.0 - tan(fBentEndAngle));
+   std::array<G4Cons*, 4> coneLocation;
 
    x0 = fBentEndLength / 2.0 + fShift + fAppliedBackShift;
 
@@ -971,7 +971,7 @@ void DetectionSystemGriffin::ConstructDetector()
 	 * might not be a huge benefit.
 	 */
 
-	std::array<G4Tubs*, 4> tubeLocation;
+   std::array<G4Tubs*, 4> tubeLocation;
 
    x0 = (fDetectorTotalLength + fBentEndLength - fRearPlateThickness - fCanFaceThickness) / 2.0 + fShift + fAppliedBackShift;
 
@@ -1006,7 +1006,7 @@ void DetectionSystemGriffin::ConstructDetector()
 
    // now we add the side panels that extend from the bent pieces to the back of the can
 
-	std::array<G4Box*, 4> panelLocation;
+   std::array<G4Box*, 4> panelLocation;
 
    x0 = (fDetectorTotalLength + fBentEndLength - fRearPlateThickness - fCanFaceThickness) / 2.0 + fShift + fAppliedBackShift;
 
@@ -1150,23 +1150,23 @@ void DetectionSystemGriffin::ConstructColdFinger()
 
    G4Tubs* fetAirHoleCut = AirHoleCut();
 
-	std::array<G4ThreeVector, 8>       movePiece;
+   std::array<G4ThreeVector, 8>       movePiece;
    std::array<G4SubtractionSolid*, 8> endPlateCut;
 
    G4double y0 = airHoleDistance;
    G4double z0 = airHoleDistance;
 
    for(int i = 0; i < 4; i++) {
-      G4double y            = y0 * (-cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0));
-      G4double z            = z0 * (cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0));
+      G4double y   = y0 * (-cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0));
+      G4double z   = z0 * (cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0));
       movePiece[i] = G4ThreeVector(0, y, z);
 
       if(i == 0) {
          // Slightly different than the rest. Sorry I couldnt think of a better workaround
          endPlateCut[i] = new G4SubtractionSolid("endPlateCut", endPlate, fetAirHoleCut, rotateFetAirHole, movePiece[i]);
-		} else {
+      } else {
          endPlateCut[i] = new G4SubtractionSolid("endPlateCut", endPlateCut[i - 1], fetAirHoleCut, rotateFetAirHole, movePiece[i]);
-		}
+      }
    }
 
    G4double x = fColdFingerEndPlateThickness / 2.0 + fCanFaceThickness / 2.0 + fGermaniumDistFromCanFace + fGermaniumLength + fColdFingerSpace + fShift + fAppliedBackShift;
@@ -1175,7 +1175,7 @@ void DetectionSystemGriffin::ConstructColdFinger()
 
    // Fix overlap.
 
-	std::array<G4RotationMatrix*, 4> cutRotatePiece;
+   std::array<G4RotationMatrix*, 4> cutRotatePiece;
    std::array<G4ThreeVector, 4>     cutMovePiece;
    std::array<G4Tubs*, 4>           cutTubeLocation;
 
@@ -1232,7 +1232,7 @@ void DetectionSystemGriffin::ConstructColdFinger()
 
    // The extra block of structureMat that's in the diagram "Cut C"
    G4SubtractionSolid* extraColdBlock       = ExtraColdBlock();
-   auto*   rotateExtraColdBlock = new G4RotationMatrix;
+   auto*               rotateExtraColdBlock = new G4RotationMatrix;
    rotateExtraColdBlock->rotateY(M_PI / 2.0);
 
    G4ThreeVector moveExtraColdBlock(fDetectorTotalLength - fCanFaceThickness / 2.0 - fRearPlateThickness + fShift + fAppliedBackShift - fExtraBlockDistanceFromBackPlate - fExtraBlockThickness / 2.0, 0, 0);
@@ -1261,7 +1261,7 @@ void DetectionSystemGriffin::ConstructColdFinger()
    fCoolingBarLog    = new G4LogicalVolume(coolingBar, structureMat, "coolingBarLog", nullptr, nullptr, nullptr);
    fCoolingBarLog->SetVisAttributes(structureMatVisAtt);
 
-	std::array<G4RotationMatrix*, 8> rotatePiece;
+   std::array<G4RotationMatrix*, 8> rotatePiece;
 
    x = fCoolingSideBlockThickness / 2.0 + fColdFingerEndPlateThickness + fCanFaceThickness / 2.0 + fGermaniumDistFromCanFace + fGermaniumLength + fColdFingerSpace + fShift + fAppliedBackShift;
 
@@ -1368,7 +1368,7 @@ G4SubtractionSolid* DetectionSystemGriffin::ExtraColdBlock()
    auto* extraColdBlock = new G4SubtractionSolid("extraColdBlock", plate, hole);
 
    // Fix overlap
-	std::array<G4SubtractionSolid*, 4> fixExtraColdBlock;
+   std::array<G4SubtractionSolid*, 4> fixExtraColdBlock;
    std::array<G4RotationMatrix*, 4>   cutRotatePiece;
    std::array<G4ThreeVector, 4>       cutMovePiece;
    std::array<G4Tubs*, 4>             cutTubeLocation;
@@ -1552,7 +1552,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingWithShells(G4int det)
       G4double y0 = fDetectorTotalWidth / 4.0;
       G4double z0 = fDetectorTotalWidth / 4.0;
 
-		std::array<G4RotationMatrix*, 4> rotateBackSuppressorShells;
+      std::array<G4RotationMatrix*, 4> rotateBackSuppressorShells;
       std::array<G4ThreeVector, 4>     moveBackQuarterSuppressor;
 
       for(int i = 0; i < 4; i++) {
@@ -1615,7 +1615,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingWithShells(G4int det)
    G4double y0 = fSideBGOThickness / 2.0 + fSuppressorShellThickness + fDetectorTotalWidth / 2.0 + fBGOCanSeperation;
    G4double z0 = fSideBGOThickness / 2.0 + fSuppressorShellThickness + fDetectorTotalWidth / 2.0 + fBGOCanSeperation;
 
-	std::array<G4RotationMatrix*, 8> rotateSuppressorExtensionShell;
+   std::array<G4RotationMatrix*, 8> rotateSuppressorExtensionShell;
    std::array<G4ThreeVector, 8>     moveSuppressorExtensionShell;
 
    for(int i = 0; i < 4; i++) {
@@ -1627,7 +1627,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingWithShells(G4int det)
 
       G4double x = x0;
       G4double y = y0 * (-cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0)) / (1 + (i + 1) % 2);   // -y/2, y, y/2, -y
-      G4double z = z0 * (cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0)) / (1 + i % 2);   // z, z/2, -z, -z/2
+      G4double z = z0 * (cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0)) / (1 + i % 2);          // z, z/2, -z, -z/2
 
       moveSuppressorExtensionShell[2 * i] = G4ThreeVector(x, y, z);
 
@@ -1639,7 +1639,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingWithShells(G4int det)
       rotateSuppressorExtensionShell[2 * i + 1]->rotateX(M_PI * (1 - i / 2.0));
 
       x = x0;
-      y = y0 * (cos(i * M_PI / 2.0) - sin(i * M_PI / 2.0)) / (1 + i % 2);   // y, -y/2, -y, y/2
+      y = y0 * (cos(i * M_PI / 2.0) - sin(i * M_PI / 2.0)) / (1 + i % 2);          // y, -y/2, -y, y/2
       z = -z0 * (cos(i * M_PI / 2.0) + sin(i * M_PI / 2.0)) / (1 + (i + 1) % 2);   // -z/2, -z, z/2, z
 
       moveSuppressorExtensionShell[2 * i + 1] = G4ThreeVector(x, y, z);
@@ -1688,7 +1688,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingWithShells(G4int det)
    fLeftSuppressorExtensionAssembly->AddPlacedVolume(fLeftSuppressorExtensionLog, fMoveNull, fRotateNull);
 
    //geometry objects for the following:
-	std::array<G4RotationMatrix*, 8> rotateExtension;
+   std::array<G4RotationMatrix*, 8> rotateExtension;
    std::array<G4ThreeVector, 8>     moveExtension;
 
    x0 = -fCanFaceThickness / 2.0 - (shellSuppressorExtensionLength / 2.0 - (fSuppressorExtensionThickness + fSuppressorShellThickness * 2.0) * tan(fBentEndAngle) / 2.0) * cos(fBentEndAngle) + fBentEndLength + (fBGOCanSeperation + fSideBGOThickness + fSuppressorShellThickness * 2.0) / tan(fBentEndAngle) - (fSuppressorExtensionThickness + fSuppressorShellThickness * 2.0) * sin(fBentEndAngle) + fSuppShift + fSuppressorBackRadius - fSuppressorForwardRadius;
@@ -1864,12 +1864,12 @@ G4UnionSolid* DetectionSystemGriffin::InterCrystalelectrodeMatBack() const
    G4double extentOfTheElectrodeMatPieces = distanceOfTheTriangleTips - fTrianglePostsDistanceFromCrystals;
 
    auto* electrodeMatPiece1 = new G4Box("electrodeMatPiece1", extentOfTheElectrodeMatPieces,
-                                         (fGermaniumLength - fGermaniumBentLength) / 2.0,
-                                         fInterCrystalElectrodeMatThickness / 2.0);
+                                        (fGermaniumLength - fGermaniumBentLength) / 2.0,
+                                        fInterCrystalElectrodeMatThickness / 2.0);
 
    auto* electrodeMatPiece2 = new G4Box("electrodeMatPiece2", extentOfTheElectrodeMatPieces,
-                                         (fGermaniumLength - fGermaniumBentLength) / 2.0,
-                                         fInterCrystalElectrodeMatThickness / 2.0);
+                                        (fGermaniumLength - fGermaniumBentLength) / 2.0,
+                                        fInterCrystalElectrodeMatThickness / 2.0);
 
    auto* rotatePiece2 = new G4RotationMatrix;
    rotatePiece2->rotateY(M_PI / 2.0);
@@ -1885,14 +1885,14 @@ G4UnionSolid* DetectionSystemGriffin::InterCrystalelectrodeMatFront() const
                                         + sqrt(pow((fGermaniumOuterRadius + fTrianglePostsDistanceFromCrystals), 2.0) - pow(fGermaniumWidth / 2.0 - fGermaniumShift, 2.0));
 
    auto* electrodeMatPiece1 = new G4Trd("electrodeMatPiece1", distanceOfTheTriangleTips - fTrianglePostsDistanceFromCrystals,
-                                         fGermaniumWidth - fGermaniumBentLength * tan(fBentEndAngle),
-                                         fGermaniumSeparation / 2.0,
-                                         fGermaniumSeparation / 2.0, (fGermaniumBentLength - fElectrodeMatStartingDepth) / 2.0);
+                                        fGermaniumWidth - fGermaniumBentLength * tan(fBentEndAngle),
+                                        fGermaniumSeparation / 2.0,
+                                        fGermaniumSeparation / 2.0, (fGermaniumBentLength - fElectrodeMatStartingDepth) / 2.0);
 
    auto* electrodeMatPiece2 = new G4Trd("electrodeMatPiece2", distanceOfTheTriangleTips - fTrianglePostsDistanceFromCrystals,
-                                         fGermaniumWidth - fGermaniumBentLength * tan(fBentEndAngle),
-                                         fGermaniumSeparation / 2.0,
-                                         fGermaniumSeparation / 2.0, (fGermaniumBentLength - fElectrodeMatStartingDepth) / 2.0);
+                                        fGermaniumWidth - fGermaniumBentLength * tan(fBentEndAngle),
+                                        fGermaniumSeparation / 2.0,
+                                        fGermaniumSeparation / 2.0, (fGermaniumBentLength - fElectrodeMatStartingDepth) / 2.0);
 
    auto* rotatePiece2 = new G4RotationMatrix;
    rotatePiece2->rotateZ(M_PI / 2.0);
@@ -1981,7 +1981,7 @@ G4Para* DetectionSystemGriffin::BentSidePiece() const
    G4double azimuthalAngle = 0.0 * M_PI;
 
    return new G4Para("bentSidePiece", halfLengthX,
-                                      halfLengthY, halfLengthZ, alphaAngle, polarAngle, azimuthalAngle);
+                     halfLengthY, halfLengthZ, alphaAngle, polarAngle, azimuthalAngle);
 }   //end ::bentSidePiece
 
 // this is a conic piece that attaches two bent end pieces
@@ -1999,8 +1999,8 @@ G4Cons* DetectionSystemGriffin::RoundedEndEdge() const
    G4double finalAngle          = 0.5 * M_PI;
 
    return new G4Cons("roundedEndEdge", insideRadiusAtApex,
-                                       outsideRadiusAtApex, insideRadiusAtBase, outsideRadiusAtBase,
-                                       halfLengthZ, startAngle, finalAngle);
+                     outsideRadiusAtApex, insideRadiusAtBase, outsideRadiusAtBase,
+                     halfLengthZ, startAngle, finalAngle);
 }   //end ::roundedEndEdge
 
 G4Tubs* DetectionSystemGriffin::CornerTube() const
@@ -2052,7 +2052,7 @@ G4Tubs* DetectionSystemGriffin::ColdFingerShell() const
    G4double finalAngle  = 2.0 * M_PI;
 
    return new G4Tubs("coldFingerShell", innerRadius,
-                                        outerRadius, halfLengthZ, startAngle, finalAngle);
+                     outerRadius, halfLengthZ, startAngle, finalAngle);
 }   //end ::coldFingerShell
 
 G4Tubs* DetectionSystemGriffin::LiquidNitrogenTank() const
@@ -2111,7 +2111,7 @@ G4Trd* DetectionSystemGriffin::TrapezoidalSegment() const
    G4double halfHeightZ = fDetectorBlockTrapezoidalHeight / 2.0;
 
    return new G4Trd("trapezoidalSegment",
-                                         halfBaseX, halfTopX, halfBaseY, halfTopY, halfHeightZ);
+                    halfBaseX, halfTopX, halfBaseY, halfTopY, halfHeightZ);
 }   //end ::trapezoidalSegment
 
 ///////////////////////////////////////////////////////////////////////
@@ -2137,11 +2137,11 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterDetector() const
    G4double finalAngle  = 2.0 * M_PI;
 
    G4ThreeVector moveChoppingCylinder(fGermaniumShift, -(fGermaniumShift), 0);
-   auto*       choppingCylinder = new G4Tubs("choppingCylinder", innerRadius,
+   auto*         choppingCylinder = new G4Tubs("choppingCylinder", innerRadius,
                                                outerRadius, halfLengthZ + 1.0 * cm, startAngle, finalAngle);
 
    auto* germaniumRoundedCorners = new G4SubtractionSolid("germaniumRoundedCorners",
-                                                                        rectangularGermanium, choppingCylinder, nullptr, moveChoppingCylinder);
+                                                          rectangularGermanium, choppingCylinder, nullptr, moveChoppingCylinder);
 
    G4double baseInnerRadius = fGermaniumOuterRadius;
    G4double baseOuterRadius = 2.0 * baseInnerRadius;
@@ -2157,8 +2157,8 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterDetector() const
    G4double totalAngle   = M_PI / 2.0 - 2.0 * initialAngle;
 
    auto* roundedEdge = new G4Cons("roundedEdge", baseInnerRadius,
-                                    baseOuterRadius, tipInnerRadius, tipOuterRadius,
-                                    conHalfLengthZ, initialAngle, totalAngle);
+                                  baseOuterRadius, tipInnerRadius, tipOuterRadius,
+                                  conHalfLengthZ, initialAngle, totalAngle);
 
    auto* rotateRoundedEdge = new G4RotationMatrix;
    rotateRoundedEdge->rotateZ(-M_PI / 2.0);
@@ -2167,14 +2167,14 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterDetector() const
                                  fGermaniumLength / 2.0 - fGermaniumCornerConeEndLength / 2.0 + fQuarterDetectorCxnB);
 
    auto* germaniumRoundedEdge = new G4SubtractionSolid("germaniumRoundedEdge",
-                                                                     germaniumRoundedCorners, roundedEdge, rotateRoundedEdge,
-                                                                     moveRoundedEdge);
+                                                       germaniumRoundedCorners, roundedEdge, rotateRoundedEdge,
+                                                       moveRoundedEdge);
 
    // now we make the diagonal slices
    G4double halfChopPieceWidthX  = fGermaniumWidth / 2.0;
    G4double halfChopPieceWidthY  = fGermaniumWidth / 2.0;
    G4double halfChopPieceLengthZ = (fGermaniumBentLength / cos(fBentEndAngle)) / 2.0;
-   auto*   chopPiece            = new G4Box("chopPiece", halfChopPieceWidthX,
+   auto*    chopPiece            = new G4Box("chopPiece", halfChopPieceWidthX,
                                              halfChopPieceWidthY, halfChopPieceLengthZ);
 
    auto* rotateChopPiece1 = new G4RotationMatrix;
@@ -2184,7 +2184,7 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterDetector() const
                                 fGermaniumLength / 2.0 - fGermaniumBentLength + (fGermaniumBentLength + fGermaniumWidth * sin(fBentEndAngle)) / 2.0);
 
    auto* choppedGermanium1 = new G4SubtractionSolid("choppedGermanium1",
-                                                                  germaniumRoundedEdge, chopPiece, rotateChopPiece1, moveChopPiece1);
+                                                    germaniumRoundedEdge, chopPiece, rotateChopPiece1, moveChopPiece1);
 
    auto* rotateChopPiece2 = new G4RotationMatrix;
    rotateChopPiece2->rotateY(-(fBentEndAngle));
@@ -2193,7 +2193,7 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterDetector() const
                                 fGermaniumLength / 2.0 - fGermaniumBentLength + (fGermaniumBentLength + fGermaniumWidth * sin(fBentEndAngle)) / 2.0);
 
    auto* choppedGermanium2 = new G4SubtractionSolid("choppedGermanium2",
-                                                                  choppedGermanium1, chopPiece, rotateChopPiece2, moveChopPiece2);
+                                                    choppedGermanium1, chopPiece, rotateChopPiece2, moveChopPiece2);
 
    // now we make the hole that will go in the back of each quarter detector, /////////////////////////////////////////////////////////
    startAngle               = 0.0 * M_PI;
@@ -2201,11 +2201,11 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterDetector() const
    G4double holeRadius      = fGermaniumHoleRadius;
    G4double holeHalfLengthZ = (fGermaniumLength - fGermaniumHoleDistFromFace) / 2.0;
 
-   auto*       holeTubs = new G4Tubs("holeTubs", 0.0, holeRadius, holeHalfLengthZ, startAngle, finalAngle);
+   auto*         holeTubs = new G4Tubs("holeTubs", 0.0, holeRadius, holeHalfLengthZ, startAngle, finalAngle);
    G4ThreeVector moveHole(fGermaniumShift, -(fGermaniumShift), -((fGermaniumHoleDistFromFace)));
 
    auto* choppedGermanium3 = new G4SubtractionSolid("choppedGermanium3",
-                                                                  choppedGermanium2, holeTubs, nullptr, moveHole);
+                                                    choppedGermanium2, holeTubs, nullptr, moveHole);
 
    startAngle                    = 0.0 * M_PI;
    finalAngle                    = 2.0 * M_PI;
@@ -2214,13 +2214,13 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterDetector() const
 
    // now dead layer
    auto* deadLayerTubs = new G4Tubs("deadLayerTubs", 0.0,
-                                      deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
+                                    deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
 
    G4ThreeVector moveDeadLayer(fGermaniumShift, -(fGermaniumShift),
                                -((fGermaniumHoleDistFromFace - fInnerDeadLayerThickness) / 2.0));
 
    return new G4SubtractionSolid("choppedGermanium4",
-                                                                  choppedGermanium3, deadLayerTubs, nullptr, moveDeadLayer);
+                                 choppedGermanium3, deadLayerTubs, nullptr, moveDeadLayer);
 }   //end ::quarterDetector
 
 G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4int det, G4int cry)
@@ -2241,11 +2241,11 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4i
    G4double finalAngle  = 2.0 * M_PI;
 
    G4ThreeVector moveChoppingCylinder(fGermaniumShift, -(fGermaniumShift), 0);
-   auto*       choppingCylinder = new G4Tubs("choppingCylinder", innerRadius,
+   auto*         choppingCylinder = new G4Tubs("choppingCylinder", innerRadius,
                                                outerRadius, halfLengthZ + 1.0 * cm, startAngle, finalAngle);
 
    auto* germaniumRoundedCorners = new G4SubtractionSolid("germaniumRoundedCorners",
-                                                                        rectangularGermanium, choppingCylinder, nullptr, moveChoppingCylinder);
+                                                          rectangularGermanium, choppingCylinder, nullptr, moveChoppingCylinder);
 
    G4double baseInnerRadius = fGermaniumOuterRadius;
    G4double baseOuterRadius = 2.0 * baseInnerRadius;
@@ -2259,8 +2259,8 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4i
    G4double totalAngle   = M_PI / 2.0 - 2.0 * initialAngle;
 
    auto* roundedEdge = new G4Cons("roundedEdge", baseInnerRadius,
-                                    baseOuterRadius, tipInnerRadius, tipOuterRadius,
-                                    conHalfLengthZ, initialAngle, totalAngle);
+                                  baseOuterRadius, tipInnerRadius, tipOuterRadius,
+                                  conHalfLengthZ, initialAngle, totalAngle);
 
    auto* rotateRoundedEdge = new G4RotationMatrix;
    rotateRoundedEdge->rotateZ(-M_PI / 2.0);
@@ -2269,14 +2269,14 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4i
                                  fGermaniumLength / 2.0 - fGermaniumCornerConeEndLength / 2.0 + fQuarterDetectorCxnB);
 
    auto* germaniumRoundedEdge = new G4SubtractionSolid("germaniumRoundedEdge",
-                                                                     germaniumRoundedCorners, roundedEdge, rotateRoundedEdge,
-                                                                     moveRoundedEdge);
+                                                       germaniumRoundedCorners, roundedEdge, rotateRoundedEdge,
+                                                       moveRoundedEdge);
 
    // now we make the diagonal slices
    G4double halfChopPieceWidthX  = fGermaniumWidth / 2.0;
    G4double halfChopPieceWidthY  = fGermaniumWidth / 2.0;
    G4double halfChopPieceLengthZ = (fGermaniumBentLength / cos(fBentEndAngle)) / 2.0;
-   auto*   chopPiece            = new G4Box("chopPiece", halfChopPieceWidthX,
+   auto*    chopPiece            = new G4Box("chopPiece", halfChopPieceWidthX,
                                              halfChopPieceWidthY, halfChopPieceLengthZ);
 
    auto* rotateChopPiece1 = new G4RotationMatrix;
@@ -2286,7 +2286,7 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4i
                                 fGermaniumLength / 2.0 - fGermaniumBentLength + (fGermaniumBentLength + fGermaniumWidth * sin(fBentEndAngle)) / 2.0);
 
    auto* choppedGermanium1 = new G4SubtractionSolid("choppedGermanium1",
-                                                                  germaniumRoundedEdge, chopPiece, rotateChopPiece1, moveChopPiece1);
+                                                    germaniumRoundedEdge, chopPiece, rotateChopPiece1, moveChopPiece1);
 
    auto* rotateChopPiece2 = new G4RotationMatrix;
    rotateChopPiece2->rotateY(-(fBentEndAngle));
@@ -2295,7 +2295,7 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4i
                                 fGermaniumLength / 2.0 - fGermaniumBentLength + (fGermaniumBentLength + fGermaniumWidth * sin(fBentEndAngle)) / 2.0);
 
    auto* choppedGermanium2 = new G4SubtractionSolid("choppedGermanium2",
-                                                                  choppedGermanium1, chopPiece, rotateChopPiece2, moveChopPiece2);
+                                                    choppedGermanium1, chopPiece, rotateChopPiece2, moveChopPiece2);
 
    // now we make the hole that will go in the back of each quarter detector, /////////////////////////////////////////////////////////
    startAngle               = 0.0 * M_PI;
@@ -2303,11 +2303,11 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4i
    G4double holeRadius      = fGermaniumHoleRadius;
    G4double holeHalfLengthZ = (fGermaniumLength - fGermaniumHoleDistFromFace) / 2.0;
 
-   auto*       holeTubs = new G4Tubs("holeTubs", 0.0, holeRadius, holeHalfLengthZ, startAngle, finalAngle);
+   auto*         holeTubs = new G4Tubs("holeTubs", 0.0, holeRadius, holeHalfLengthZ, startAngle, finalAngle);
    G4ThreeVector moveHole(fGermaniumShift, -(fGermaniumShift), -((fGermaniumHoleDistFromFace)));
 
    auto* choppedGermanium3 = new G4SubtractionSolid("choppedGermanium3",
-                                                                  choppedGermanium2, holeTubs, nullptr, moveHole);
+                                                    choppedGermanium2, holeTubs, nullptr, moveHole);
 
    startAngle                    = 0.0 * M_PI;
    finalAngle                    = 2.0 * M_PI;
@@ -2316,13 +2316,13 @@ G4SubtractionSolid* DetectionSystemGriffin::QuarterSpecificDeadLayerDetector(G4i
 
    // now dead layer
    auto* deadLayerTubs = new G4Tubs("deadLayerTubs", 0.0,
-                                      deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
+                                    deadLayerRadius, deadLayerHalfLengthZ, startAngle, finalAngle);
 
    G4ThreeVector moveDeadLayer(fGermaniumShift, -(fGermaniumShift),
                                -((fGermaniumHoleDistFromFace - fGriffinDeadLayers[det][cry]) / 2.0));
 
    auto* choppedGermanium4 = new G4SubtractionSolid("choppedGermanium4",
-                                                                  choppedGermanium3, deadLayerTubs, nullptr, moveDeadLayer);
+                                                    choppedGermanium3, deadLayerTubs, nullptr, moveDeadLayer);
 
    return choppedGermanium4;
 
@@ -2337,29 +2337,29 @@ G4SubtractionSolid* DetectionSystemGriffin::ShellForBackSuppressorQuarter() cons
    G4double halfThicknessX         = fBackBGOThickness / 2.0 + fSuppressorShellThickness;
    G4double halfLengthY            = fDetectorTotalWidth / 4.0;
    G4double halfLengthZ            = halfLengthY;
-   auto*   quarterSuppressorShell = new G4Box("quarterSuppressorShell", halfThicknessX, halfLengthY, halfLengthZ);
+   auto*    quarterSuppressorShell = new G4Box("quarterSuppressorShell", halfThicknessX, halfLengthY, halfLengthZ);
 
    G4double shellHoleRadius = fColdFingerOuterShellRadius;
-   auto*  shellHole       = new G4Tubs("shellHole", 0, shellHoleRadius, halfThicknessX + 1.0 * cm, 0.0 * M_PI, 2.0 * M_PI);
+   auto*    shellHole       = new G4Tubs("shellHole", 0, shellHoleRadius, halfThicknessX + 1.0 * cm, 0.0 * M_PI, 2.0 * M_PI);
 
    auto* rotateShellHole = new G4RotationMatrix;
    rotateShellHole->rotateY(M_PI / 2.0);
    G4ThreeVector moveShellHole(0, -halfLengthY, halfLengthZ);
 
    auto* quarterSuppressorShellWithHole = new G4SubtractionSolid("quarterSuppressorShellWithHole",
-                                                                               quarterSuppressorShell, shellHole, rotateShellHole, moveShellHole);
+                                                                 quarterSuppressorShell, shellHole, rotateShellHole, moveShellHole);
 
    //now we need to cut out inner cavity, first we define the cavity
-   halfThicknessX           = fBackBGOThickness / 2.0;
-   halfLengthY              = fDetectorTotalWidth / 4.0 - fSuppressorShellThickness;
-   halfLengthZ              = halfLengthY;
+   halfThicknessX          = fBackBGOThickness / 2.0;
+   halfLengthY             = fDetectorTotalWidth / 4.0 - fSuppressorShellThickness;
+   halfLengthZ             = halfLengthY;
    auto* quarterSuppressor = new G4Box("quarterSuppressor", halfThicknessX, halfLengthY, halfLengthZ);
 
    G4ThreeVector moveCut(0, 0, 0);
 
    // cut
    auto* quarterSuppressorShellWithHoleAndCavity = new G4SubtractionSolid("quarterSuppressorShellWithHoleAndCavity",
-                                                                                        quarterSuppressorShellWithHole, quarterSuppressor, nullptr, moveCut);
+                                                                          quarterSuppressorShellWithHole, quarterSuppressor, nullptr, moveCut);
 
    return quarterSuppressorShellWithHoleAndCavity;
 
@@ -2400,7 +2400,7 @@ G4SubtractionSolid* DetectionSystemGriffin::ShellForFrontSlantSuppressor(const G
    }
 
    auto* sideSuppressorShell = new G4SubtractionSolid("sideSuppressorShell",
-                                                                    suppressorShell, choppingShellBox, rotateChoppingShellBox, moveChoppingShellBox);
+                                                      suppressorShell, choppingShellBox, rotateChoppingShellBox, moveChoppingShellBox);
 
    G4SubtractionSolid* sideSuppressorShellWithCavity = nullptr;
 
@@ -2450,17 +2450,17 @@ G4SubtractionSolid* DetectionSystemGriffin::ShellForSuppressorExtension(const G4
 
    if(sidePosition == "left") {
       zAngle = M_PI / 2.0 - phi;
-	} else if(sidePosition == "right") {
+   } else if(sidePosition == "right") {
       zAngle = phi - M_PI / 2.0;
-	}
+   }
 
    auto* choppingParaShell = new G4Para("choppingParaShell", choppingHalfLengthX,
-                                          choppingHalfLengthY, choppingHalfLengthZ, yAngle, zAngle, xAngle);
+                                        choppingHalfLengthY, choppingHalfLengthZ, yAngle, zAngle, xAngle);
 
    G4ThreeVector moveParaShell(((longerLengthX - shorterLengthX) / 2.0 + shorterLengthX) / 2.0 + choppingHalfLengthX - choppingHalfLengthX * cos(phi), 0.0, 0.0);
 
    auto* extensionShell = new G4SubtractionSolid("extensionShell",
-                                                               uncutExtensionShell, choppingParaShell, nullptr, moveParaShell);
+                                                 uncutExtensionShell, choppingParaShell, nullptr, moveParaShell);
 
    G4ThreeVector       moveCut;
    G4SubtractionSolid* extensionSuppressorShellWithCavity    = nullptr;
@@ -2496,17 +2496,17 @@ G4SubtractionSolid* DetectionSystemGriffin::BackSuppressorQuarter() const
    G4double halfThicknessX    = fBackBGOThickness / 2.0;
    G4double halfLengthY       = fDetectorTotalWidth / 4.0 - fSuppressorShellThickness;
    G4double halfLengthZ       = halfLengthY;
-   auto*   quarterSuppressor = new G4Box("quarterSuppressor", halfThicknessX, halfLengthY, halfLengthZ);
+   auto*    quarterSuppressor = new G4Box("quarterSuppressor", halfThicknessX, halfLengthY, halfLengthZ);
 
    G4double holeRadius = fColdFingerOuterShellRadius;
-   auto*  hole       = new G4Tubs("hole", 0, holeRadius, halfThicknessX + 1.0 * cm, 0.0 * M_PI, 2.0 * M_PI);
+   auto*    hole       = new G4Tubs("hole", 0, holeRadius, halfThicknessX + 1.0 * cm, 0.0 * M_PI, 2.0 * M_PI);
 
    auto* rotateHole = new G4RotationMatrix;
    rotateHole->rotateY(M_PI / 2.0);
    G4ThreeVector moveHole(0, -halfLengthY, halfLengthZ);
 
    auto* quarterSuppressorWithHole = new G4SubtractionSolid("quarterSuppressorWithHole",
-                                                                          quarterSuppressor, hole, rotateHole, moveHole);
+                                                            quarterSuppressor, hole, rotateHole, moveHole);
 
    return quarterSuppressorWithHole;
 
@@ -2522,9 +2522,9 @@ G4SubtractionSolid* DetectionSystemGriffin::FrontSlantSuppressor(const G4String&
 
    if(choppingSuppressor) {
       lengthLongerX = fDetectorTotalWidth / 2.0 + fBGOCanSeperation + fSideBGOThickness + fExtraCutLength / 2.0;
-	} else {
+   } else {
       lengthLongerX = fDetectorTotalWidth / 2.0 + fBGOCanSeperation + fSideBGOThickness;
-	}
+   }
 
    G4double lengthShorterX = lengthLongerX - fSideBGOThickness;
 
@@ -2536,8 +2536,8 @@ G4SubtractionSolid* DetectionSystemGriffin::FrontSlantSuppressor(const G4String&
 
    auto* choppingBox = new G4Box("choppingBox", halfLengthX, halfThicknessY, halfLengthZ);
 
-   auto* rotateChoppingBox = new G4RotationMatrix;
-   G4ThreeVector     moveChoppingBox;
+   auto*         rotateChoppingBox = new G4RotationMatrix;
+   G4ThreeVector moveChoppingBox;
 
    G4double y0 = fSideBGOThickness / 2.0 - fBGOChoppedTip - 0.5 * sqrt(pow((2.0 * halfLengthZ), 2.0) + pow((2.0 * halfThicknessY), 2.0)) * cos(M_PI / 2.0 - fBentEndAngle - atan(halfThicknessY / halfLengthZ));
 
@@ -2552,7 +2552,7 @@ G4SubtractionSolid* DetectionSystemGriffin::FrontSlantSuppressor(const G4String&
    }
 
    auto* sideSuppressor = new G4SubtractionSolid("sideSuppressor",
-                                                               suppressor, choppingBox, rotateChoppingBox, moveChoppingBox);
+                                                 suppressor, choppingBox, rotateChoppingBox, moveChoppingBox);
 
    return sideSuppressor;
 
@@ -2589,11 +2589,11 @@ G4SubtractionSolid* DetectionSystemGriffin::SideSuppressorExtension(const G4Stri
 
    if(sidePosition == "left") {
       zAngle *= -1;
-	}
+   }
 
    auto* choppingPara = new G4Para("choppingPara", choppingHalfLengthX,
-                                     choppingHalfLengthY, choppingHalfLengthZ,
-                                     yAngle, zAngle, xAngle);
+                                   choppingHalfLengthY, choppingHalfLengthZ,
+                                   yAngle, zAngle, xAngle);
 
    G4ThreeVector movePara(((longerLengthX - shorterLengthX) / 2.0 + shorterLengthX) / 2.0 + choppingHalfLengthX - choppingHalfLengthX * cos(phi), 0.0, 0.0);
 
@@ -2635,7 +2635,7 @@ G4SubtractionSolid* DetectionSystemGriffin::NewHeavyMet() const
    G4double halfLengthLongerY  = halfLengthLongerX;
 
    auto* uncutHevimet = new G4Trd("uncutHevimet", halfLengthLongerX,
-                                   halfLengthShorterX, halfLengthLongerY, halfLengthShorterY, halfThicknessZ);
+                                  halfLengthShorterX, halfLengthLongerY, halfLengthShorterY, halfThicknessZ);
 
    G4double halfShorterLengthX = halfLengthShorterX - fSuppressorForwardRadius * tan(fHevimetTipAngle) * cos(fBentEndAngle);
 
@@ -2646,27 +2646,27 @@ G4SubtractionSolid* DetectionSystemGriffin::NewHeavyMet() const
    G4double halfLongerLengthY  = halfLongerLengthX;
 
    auto* intersector = new G4Trd("intersector", halfShorterLengthX,
-                                  halfLongerLengthX, halfShorterLengthY, halfLongerLengthY, halfHeightZ);
+                                 halfLongerLengthX, halfShorterLengthY, halfLongerLengthY, halfHeightZ);
 
    auto* chopper = new G4Trd("chopper", halfShorterLengthX, halfLongerLengthX,
-                              halfShorterLengthY, halfLongerLengthY, halfHeightZ);
+                             halfShorterLengthY, halfLongerLengthY, halfHeightZ);
 
    G4ThreeVector moveChopper(0.0, 0.0, halfHeightZ + halfThicknessZ - fSuppressorForwardRadius * tan(fHevimetTipAngle) * sin(fBentEndAngle));
 
    auto* choppedHevimet = new G4SubtractionSolid("choppedHevimet",
-                                                               uncutHevimet, chopper, nullptr, moveChopper);
+                                                 uncutHevimet, chopper, nullptr, moveChopper);
 
    G4ThreeVector moveIntersector(0.0, 0.0, -halfHeightZ + halfThicknessZ);
 
    auto* intersectedHevimet = new G4IntersectionSolid("intersectedHevimet",
-                                                                     choppedHevimet, intersector, nullptr, moveIntersector);
+                                                      choppedHevimet, intersector, nullptr, moveIntersector);
 
    G4double longerHalfLength = halfLengthLongerX - ((fSuppressorForwardRadius + fHevimetTipThickness) * tan(fHevimetTipAngle)) / cos(fBentEndAngle);
 
    G4double shorterHalfLength = longerHalfLength - 2.0 * (halfThicknessZ + 0.1 * mm) * tan(fBentEndAngle - fHevimetTipAngle);
 
    auto* middleChopper = new G4Trd("middleChopper", longerHalfLength, shorterHalfLength,
-                                    longerHalfLength, shorterHalfLength, halfThicknessZ + 0.1 * mm);
+                                   longerHalfLength, shorterHalfLength, halfThicknessZ + 0.1 * mm);
 
    auto* hevimet = new G4SubtractionSolid("hevimet", intersectedHevimet, middleChopper);
 

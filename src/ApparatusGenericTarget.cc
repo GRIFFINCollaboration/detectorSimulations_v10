@@ -28,7 +28,7 @@ ApparatusGenericTarget::ApparatusGenericTarget()
 ApparatusGenericTarget::~ApparatusGenericTarget()
 {
    delete fTargetLog;
-	delete fAssembly;
+   delete fAssembly;
 }
 
 void ApparatusGenericTarget::Build(const G4String& targetMaterialIn, G4double targetLengthXIn, G4double targetLengthYIn, G4double targetLengthZIn)
@@ -64,8 +64,8 @@ void ApparatusGenericTarget::BuildTargetVolume()
    auto* vis_att = new G4VisAttributes(G4Colour(0.8, 0.0, 0.2));
    vis_att->SetVisibility(true);
 
-   G4ThreeVector     move;
-   auto* rotate = new G4RotationMatrix;
+   G4ThreeVector move;
+   auto*         rotate = new G4RotationMatrix;
 
    G4Box* target = BuildTarget();
 

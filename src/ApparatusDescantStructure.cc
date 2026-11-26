@@ -34,93 +34,87 @@
 
 ApparatusDescantStructure::ApparatusDescantStructure()
    // DESCANT structure properties
-	// using freeCAD to calculate thickness of the shell from STEP file
-	: fStructureMaterial("G4_Al"), fStructureInnerRadius(915.82 * mm), fStructureOuterRadius(1007.9566 * mm),
-   fStartPhi(0. * deg), fDeltaPhi((360. / 5) * deg), fStartTheta(13. * deg), fDeltaTheta(67.8743593 * deg - fStartTheta),
-   fStructureRadialDistance(85.75 * cm),
-   fNumSides(6), fNumZplanes(2),
-   fInnerRadiusRed({{0. * mm, 0. * mm}}),
-   fZPlanes({{-500. * mm, 500. * mm}}),
-   fInnerRadiusWhite({{0. * mm, 0. * mm}}),
-   fInnerRadiusGreenYellow({{0. * mm, 0. * mm}}),
-   fInnerRadiusBack({{0. * mm, 0. * mm}}),
-   fOuterRadiusBack({{150. * mm, 150. * mm}}),
-   fZPlanesBack({{-9. * mm, 9. * mm}}),
-   // for cylinder subtraction from back plates
-   fMinRadius(0. * mm), fMaxRadius(50. * mm), fHalfLength(2000. * mm), fSubtractionStartPhi(0. * deg), fSubtractionDeltaPhi(360. * deg),
-   // for subtraction box
-   fSubBoxX(1000. * mm), fSubBoxY(1000. * mm), fSubBoxZ(1000. * mm), fMoveCut(100. * mm)
+   // using freeCAD to calculate thickness of the shell from STEP file
+   : fStructureMaterial("G4_Al"), fStructureInnerRadius(915.82 * mm), fStructureOuterRadius(1007.9566 * mm),
+     fStartPhi(0. * deg), fDeltaPhi((360. / 5) * deg), fStartTheta(13. * deg), fDeltaTheta(67.8743593 * deg - fStartTheta),
+     fStructureRadialDistance(85.75 * cm),
+     fNumSides(6), fNumZplanes(2),
+     fInnerRadiusRed({{0. * mm, 0. * mm}}),
+     fZPlanes({{-500. * mm, 500. * mm}}),
+     fInnerRadiusWhite({{0. * mm, 0. * mm}}),
+     fInnerRadiusGreenYellow({{0. * mm, 0. * mm}}),
+     fInnerRadiusBack({{0. * mm, 0. * mm}}),
+     fOuterRadiusBack({{150. * mm, 150. * mm}}),
+     fZPlanesBack({{-9. * mm, 9. * mm}}),
+     // for cylinder subtraction from back plates
+     fMinRadius(0. * mm), fMaxRadius(50. * mm), fHalfLength(2000. * mm), fSubtractionStartPhi(0. * deg), fSubtractionDeltaPhi(360. * deg),
+     // for subtraction box
+     fSubBoxX(1000. * mm), fSubBoxY(1000. * mm), fSubBoxZ(1000. * mm), fMoveCut(100. * mm)
 
 {
    // for red polyhedra subtraction
-	G4double cutExtra = 4. * mm;
-	fPolyRadiusRed = 171.57 * mm / 2. + cutExtra;   // taken from furthest distance between opposide sides on a red detector
-   fOuterRadiusRed = {{fPolyRadiusRed, fPolyRadiusRed}};
+   G4double cutExtra = 4. * mm;
+   fPolyRadiusRed    = 171.57 * mm / 2. + cutExtra;   // taken from furthest distance between opposide sides on a red detector
+   fOuterRadiusRed   = {{fPolyRadiusRed, fPolyRadiusRed}};
 
    // for green/yellow polyhedra subtraction
-   fPolyRadiusGreenYellow = 150.96 * mm / 2. + cutExtra;   // taken from furthest distance between opposide sides on a red detector
+   fPolyRadiusGreenYellow  = 150.96 * mm / 2. + cutExtra;   // taken from furthest distance between opposide sides on a red detector
    fOuterRadiusGreenYellow = {{fPolyRadiusGreenYellow, fPolyRadiusGreenYellow}};
 
    // for white polyhedra subtraction
-   cutExtra         = 10. * mm;
-   fPolyRadiusWhite = 150.86 * mm / 2. + cutExtra;
+   cutExtra          = 10. * mm;
+   fPolyRadiusWhite  = 150.86 * mm / 2. + cutExtra;
    fOuterRadiusWhite = {{fPolyRadiusWhite, fPolyRadiusWhite}};
 
    // The Euler angles from James' MSc thesis which gives us the detector positions
    // Some of the angles for the green and yellow detectors are wrong in James' thesis,
    // note the +180 on a few angles.
 
-   fBlueAlphaBetaGamma = {{
-		{{-22.39 * deg, -33.76 * deg, -71.19 * deg}},
-      {{-49.61 * deg, -33.76 * deg, 71.19 * deg}},
-      {{-36.00 * deg, -46.06 * deg, 180.00 * deg}},
-      {{85.61 * deg, 33.76 * deg, 108.81 * deg}},
-      {{58.39 * deg, 33.76 * deg, 251.19 * deg}},
-      {{72.00 * deg, 46.06 * deg, 360.00 * deg}},
-      {{13.61 * deg, 33.76 * deg, 108.81 * deg}},
-      {{-13.61 * deg, 33.76 * deg, 251.19 * deg}},
-      {{0.00 * deg, 46.06 * deg, 360.00 * deg}},
-      {{-58.39 * deg, 33.76 * deg, 108.81 * deg}},
-      {{-85.61 * deg, 33.76 * deg, 251.19 * deg}},
-      {{-72.00 * deg, 46.06 * deg, 360.00 * deg}},
-      {{49.61 * deg, -33.76 * deg, -71.19 * deg}},
-      {{22.39 * deg, -33.76 * deg, 71.19 * deg}},
-      {{36.00 * deg, -46.06 * deg, 180.00 * deg}}
-	}};
+   fBlueAlphaBetaGamma = {{{{-22.39 * deg, -33.76 * deg, -71.19 * deg}},
+                           {{-49.61 * deg, -33.76 * deg, 71.19 * deg}},
+                           {{-36.00 * deg, -46.06 * deg, 180.00 * deg}},
+                           {{85.61 * deg, 33.76 * deg, 108.81 * deg}},
+                           {{58.39 * deg, 33.76 * deg, 251.19 * deg}},
+                           {{72.00 * deg, 46.06 * deg, 360.00 * deg}},
+                           {{13.61 * deg, 33.76 * deg, 108.81 * deg}},
+                           {{-13.61 * deg, 33.76 * deg, 251.19 * deg}},
+                           {{0.00 * deg, 46.06 * deg, 360.00 * deg}},
+                           {{-58.39 * deg, 33.76 * deg, 108.81 * deg}},
+                           {{-85.61 * deg, 33.76 * deg, 251.19 * deg}},
+                           {{-72.00 * deg, 46.06 * deg, 360.00 * deg}},
+                           {{49.61 * deg, -33.76 * deg, -71.19 * deg}},
+                           {{22.39 * deg, -33.76 * deg, 71.19 * deg}},
+                           {{36.00 * deg, -46.06 * deg, 180.00 * deg}}}};
 
-   fGreenAlphaBetaGamma = {{
-		{{-12.45 * deg, -60.47 * deg, -12.45 * deg}},
-      {{-27.73 * deg, -58.55 * deg, -4.54 * deg}},
-      {{-84.45 * deg, -60.47 * deg, -12.45 * deg}},
-      {{80.27 * deg, 58.55 * deg, (-4.54 + 180) * deg}},
-      {{23.55 * deg, 60.47 * deg, 167.55 * deg}},
-      {{8.27 * deg, 58.55 * deg, 175.46 * deg}},
-      {{-48.45 * deg, 60.47 * deg, 167.55 * deg}},
-      {{-63.73 * deg, 58.55 * deg, 175.46 * deg}},
-      {{59.55 * deg, -60.47 * deg, -12.45 * deg}},
-      {{44.27 * deg, -58.55 * deg, -4.54 * deg}}
-	}};
+   fGreenAlphaBetaGamma = {{{{-12.45 * deg, -60.47 * deg, -12.45 * deg}},
+                            {{-27.73 * deg, -58.55 * deg, -4.54 * deg}},
+                            {{-84.45 * deg, -60.47 * deg, -12.45 * deg}},
+                            {{80.27 * deg, 58.55 * deg, (-4.54 + 180) * deg}},
+                            {{23.55 * deg, 60.47 * deg, 167.55 * deg}},
+                            {{8.27 * deg, 58.55 * deg, 175.46 * deg}},
+                            {{-48.45 * deg, 60.47 * deg, 167.55 * deg}},
+                            {{-63.73 * deg, 58.55 * deg, 175.46 * deg}},
+                            {{59.55 * deg, -60.47 * deg, -12.45 * deg}},
+                            {{44.27 * deg, -58.55 * deg, -4.54 * deg}}}};
 
-   fRedAlphaBetaGamma = {{
-		{{-36.00 * deg, -20.39 * deg, 180.00 * deg}},
-      {{-16.04 * deg, -47.84 * deg, 45.10 * deg}},
-      {{-55.96 * deg, -47.84 * deg, 314.90 * deg}},
-      {{72.00 * deg, 20.39 * deg, 0.00 * deg}},
-      {{-88.04 * deg, -47.84 * deg, 45.10 * deg}},
-      {{52.04 * deg, 47.84 * deg, 134.90 * deg}},
-      {{0.00 * deg, 20.39 * deg, 0.00 * deg}},
-      {{19.96 * deg, 47.84 * deg, 225.10 * deg}},
-      {{-19.96 * deg, 47.84 * deg, 134.90 * deg}},
-      {{-72.00 * deg, 20.39 * deg, 0.00 * deg}},
-      {{-52.04 * deg, 47.84 * deg, 225.10 * deg}},
-      {{88.04 * deg, -47.84 * deg, 314.90 * deg}},
-      {{36.00 * deg, -20.39 * deg, 180.00 * deg}},
-      {{55.96 * deg, -47.84 * deg, 45.10 * deg}},
-      {{16.04 * deg, -47.84 * deg, 314.90 * deg}}
-	}};
+   fRedAlphaBetaGamma = {{{{-36.00 * deg, -20.39 * deg, 180.00 * deg}},
+                          {{-16.04 * deg, -47.84 * deg, 45.10 * deg}},
+                          {{-55.96 * deg, -47.84 * deg, 314.90 * deg}},
+                          {{72.00 * deg, 20.39 * deg, 0.00 * deg}},
+                          {{-88.04 * deg, -47.84 * deg, 45.10 * deg}},
+                          {{52.04 * deg, 47.84 * deg, 134.90 * deg}},
+                          {{0.00 * deg, 20.39 * deg, 0.00 * deg}},
+                          {{19.96 * deg, 47.84 * deg, 225.10 * deg}},
+                          {{-19.96 * deg, 47.84 * deg, 134.90 * deg}},
+                          {{-72.00 * deg, 20.39 * deg, 0.00 * deg}},
+                          {{-52.04 * deg, 47.84 * deg, 225.10 * deg}},
+                          {{88.04 * deg, -47.84 * deg, 314.90 * deg}},
+                          {{36.00 * deg, -20.39 * deg, 180.00 * deg}},
+                          {{55.96 * deg, -47.84 * deg, 45.10 * deg}},
+                          {{16.04 * deg, -47.84 * deg, 314.90 * deg}}}};
 
    fWhiteAlphaBetaGamma = {{
-		{{0.00 * deg, -11.37 * deg, 90.00 * deg}},
+      {{0.00 * deg, -11.37 * deg, 90.00 * deg}},
       {{0.00 * deg, -24.67 * deg, 90.00 * deg}},
       {{0.00 * deg, -38.76 * deg, -90.00 * deg}},
       {{0.00 * deg, -52.06 * deg, -90.00 * deg}},
@@ -140,20 +134,18 @@ ApparatusDescantStructure::ApparatusDescantStructure()
       {{72.00 * deg, -24.67 * deg, 90.00 * deg}},
       {{72.00 * deg, -38.76 * deg, -90.00 * deg}},
       {{72.00 * deg, -52.06 * deg, -90.00 * deg}}   //59
-	}};
+   }};
 
-   fYellowAlphaBetaGamma = {{
-		{{-44.27 * deg, -58.55 * deg, (4.54 + 180) * deg}},
-      {{-59.55 * deg, -60.47 * deg, 192.45 * deg}},
-      {{63.73 * deg, 58.55 * deg, 4.54 * deg}},
-      {{48.45 * deg, 60.47 * deg, (192.45 + 180) * deg}},
-      {{-8.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
-      {{-23.55 * deg, 60.47 * deg, 372.45 * deg}},
-      {{-80.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
-      {{84.45 * deg, -60.47 * deg, (372.45 + 180) * deg}},
-      {{27.73 * deg, -58.55 * deg, (4.54 + 180) * deg}},
-      {{12.45 * deg, -60.47 * deg, 192.45 * deg}}
-	}};
+   fYellowAlphaBetaGamma = {{{{-44.27 * deg, -58.55 * deg, (4.54 + 180) * deg}},
+                             {{-59.55 * deg, -60.47 * deg, 192.45 * deg}},
+                             {{63.73 * deg, 58.55 * deg, 4.54 * deg}},
+                             {{48.45 * deg, 60.47 * deg, (192.45 + 180) * deg}},
+                             {{-8.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
+                             {{-23.55 * deg, 60.47 * deg, 372.45 * deg}},
+                             {{-80.27 * deg, 58.55 * deg, (184.54 + 180) * deg}},
+                             {{84.45 * deg, -60.47 * deg, (372.45 + 180) * deg}},
+                             {{27.73 * deg, -58.55 * deg, (4.54 + 180) * deg}},
+                             {{12.45 * deg, -60.47 * deg, 192.45 * deg}}}};
 
    fGreyColour = G4Colour(0.9, 0.9, 0.9);
 }
@@ -199,12 +191,12 @@ G4int ApparatusDescantStructure::BuildDescantShell()
 
    // for construction of main DESCANT shell structure
    auto* alumSphere = new G4Sphere("descant sphere",
-                                       fStructureInnerRadius, fStructureOuterRadius, fStartPhi, fDeltaPhi, fStartTheta, fDeltaTheta);
+                                   fStructureInnerRadius, fStructureOuterRadius, fStartPhi, fDeltaPhi, fStartTheta, fDeltaTheta);
 
    // for the subtraction of each detector shape from the solid shell
    //red - cut
    auto* polyRed = new G4Polyhedra("polyRed", fStartPhi, fDeltaPhi, fNumSides, fNumZplanes, fZPlanes.data(), fInnerRadiusRed.data(), fOuterRadiusRed.data());
-   rotate               = new G4RotationMatrix;
+   rotate        = new G4RotationMatrix;
    rotate->rotateZ(20. * deg);
    fMoveCut = 120. * mm;
    move     = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
@@ -217,32 +209,32 @@ G4int ApparatusDescantStructure::BuildDescantShell()
    //green or yellow before cut
    auto* polyGreenYellow = new G4Polyhedra("polyGreenYellow", fStartPhi, fDeltaPhi, fNumSides, fNumZplanes, fZPlanes.data(), fInnerRadiusGreenYellow.data(), fOuterRadiusGreenYellow.data());
    //green after cut
-   rotate                           = new G4RotationMatrix;
-   fMoveCut                         = 65. * mm;
-   move                             = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
+   rotate             = new G4RotationMatrix;
+   fMoveCut           = 65. * mm;
+   move               = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
    auto* polyGreenCut = new G4SubtractionSolid("polyGreenCut", polyGreenYellow, subtractionBox, rotate, move);
    //yellow after cut
-   rotate                            = new G4RotationMatrix;
-   fMoveCut                          = 65. * mm;
-   move                              = G4ThreeVector(-fSubBoxX - fMoveCut, 0., 0.);
+   rotate              = new G4RotationMatrix;
+   fMoveCut            = 65. * mm;
+   move                = G4ThreeVector(-fSubBoxX - fMoveCut, 0., 0.);
    auto* polyYellowCut = new G4SubtractionSolid("polyYellowCut", polyGreenYellow, subtractionBox, rotate, move);
 
    // for construction of the back plates of each DESCANT detector
    // general
-   rotate                            = new G4RotationMatrix;
-   move                              = G4ThreeVector(0., 0., 0.);
-   auto*        shellBack     = new G4Polyhedra("shellBack", fStartPhi, fDeltaPhi, fNumSides, fNumZplanes, fZPlanesBack.data(), fInnerRadiusBack.data(), fOuterRadiusBack.data());
-   auto*             cylinder      = new G4Tubs("cylinder", fMinRadius, fMaxRadius, fHalfLength, fSubtractionStartPhi, fSubtractionDeltaPhi);
+   rotate              = new G4RotationMatrix;
+   move                = G4ThreeVector(0., 0., 0.);
+   auto* shellBack     = new G4Polyhedra("shellBack", fStartPhi, fDeltaPhi, fNumSides, fNumZplanes, fZPlanesBack.data(), fInnerRadiusBack.data(), fOuterRadiusBack.data());
+   auto* cylinder      = new G4Tubs("cylinder", fMinRadius, fMaxRadius, fHalfLength, fSubtractionStartPhi, fSubtractionDeltaPhi);
    auto* shellBackHole = new G4SubtractionSolid("shellBackWithHoles", shellBack, cylinder, rotate, move);
    // yellow
-   fMoveCut                            = 90. * mm;
-   rotate                              = new G4RotationMatrix;
-   move                                = G4ThreeVector(-fSubBoxX - fMoveCut, 0., 0.);
+   fMoveCut              = 90. * mm;
+   rotate                = new G4RotationMatrix;
+   move                  = G4ThreeVector(-fSubBoxX - fMoveCut, 0., 0.);
    auto* shellBackYellow = new G4SubtractionSolid("shellBackWithHolesYellow", shellBackHole, subtractionBox, rotate, move);
    // green
-   fMoveCut                           = 90. * mm;
-   rotate                             = new G4RotationMatrix;
-   move                               = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
+   fMoveCut             = 90. * mm;
+   rotate               = new G4RotationMatrix;
+   move                 = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
    auto* shellBackGreen = new G4SubtractionSolid("shellBackWithHolesGreen", shellBackHole, subtractionBox, rotate, move);
 
    // Colour
@@ -266,7 +258,7 @@ G4int ApparatusDescantStructure::BuildDescantShell()
    logicBackYellow->SetVisAttributes(fGreyColour);
 
    // for making the DESCANT shell
-   G4SubtractionSolid*              preSubtraction = nullptr;
+   G4SubtractionSolid*              preSubtraction  = nullptr;
    G4SubtractionSolid*              postSubtraction = nullptr;
    std::vector<G4SubtractionSolid*> descantShell;
 

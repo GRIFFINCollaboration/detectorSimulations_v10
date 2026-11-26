@@ -35,31 +35,31 @@ DetectionSystemSpice::DetectionSystemSpice()
    //-----------------------------//
    // Materials     			   //
    //-----------------------------//
-   : fWaferMaterial("Silicon"), fDetectorMountMaterial("Aluminum"), fAnnularClampMaterial("Peek"),       // CHECK ?
-   // ----------------------------
-   // Dimensions of Detector Mount
-   // ----------------------------
-   fDetectorMountLength(148 * mm), fDetectorMountWidth(130 * mm), fDetectorMountThickness(8 * mm),
-   fDetectorMountInnerRadius(52.8 * mm), fDetectorMountLipRadius(48.3 * mm), fDetectorMountLipThickness(1 * mm),
-   fDetectorMountAngularOffset(0 * deg),
-   fDetectorToTargetDistance(ApparatusSpiceTargetChamber::TargetChamberDistanceFromTarget() + 117.6 * mm),
-   fDetectorThickness(6 * mm),
-   // ---------------------------
-   // Dimensions of Annular Clamp
-   // ---------------------------
-   fAnnularClampThickness(2 * mm), fAnnularClampLength(19.2 * mm), fAnnularClampWidth(20 * mm),
-   fAnnularClampPlaneOffset(47.8 * mm),   //from beam line to first edge
-   //-----------------------------//
-   // parameters for the annular  //
-   // planar detector crystal     //
-   //-----------------------------//
-   fSiDetCrystalOuterDiameter(102. * mm), fSiDetCrystalInnerDiameter(10. * mm), fSiDetCrystalActiveInnerDiameter(16.0 * mm),
-   fSiDetCrystalActiveOuterDiameter(94.0 * mm), fSiDetRingRadii(3.9 * mm), fSiDetCrystalThickness(6.15 * mm),
-   fSiDetRadialSegments(10), fSiDetPhiSegments(12),
-   //-----------------------------//
-   // parameters for guard ring   //
-   //-----------------------------//
-   fSiDetGuardRingOuterDiameter(102 * mm), fSiDetGuardRingInnerDiameter(10 * mm)
+   : fWaferMaterial("Silicon"), fDetectorMountMaterial("Aluminum"), fAnnularClampMaterial("Peek"),   // CHECK ?
+     // ----------------------------
+     // Dimensions of Detector Mount
+     // ----------------------------
+     fDetectorMountLength(148 * mm), fDetectorMountWidth(130 * mm), fDetectorMountThickness(8 * mm),
+     fDetectorMountInnerRadius(52.8 * mm), fDetectorMountLipRadius(48.3 * mm), fDetectorMountLipThickness(1 * mm),
+     fDetectorMountAngularOffset(0 * deg),
+     fDetectorToTargetDistance(ApparatusSpiceTargetChamber::TargetChamberDistanceFromTarget() + 117.6 * mm),
+     fDetectorThickness(6 * mm),
+     // ---------------------------
+     // Dimensions of Annular Clamp
+     // ---------------------------
+     fAnnularClampThickness(2 * mm), fAnnularClampLength(19.2 * mm), fAnnularClampWidth(20 * mm),
+     fAnnularClampPlaneOffset(47.8 * mm),   //from beam line to first edge
+     //-----------------------------//
+     // parameters for the annular  //
+     // planar detector crystal     //
+     //-----------------------------//
+     fSiDetCrystalOuterDiameter(102. * mm), fSiDetCrystalInnerDiameter(10. * mm), fSiDetCrystalActiveInnerDiameter(16.0 * mm),
+     fSiDetCrystalActiveOuterDiameter(94.0 * mm), fSiDetRingRadii(3.9 * mm), fSiDetCrystalThickness(6.15 * mm),
+     fSiDetRadialSegments(10), fSiDetPhiSegments(12),
+     //-----------------------------//
+     // parameters for guard ring   //
+     //-----------------------------//
+     fSiDetGuardRingOuterDiameter(102 * mm), fSiDetGuardRingInnerDiameter(10 * mm)
 {
 }
 
@@ -67,7 +67,7 @@ DetectionSystemSpice::~DetectionSystemSpice()
 {
    delete fDetectorMountLog;
    delete fAnnularClampLog;
-   for(auto& siliLog : fSiliLog) { delete siliLog;	}
+   for(auto& siliLog : fSiliLog) { delete siliLog; }
 }
 
 //---------------------------------------------------------//
@@ -96,10 +96,10 @@ void DetectionSystemSpice::PlaceDetectorMount(G4LogicalVolume* ExpHallLog)
    G4double      z_offset = -fDetectorMountThickness / 2. + detector_mount_gap;
    G4ThreeVector offset(0, 0, z_offset);
 
-   pos                      = pos + offset;
-   auto* rotate = new G4RotationMatrix(fDetectorMountAngularOffset, 0, 0);
-   fDetectorMountPhys       = new G4PVPlacement(rotate, pos, fDetectorMountLog,
-                                                "detector_mount", ExpHallLog, false, 0);
+   pos                = pos + offset;
+   auto* rotate       = new G4RotationMatrix(fDetectorMountAngularOffset, 0, 0);
+   fDetectorMountPhys = new G4PVPlacement(rotate, pos, fDetectorMountLog,
+                                          "detector_mount", ExpHallLog, false, 0);
 
 }   // end::PlaceDetectorMount()
 
@@ -112,10 +112,10 @@ void DetectionSystemSpice::PlaceAnnularClamps(G4LogicalVolume* ExpHallLog)
    G4double      y_offset = (fAnnularClampPlaneOffset + fAnnularClampLength / 2.) * sin(fDetectorMountAngularOffset + 45 * deg);
    G4ThreeVector offset(-x_offset, -y_offset, z_offset);
 
-   pos                      = pos + offset;
-   auto* rotate = new G4RotationMatrix(fDetectorMountAngularOffset + 45 * deg, 0, 0);
-   fAnnularClampPhys        = new G4PVPlacement(rotate, pos, fAnnularClampLog, "annular_clamp", ExpHallLog,
-                                                false, 0);
+   pos               = pos + offset;
+   auto* rotate      = new G4RotationMatrix(fDetectorMountAngularOffset + 45 * deg, 0, 0);
+   fAnnularClampPhys = new G4PVPlacement(rotate, pos, fAnnularClampLog, "annular_clamp", ExpHallLog,
+                                         false, 0);
 
 }   // end::PlaceAnnularClamps()
 
@@ -150,7 +150,7 @@ G4int DetectionSystemSpice::BuildPlaceSiliconWafer(G4LogicalVolume* ExpHallLog)
    G4double tube_dPhi = 2. * M_PI * rad;
 
    // Detector crystal mother
-   auto*          siDetMother    = new G4Tubs("siDetMother", (fSiDetGuardRingInnerDiameter) / 2.0, (fSiDetGuardRingOuterDiameter) / 2.0, (fSiDetCrystalThickness) / 2.0, 0, tube_dPhi);
+   auto* siDetMother    = new G4Tubs("siDetMother", (fSiDetGuardRingInnerDiameter) / 2.0, (fSiDetGuardRingOuterDiameter) / 2.0, (fSiDetCrystalThickness) / 2.0, 0, tube_dPhi);
    auto* siDetMotherLog = new G4LogicalVolume(siDetMother, matWorld, "fDetActiveLog", nullptr, nullptr, nullptr);
    siDetMotherLog->SetVisAttributes(vis_att_hid);
    fSiliLog.push_back(siDetMotherLog);
@@ -182,7 +182,7 @@ G4int DetectionSystemSpice::BuildPlaceSiliconWafer(G4LogicalVolume* ExpHallLog)
    }
 
    for(int r = 0; r < fSiDetRadialSegments; r++) {
-      auto*          siDetSegment  = new G4Tubs("siDetSegment", (fSiDetCrystalActiveInnerDiameter / 2.0) + (fSiDetRingRadii * (r)), (fSiDetCrystalActiveInnerDiameter / 2.0) + (fSiDetRingRadii * (r + 1)), (fSiDetCrystalThickness) / 2.0, 0, divided_tube_dPhi);
+      auto* siDetSegment  = new G4Tubs("siDetSegment", (fSiDetCrystalActiveInnerDiameter / 2.0) + (fSiDetRingRadii * (r)), (fSiDetCrystalActiveInnerDiameter / 2.0) + (fSiDetRingRadii * (r + 1)), (fSiDetCrystalThickness) / 2.0, 0, divided_tube_dPhi);
       auto* fSiSegmentLog = new G4LogicalVolume(siDetSegment, material, "fSiSegmentLog", nullptr, nullptr, nullptr);
       fSiSegmentLog->SetVisAttributes(vis_att);
       fSiliLog.push_back(fSiSegmentLog);
@@ -254,20 +254,20 @@ void DetectionSystemSpice::BuildDetectorMount()
    G4double clamp_half_length    = fAnnularClampLength / 2.;
 
    // ** Shapes
-   auto*  mount_box        = new G4Box("mount_box", box_half_width, box_half_length, box_half_thickness);
+   auto* mount_box        = new G4Box("mount_box", box_half_width, box_half_length, box_half_thickness);
    auto* inner_radius_cut = new G4Tubs("inner_radius_cut", 0, lip_radius, 2 * box_half_thickness, 0, 360 * deg);
    auto* lip_cut          = new G4Tubs("lip_cut", 0, box_cut_radius, box_half_thickness, 0, 360 * deg);
-   auto*  annular_clamp    = new G4Box("annular_clamp", clamp_half_width, clamp_half_length, clamp_half_thickness);
+   auto* annular_clamp    = new G4Box("annular_clamp", clamp_half_width, clamp_half_length, clamp_half_thickness);
 
-   auto* detector_mount_pre = new G4SubtractionSolid("detector_mount_pre", mount_box, inner_radius_cut);
-   G4ThreeVector       trans(0, 0, fDetectorMountLipThickness);
-   auto* detector_mount = new G4SubtractionSolid("detector_mount", detector_mount_pre, lip_cut, nullptr, trans);
+   auto*         detector_mount_pre = new G4SubtractionSolid("detector_mount_pre", mount_box, inner_radius_cut);
+   G4ThreeVector trans(0, 0, fDetectorMountLipThickness);
+   auto*         detector_mount = new G4SubtractionSolid("detector_mount", detector_mount_pre, lip_cut, nullptr, trans);
 
-   G4double            plane_offset = (fAnnularClampPlaneOffset + clamp_half_length) / sqrt(2.);
-   G4double            z_offset     = box_half_thickness;
-   G4ThreeVector       move(plane_offset, plane_offset, z_offset);
-   auto*   rotate          = new G4RotationMatrix(45 * deg, 0, 0);
-   auto* detector_mount2 = new G4SubtractionSolid("detector_mount2", detector_mount, annular_clamp, rotate, move);
+   G4double      plane_offset = (fAnnularClampPlaneOffset + clamp_half_length) / sqrt(2.);
+   G4double      z_offset     = box_half_thickness;
+   G4ThreeVector move(plane_offset, plane_offset, z_offset);
+   auto*         rotate          = new G4RotationMatrix(45 * deg, 0, 0);
+   auto*         detector_mount2 = new G4SubtractionSolid("detector_mount2", detector_mount, annular_clamp, rotate, move);
    move.setX(-plane_offset);
    rotate->rotateZ(90 * deg);
    auto* detector_mount3 = new G4SubtractionSolid("detector_mount3", detector_mount2, annular_clamp, rotate, move);
@@ -305,14 +305,14 @@ void DetectionSystemSpice::BuildAnnularClamps()
    auto* annular_clamp = new G4Box("annular_clamp", clamp_half_width, clamp_half_length, clamp_half_thickness);
 
    G4ThreeVector move(2 * beam_clamp_distance, 0, 0);
-   auto* double_clamps = new G4UnionSolid("double_clamps", annular_clamp, annular_clamp, nullptr, move);
+   auto*         double_clamps = new G4UnionSolid("double_clamps", annular_clamp, annular_clamp, nullptr, move);
 
-   auto*        annular_clamp2 = new G4Box("annular_clamp2", clamp_half_length, clamp_half_width, clamp_half_thickness);
+   auto*         annular_clamp2 = new G4Box("annular_clamp2", clamp_half_length, clamp_half_width, clamp_half_thickness);
    G4ThreeVector trans(0, 2 * beam_clamp_distance, 0);
-   auto* double_clamps2 = new G4UnionSolid("double_clamps2", annular_clamp2, annular_clamp2, nullptr, trans);
+   auto*         double_clamps2 = new G4UnionSolid("double_clamps2", annular_clamp2, annular_clamp2, nullptr, trans);
 
    G4ThreeVector trans2(beam_clamp_distance, -beam_clamp_distance, 0);
-   auto* four_clamps = new G4UnionSolid("four_clamps", double_clamps, double_clamps2, nullptr, trans2);
+   auto*         four_clamps = new G4UnionSolid("four_clamps", double_clamps, double_clamps2, nullptr, trans2);
 
    // ** Logical
    G4Material* AnnularClampMaterial = G4Material::GetMaterial(fAnnularClampMaterial);

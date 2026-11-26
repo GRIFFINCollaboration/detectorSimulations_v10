@@ -29,38 +29,38 @@ DetectionSystemSceptar::DetectionSystemSceptar()
    // Detector Properties
    /////////////////////////////////////////////////////////////////////
    : fSeparateHemispheres(1.0 * mm), fConvert(0.0254 * m),   //Needed to convert inches to meters
-   fSquareScintillatorLength(1.194 * fConvert), fSquareScintillatorWidth(0.449 * fConvert), fSquareScintillatorThickness(fConvert / 16.0),
-   fAngledScintillatorLength(1.003 * fConvert), fAngledScintillatorLongWidth(1.045 * fConvert), fAngledScintillatorShortWidth(0.690 * fConvert),
-   fAngledScintillatorThickness(fConvert / 16.0), fMylarThickness(0.01 * mm), fScintGap(0.75 * mm),
-   fScintAngle1(36.0 * deg), fScintAngleMove(18.0 * deg),
-   //*********This angle is the tapering along the length (10.05)
-   fScintAngle2(atan((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength))),
-   //*********This angle is the slight tapering of the sides (34.765))
-   fScintAngle3(acos(cos(fScintAngle1) / cos(fScintAngle2))),
-   //%%%%% This is the angle that defines the packed
-   //%%%%% configuration of the angledScints
-   //%%%%%
-   fScintAngle4(asin((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength * tan(fScintAngle1)))),
-   //%%%%% This is the radial distance from the center of the
-   //%%%%% pentagon formed by the squareDetectors to the
-   //%%%%% center of any one of the squareDetectors in that pentagon
-   //%%%%% The gap between scintillators and the mylar coating are taken into account
-   //%%%%%
-   fSquareScintRadialDistance(((fSquareScintillatorLength + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) * tan((M_PI / 2.0) - fScintAngle1) - (fSquareScintillatorThickness + 2.0 * fMylarThickness)) / 2.0),
-   //%%%%% This is the radial distance from the axis of the
-   //%%%%% pentagon formed by the angledDetectors to the
-   //%%%%% center of any one of the angledDetectors in that pentagon
-   //%%%%% The gap between the scintillators and the mylar coating are taken into account
-   //%%%%%
-   fAngledScintRadialDistance(0.5 * (((fAngledScintillatorShortWidth + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) / tan(fScintAngle1)) + (fAngledScintillatorLength + 2.0 * fMylarThickness) * sin(fScintAngle4) - (fAngledScintillatorThickness + 2.0 * fMylarThickness) * cos(fScintAngle4))),
-   //%%%%% This is the distance from the origin, along-y that
-   //%%%%% the angledScints need to be moved to give
-   //%%%%% proper alignment with the squareScints
-   //%%%%% The mylar coating is taken into account
-   //%%%%%
-   fAngledScintMoveBack(fSquareScintillatorWidth - (fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness - 0.5 * fAngledScintillatorLongWidth / tan(fScintAngle1)) / tan(atan((fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness) / fSquareScintillatorWidth)) + 0.5 * fAngledScintillatorLength * cos(fScintAngle4)),
-   fDelrinInnerRadius(3.275 * fConvert), fDelrinOuterRadius(3.475 * fConvert), fDelrin2InnerRadius(8.90 * cm), fDelrin2OuterRadius(9.90 * cm),
-   fHevimetInnerRadius(9.906 * cm), fHevimetOuterRadius(12.446 * cm), fDelrinHoleRadius(1.25 * fConvert)
+     fSquareScintillatorLength(1.194 * fConvert), fSquareScintillatorWidth(0.449 * fConvert), fSquareScintillatorThickness(fConvert / 16.0),
+     fAngledScintillatorLength(1.003 * fConvert), fAngledScintillatorLongWidth(1.045 * fConvert), fAngledScintillatorShortWidth(0.690 * fConvert),
+     fAngledScintillatorThickness(fConvert / 16.0), fMylarThickness(0.01 * mm), fScintGap(0.75 * mm),
+     fScintAngle1(36.0 * deg), fScintAngleMove(18.0 * deg),
+     //*********This angle is the tapering along the length (10.05)
+     fScintAngle2(atan((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength))),
+     //*********This angle is the slight tapering of the sides (34.765))
+     fScintAngle3(acos(cos(fScintAngle1) / cos(fScintAngle2))),
+     //%%%%% This is the angle that defines the packed
+     //%%%%% configuration of the angledScints
+     //%%%%%
+     fScintAngle4(asin((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength * tan(fScintAngle1)))),
+     //%%%%% This is the radial distance from the center of the
+     //%%%%% pentagon formed by the squareDetectors to the
+     //%%%%% center of any one of the squareDetectors in that pentagon
+     //%%%%% The gap between scintillators and the mylar coating are taken into account
+     //%%%%%
+     fSquareScintRadialDistance(((fSquareScintillatorLength + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) * tan((M_PI / 2.0) - fScintAngle1) - (fSquareScintillatorThickness + 2.0 * fMylarThickness)) / 2.0),
+     //%%%%% This is the radial distance from the axis of the
+     //%%%%% pentagon formed by the angledDetectors to the
+     //%%%%% center of any one of the angledDetectors in that pentagon
+     //%%%%% The gap between the scintillators and the mylar coating are taken into account
+     //%%%%%
+     fAngledScintRadialDistance(0.5 * (((fAngledScintillatorShortWidth + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) / tan(fScintAngle1)) + (fAngledScintillatorLength + 2.0 * fMylarThickness) * sin(fScintAngle4) - (fAngledScintillatorThickness + 2.0 * fMylarThickness) * cos(fScintAngle4))),
+     //%%%%% This is the distance from the origin, along-y that
+     //%%%%% the angledScints need to be moved to give
+     //%%%%% proper alignment with the squareScints
+     //%%%%% The mylar coating is taken into account
+     //%%%%%
+     fAngledScintMoveBack(fSquareScintillatorWidth - (fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness - 0.5 * fAngledScintillatorLongWidth / tan(fScintAngle1)) / tan(atan((fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness) / fSquareScintillatorWidth)) + 0.5 * fAngledScintillatorLength * cos(fScintAngle4)),
+     fDelrinInnerRadius(3.275 * fConvert), fDelrinOuterRadius(3.475 * fConvert), fDelrin2InnerRadius(8.90 * cm), fDelrin2OuterRadius(9.90 * cm),
+     fHevimetInnerRadius(9.906 * cm), fHevimetOuterRadius(12.446 * cm), fDelrinHoleRadius(1.25 * fConvert)
 {
 }
 
@@ -101,8 +101,8 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
 
    G4double extra = 2.0 * fMylarThickness;
 
-   auto* rotate = new G4RotationMatrix;
-   G4ThreeVector     move;
+   auto*         rotate = new G4RotationMatrix;
+   G4ThreeVector move;
 
    auto* rotateSquareScint1 = new G4RotationMatrix;
    rotateSquareScint1->rotateX(M_PI / 2.0);
@@ -423,8 +423,8 @@ G4int DetectionSystemSceptar::ConstructScintillator()
    fSquareScintillatorLog = new G4LogicalVolume(squareScintillator, materialBc404, "sceptarSquareScintillatorLog", nullptr, nullptr, nullptr);
    fSquareScintillatorLog->SetVisAttributes(scintillatorVisAtt);
 
-   auto* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssemblySquare->AddPlacedVolume(fSquareMylarLog, moveNull, rotateNull);
    fAssemblySquareSD->AddPlacedVolume(fSquareScintillatorLog, moveNull, rotateNull);
@@ -471,8 +471,8 @@ G4int DetectionSystemSceptar::ConstructDelrinShell()
    fDelrinShellLog = new G4LogicalVolume(shell, materialDelrin, "DelrinShellLog", nullptr, nullptr, nullptr);
    fDelrinShellLog->SetVisAttributes(DelrinVisAtt);
 
-   auto* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssembly->AddPlacedVolume(fDelrinShellLog, moveNull, rotateNull);
 
@@ -503,8 +503,8 @@ G4int DetectionSystemSceptar::Construct2ndDelrinShell()
    fDelrinShell2Log = new G4LogicalVolume(shell2, materialDelrin, "DelrinShell2Log", nullptr, nullptr, nullptr);
    fDelrinShell2Log->SetVisAttributes(Delrin2VisAtt);
 
-   auto* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssembly->AddPlacedVolume(fDelrinShell2Log, moveNull, rotateNull);
 
@@ -536,8 +536,8 @@ G4int DetectionSystemSceptar::ConstructHevimetShell()
    fHevimetShellLog = new G4LogicalVolume(shell3, materialHevimet, "HevimetShellLog", nullptr, nullptr, nullptr);
    fHevimetShellLog->SetVisAttributes(HevimetVisAtt);
 
-   auto* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssembly->AddPlacedVolume(fHevimetShellLog, moveNull, rotateNull);
 
@@ -573,8 +573,8 @@ G4SubtractionSolid* DetectionSystemSceptar::SquareMylarWithCut() const
 
    G4Trd* scintCut = SquareScintillator();
 
-   auto* rotateCut = new G4RotationMatrix;
-   G4ThreeVector     moveCut(0, 0, 0);
+   auto*         rotateCut = new G4RotationMatrix;
+   G4ThreeVector moveCut(0, 0, 0);
 
    return new G4SubtractionSolid("squareMylarWithCut", squareMylar, scintCut, rotateCut, moveCut);
 }   //end ::squareMylar
@@ -646,8 +646,8 @@ G4SubtractionSolid* DetectionSystemSceptar::AngledMylarWithCut() const
 
    G4SubtractionSolid* scintCut = AngledScintillator();
 
-   auto* rotateCut = new G4RotationMatrix;
-   G4ThreeVector     moveCut(0, 0, 0);
+   auto*         rotateCut = new G4RotationMatrix;
+   G4ThreeVector moveCut(0, 0, 0);
 
    return new G4SubtractionSolid("angledMylarWithCut", angledMylar, scintCut, rotateCut, moveCut);
 }   //end ::angledMylar

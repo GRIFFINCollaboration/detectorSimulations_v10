@@ -65,7 +65,7 @@ public:
    G4double TransZ(G4double x, G4double z, G4double theta);
 
    // For detector specific dead layers
-	G4int PlaceDeadLayerSpecificCrystal(G4LogicalVolume* expHallLog, G4int detectorNumber, G4int positionNumber, G4bool posTigress);
+   G4int PlaceDeadLayerSpecificCrystal(G4LogicalVolume* expHallLog, G4int detectorNumber, G4int positionNumber, G4bool posTigress);
    G4int PlaceEverythingButCrystals(G4LogicalVolume* expHallLog, G4int detectorNumber, G4int positionNumber, G4bool posTigress);
 
    void SetDeadLayer(G4int detNum, G4int cryNum, G4double deadLayer) { fGriffinDeadLayers[detNum][cryNum] = deadLayer; }
@@ -99,7 +99,7 @@ private:
 
    G4bool fSurfCheck;
 
-	std::array<std::array<double, 5>, 20> fCoords;
+   std::array<std::array<double, 5>, 20> fCoords;
 
    //Jun 21, 2005, Epapr7.80: modification to the prototype suppressor shield,
    //since the hevimet collimators they provided were too big, and therefore the
@@ -273,17 +273,17 @@ private:
    G4AssemblyVolume* fRightSuppressorExtensionAssembly{nullptr};
    G4AssemblyVolume* fSuppressorBackAssembly{nullptr};
    // For detector specific dead layers
-	std::array<G4AssemblyVolume*, 4> fAssemblyCry;
+   std::array<G4AssemblyVolume*, 4> fAssemblyCry;
    std::array<G4AssemblyVolume*, 4> fGermaniumAssemblyCry;
    std::array<G4AssemblyVolume*, 4> fLeftSuppressorCasingAssemblyCry;
    std::array<G4AssemblyVolume*, 4> fRightSuppressorCasingAssemblyCry;
    std::array<G4AssemblyVolume*, 4> fLeftSuppressorExtensionAssemblyCry;
    std::array<G4AssemblyVolume*, 4> fRightSuppressorExtensionAssemblyCry;
    std::array<G4AssemblyVolume*, 4> fSuppressorBackAssemblyCry;
-   G4AssemblyVolume* fSuppressorShellAssembly{nullptr};
-   G4AssemblyVolume* fBackAndSideSuppressorShellAssembly{nullptr};
-   G4AssemblyVolume* fExtensionSuppressorShellAssembly{nullptr};
-   G4AssemblyVolume* fHevimetAssembly{nullptr};
+   G4AssemblyVolume*                fSuppressorShellAssembly{nullptr};
+   G4AssemblyVolume*                fBackAndSideSuppressorShellAssembly{nullptr};
+   G4AssemblyVolume*                fExtensionSuppressorShellAssembly{nullptr};
+   G4AssemblyVolume*                fHevimetAssembly{nullptr};
 
    // Logical volumes
    G4LogicalVolume* fAirBoxLog{nullptr};
@@ -454,9 +454,9 @@ private:
    G4double fCrystalDistFromOrigin;
 
    // For detector specific dead layers
-	std::array<std::array<G4double, 4>, 16> fGriffinDeadLayers;
-   std::array<G4Colour, 4> fGriffinCrystalColours;
-   std::array<G4Colour, 4> fGriffinDeadLayerColours;
+   std::array<std::array<G4double, 4>, 16> fGriffinDeadLayers;
+   std::array<G4Colour, 4>                 fGriffinCrystalColours;
+   std::array<G4Colour, 4>                 fGriffinDeadLayerColours;
 
    // internal methods
    void BuildOneDetector(G4int det);

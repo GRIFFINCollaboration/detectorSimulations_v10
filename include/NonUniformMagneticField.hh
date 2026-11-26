@@ -11,7 +11,7 @@ class G4MagIntegratorStepper;
 
 class NonUniformMagneticField {
 public:
-	explicit NonUniformMagneticField(const char* fieldName = "./", G4double zOffset = 0., G4double zRotation = 0.);
+   explicit NonUniformMagneticField(const char* fieldName = "./", G4double zOffset = 0., G4double zRotation = 0.);
    ~NonUniformMagneticField();
 
    void SetStepperType(G4int i) { fStepperType = i; }

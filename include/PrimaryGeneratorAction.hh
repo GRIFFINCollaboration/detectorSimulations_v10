@@ -60,7 +60,7 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
 public:
    explicit PrimaryGeneratorAction(HistoManager*);
    virtual ~PrimaryGeneratorAction();
-   void GeneratePrimaries(G4Event*) override;
+   void         GeneratePrimaries(G4Event*) override;
    virtual void GenerateKentuckyPrimaries(G4Event*);
 
    void SetNumberOfDecayingLaBrDetectors(G4int num) { fNumberOfDecayingLaBrDetectors = num; }

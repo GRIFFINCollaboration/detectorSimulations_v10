@@ -28,14 +28,14 @@
 
 ApparatusGriffinStructure::ApparatusGriffinStructure()
    : fStructureMaterial("G4_Al"), fRodMaterial("G4_STAINLESS-STEEL"), fInnerDistanceToSquareFace(470.0 * mm), fSquareAndTriangleFaceThickness(95.0 * mm),
-   fSquareHoleLength(314.0 * mm), fSquareHoleRoundedEdgeRadius(20.0 * mm), fTriangleOuterHoleRadius(120.65 * mm), fTriangleInnerHoleRadius(101.7 * mm),
-   fSquareRodHoleRadius((31.75 * mm) / 2.0), fSquareRodHoleInnerRadius(568.14 * mm), fSquareRodPositionFromCenterOfSquareFace((350.0 * mm) / 2.0),
-   fSquareRodTotalLength(570.0 * mm), fSquareBgoCutLength((118.5 * mm) * 2.0), fSquareBgoCutWidth(30.0 * mm), fSquareSquareAngle(144.74 * deg),
-   fSquareTriangleAngle(135.0 * deg), fLargeRingFrameInnerRadius(850.0 * mm), fLargeRingFrameOuterRadius(1100.0 * mm),
-   fLargeRingFrameThickness(50.8 * mm), fLargeRingFrameZPosition(240.0 * mm), fTriangleThetaAngle(54.735610317245360 * deg),
-   // Check surfaces to determine any problematic overlaps. Turn this on to have Geant4 check the surfaces.
-   // Do not leave this on, it will slow the DetectorConstruction process!
-   fSurfCheck(false)
+     fSquareHoleLength(314.0 * mm), fSquareHoleRoundedEdgeRadius(20.0 * mm), fTriangleOuterHoleRadius(120.65 * mm), fTriangleInnerHoleRadius(101.7 * mm),
+     fSquareRodHoleRadius((31.75 * mm) / 2.0), fSquareRodHoleInnerRadius(568.14 * mm), fSquareRodPositionFromCenterOfSquareFace((350.0 * mm) / 2.0),
+     fSquareRodTotalLength(570.0 * mm), fSquareBgoCutLength((118.5 * mm) * 2.0), fSquareBgoCutWidth(30.0 * mm), fSquareSquareAngle(144.74 * deg),
+     fSquareTriangleAngle(135.0 * deg), fLargeRingFrameInnerRadius(850.0 * mm), fLargeRingFrameOuterRadius(1100.0 * mm),
+     fLargeRingFrameThickness(50.8 * mm), fLargeRingFrameZPosition(240.0 * mm), fTriangleThetaAngle(54.735610317245360 * deg),
+     // Check surfaces to determine any problematic overlaps. Turn this on to have Geant4 check the surfaces.
+     // Do not leave this on, it will slow the DetectorConstruction process!
+     fSurfCheck(false)
 {
    /////////////////////////////////////////////////////////////////////
    // griffinCoords for GRIFFIN
@@ -209,11 +209,11 @@ G4int ApparatusGriffinStructure::Build()
 
 G4int ApparatusGriffinStructure::Place(G4LogicalVolume* expHallLog, G4int selector)
 {
-   G4ThreeVector     move   = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   auto* rotate = new G4RotationMatrix;
+   G4ThreeVector move   = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
+   auto*         rotate = new G4RotationMatrix;
 
    G4double alpha = 0.;
-   G4double beta = 0.;
+   G4double beta  = 0.;
    G4double gamma = 0.;
 
    G4int iSquare1   = 0;
@@ -302,7 +302,7 @@ G4int ApparatusGriffinStructure::BuildSquarePiece()
 {
    G4Material* material = G4Material::GetMaterial(fStructureMaterial);
    if(material == nullptr) {
-      G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the square piece! " << G4endl;
       return 0;
    }
 
@@ -334,7 +334,7 @@ G4int ApparatusGriffinStructure::BuildTrianglePiece()
 {
    G4Material* material = G4Material::GetMaterial(fStructureMaterial);
    if(material != nullptr) {
-      G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the triangle piece! " << G4endl;
       return 0;
    }
 
@@ -372,7 +372,7 @@ G4int ApparatusGriffinStructure::BuildLargeRingFrame()
 {
    G4Material* material = G4Material::GetMaterial(fStructureMaterial);
    if(material == nullptr) {
-      G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the large ring frame! " << G4endl;
       return 0;
    }
 
@@ -404,7 +404,7 @@ G4int ApparatusGriffinStructure::BuildRodPiece()
 {
    G4Material* material = G4Material::GetMaterial(fRodMaterial);
    if(material == nullptr) {
-      G4cout << " ----> Material " << fRodMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material " << fRodMaterial << " not found, cannot build the rod piece! " << G4endl;
       return 0;
    }
 
@@ -445,8 +445,8 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece() const
 {
    G4double innerRadius = 0.;
    G4double outerRadius = 0.;
-   G4double startPhi = 0.0 * deg;
-   G4double endPhi   = 360.0 * deg;
+   G4double startPhi    = 0.0 * deg;
+   G4double endPhi      = 360.0 * deg;
 
    G4double r           = fInnerDistanceToSquareFace + fSquareAndTriangleFaceThickness / 2.0;   // to centre of square solid
    G4double x           = r * tan(22.5 * deg);                                                  // half length of square side
@@ -466,7 +466,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece() const
    auto* cutBgo = new G4Box("cutBgo", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // snip first bgo slot
-   G4ThreeVector moveCut = G4ThreeVector(-1.0 * (x - fSquareBgoCutWidth / 2.0 + extraCut), 0.0 * mm, 0.0 * mm);   // halfLengthX, the outer length of the original square
+   G4ThreeVector moveCut   = G4ThreeVector(-1.0 * (x - fSquareBgoCutWidth / 2.0 + extraCut), 0.0 * mm, 0.0 * mm);   // halfLengthX, the outer length of the original square
    auto*         rotateCut = new G4RotationMatrix;
    rotateCut->rotateY(22.5 * deg);
 
@@ -593,9 +593,9 @@ G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece() const
    G4double halfLengthZ = fSquareAndTriangleFaceThickness / 2.0;
 
    // equilateral triangle is inscribed in a circle of radius a.
-   G4double innerRadius                           = 0.0 * mm;
-   G4double outerRadius                           = (2.0 * halfLengthX) / (sqrt(3));
-   auto* griffinStructureTrianglePlate = new G4Tubs("griffinStructureTrianglePlate", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   G4double innerRadius                   = 0.0 * mm;
+   G4double outerRadius                   = (2.0 * halfLengthX) / (sqrt(3));
+   auto*    griffinStructureTrianglePlate = new G4Tubs("griffinStructureTrianglePlate", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    G4SubtractionSolid* truncatedThreeSidedCylinder = TruncatedThreeSidedCylinder();
 
@@ -612,7 +612,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece() const
    G4double cutHalfLengthX = 1.0 * r;
    G4double cutHalfLengthY = 2.0 * r;
    G4double cutHalfLengthZ = 2.0 * r;
-   auto* cutSide = new G4Box("cutSide", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto*    cutSide        = new G4Box("cutSide", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    G4double theta = ((90.0 * deg - fTriangleThetaAngle) - 22.5 * deg);
 
@@ -697,7 +697,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquareWithRoundedCorners() const
 
    // 1st corner
    G4ThreeVector move   = G4ThreeVector(1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 0.0 * mm);
-   auto* rotate = new G4RotationMatrix;
+   auto*         rotate = new G4RotationMatrix;
 
    auto* griffinStructureSquarePlate2 = new G4SubtractionSolid("griffinStructureSquarePlate2", griffinStructureSquarePlate1, roundedCorner, rotate, move);
 

@@ -182,9 +182,9 @@ private:
    //-----------------------------
    // Dimensions of Target Chamber
    //-----------------------------
-   static G4double fTargetChamberDistanceFromTarget;
-	std::array<G4int, 6> fTargetWheelTargetPos = {{ 0, 0, 1, 0, 1, 0 }};
-   G4double fTargetWheelFaceZ{0. * CLHEP::mm};
+   static G4double      fTargetChamberDistanceFromTarget;
+   std::array<G4int, 6> fTargetWheelTargetPos = {{0, 0, 1, 0, 1, 0}};
+   G4double             fTargetWheelFaceZ{0. * CLHEP::mm};
 
    G4double fTargetChamberCylinderInnerRadius;
    G4double fTargetChamberCylinderOuterRadius;

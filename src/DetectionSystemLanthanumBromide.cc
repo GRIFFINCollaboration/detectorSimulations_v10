@@ -49,16 +49,16 @@ DetectionSystemLanthanumBromide::DetectionSystemLanthanumBromide()
    //  NaI Crystal - Used as first-order estimate of Lanthanum Bromide Crystal
    //
    : fDetailViewEndAngle(360.0 * deg), fCrystalMaterial("CeriumDopedLanthanumBromide"),
-   fCanMaterial("G4_Al"), fSealMaterial("G4_RUBBER_NEOPRENE"), fDiscMaterial("G4_POLYETHYLENE"), fPackingMaterial("G4_ALUMINUM_OXIDE"),
-   fCrystalLengthZ(2.0 * inchtocm * cm), fCrystalInnerRadius(0.0 * cm), fCrystalOuterRadius(1.0 * inchtocm * cm),
-   fPackingLengthZ(fCrystalLengthZ), fPackingInnerRadius(fCrystalOuterRadius), fPackingOuterRadius(0.0625 * inchtocm * cm + fCrystalOuterRadius),
-   fPackingLidInnerRadius(0.0 * cm), fPackingLidOuterRadius(fPackingOuterRadius), fPackingFrontLidThickness(0.0625 * inchtocm * cm),
-   fDiscLidInnerRadius(0.0 * cm), fDiscLidOuterRadius(fPackingLidOuterRadius), fDiscFrontLidThickness(0.006 * inchtocm * cm),
-   fSealLidInnerRadius(0.0 * cm), fSealLidOuterRadius(fPackingLidOuterRadius), fSealFrontLidThickness(0.04 * inchtocm * cm),
-   fCanLengthZ(fCrystalLengthZ + fPackingFrontLidThickness + fDiscFrontLidThickness + fSealFrontLidThickness),
-   fCanInnerRadius(fPackingOuterRadius), fCanOuterRadius(0.019 * inchtocm * cm + fPackingOuterRadius),
-   fCanLidInnerRadius(0.0 * cm), fCanLidOuterRadius(fCanOuterRadius), fCanFrontLidThickness(0.019 * inchtocm * cm), fCanBackLidThickness(0.019 * inchtocm * cm),
-   fDetectorLengthZ(fCrystalLengthZ + fPackingFrontLidThickness + fDiscFrontLidThickness + fSealFrontLidThickness + fCanFrontLidThickness + fCanBackLidThickness)
+     fCanMaterial("G4_Al"), fSealMaterial("G4_RUBBER_NEOPRENE"), fDiscMaterial("G4_POLYETHYLENE"), fPackingMaterial("G4_ALUMINUM_OXIDE"),
+     fCrystalLengthZ(2.0 * inchtocm * cm), fCrystalInnerRadius(0.0 * cm), fCrystalOuterRadius(1.0 * inchtocm * cm),
+     fPackingLengthZ(fCrystalLengthZ), fPackingInnerRadius(fCrystalOuterRadius), fPackingOuterRadius(0.0625 * inchtocm * cm + fCrystalOuterRadius),
+     fPackingLidInnerRadius(0.0 * cm), fPackingLidOuterRadius(fPackingOuterRadius), fPackingFrontLidThickness(0.0625 * inchtocm * cm),
+     fDiscLidInnerRadius(0.0 * cm), fDiscLidOuterRadius(fPackingLidOuterRadius), fDiscFrontLidThickness(0.006 * inchtocm * cm),
+     fSealLidInnerRadius(0.0 * cm), fSealLidOuterRadius(fPackingLidOuterRadius), fSealFrontLidThickness(0.04 * inchtocm * cm),
+     fCanLengthZ(fCrystalLengthZ + fPackingFrontLidThickness + fDiscFrontLidThickness + fSealFrontLidThickness),
+     fCanInnerRadius(fPackingOuterRadius), fCanOuterRadius(0.019 * inchtocm * cm + fPackingOuterRadius),
+     fCanLidInnerRadius(0.0 * cm), fCanLidOuterRadius(fCanOuterRadius), fCanFrontLidThickness(0.019 * inchtocm * cm), fCanBackLidThickness(0.019 * inchtocm * cm),
+     fDetectorLengthZ(fCrystalLengthZ + fPackingFrontLidThickness + fDiscFrontLidThickness + fSealFrontLidThickness + fCanFrontLidThickness + fCanBackLidThickness)
 {
    //G4double triangleThetaAngle = (180/M_PI)*(atan((1/sqrt(3))/sqrt((11/12) + (1/sqrt(2))))+atan((sqrt(2))/(1+sqrt(2))))*deg;
    G4double triangleThetaAngle = 54.735610317245360 * deg;
@@ -227,10 +227,10 @@ G4int DetectionSystemLanthanumBromide::BuildCrystalVolume()
    G4Tubs* crystalBlock = BuildCrystal();
 
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition = ((fCanFrontLidThickness + fSealFrontLidThickness + fDiscFrontLidThickness + fPackingFrontLidThickness) - (fCanBackLidThickness)) / 2.0;
-   G4ThreeVector     move      = zPosition * direction;
-   auto* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   G4double      zPosition = ((fCanFrontLidThickness + fSealFrontLidThickness + fDiscFrontLidThickness + fPackingFrontLidThickness) - (fCanBackLidThickness)) / 2.0;
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fCrystalBlockLog == nullptr) {
@@ -255,8 +255,8 @@ G4int DetectionSystemLanthanumBromide::BuildAluminumCanVolume()
    auto* visAtt = new G4VisAttributes(G4Colour(0.55, 0.38, 1.0));
    visAtt->SetVisibility(true);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Aluminum Can
@@ -328,8 +328,8 @@ G4int DetectionSystemLanthanumBromide::BuildPackingVolume()
    auto* visAtt = new G4VisAttributes(G4Colour(1.0, 0.0, 0.0));
    visAtt->SetVisibility(true);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Packing
@@ -382,8 +382,8 @@ G4int DetectionSystemLanthanumBromide::BuildDiscVolume()
    auto* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 1.0));
    visAtt->SetVisibility(true);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Front Lid
@@ -418,8 +418,8 @@ G4int DetectionSystemLanthanumBromide::BuildSealVolume()
    auto* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 0.0));
    visAtt->SetVisibility(true);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Front Lid

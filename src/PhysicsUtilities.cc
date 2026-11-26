@@ -65,8 +65,8 @@ double Physics::SolidAngleConversionEjectile(double BetaCm, double ejectileBetaC
 
    if(Denominator != 0) {
       return std::sqrt(GammaCmSquared) * (1 + std::cos(ejectileThetaCm) * BetaCm / ejectileBetaCm) / Denominator;
-	}
-	return -1.;
+   }
+   return -1.;
 }
 
 double Physics::SolidAngleConversionEjectile(double beamEnergy, double projectileMass, double targetMass, double ejectileMass, double recoilMass, double eEx, double ejectileThetaCm)
@@ -86,9 +86,9 @@ double Physics::SolidAngleConversionEjectile(double beamEnergy, double projectil
    double denominator = std::pow(gammaCmSquared * std::pow(std::cos(ejectileThetaCm) + betaCm / ejectileBetaCm, 2) + std::pow(std::sin(ejectileThetaCm), 2), 3. / 2.);
 
    if(denominator != 0) {
-		return std::sqrt(gammaCmSquared) * (1 + std::cos(ejectileThetaCm) * betaCm / ejectileBetaCm) / denominator;
-	}
-	return -1.;
+      return std::sqrt(gammaCmSquared) * (1 + std::cos(ejectileThetaCm) * betaCm / ejectileBetaCm) / denominator;
+   }
+   return -1.;
 }
 
 double Physics::SolidAngleConversionRecoil(double* x, double* par)
@@ -124,9 +124,9 @@ double Physics::ThetaLab(double BetaCm, double RecoilBetaCm, double RecoilThetaC
 
    if(Denominator != 0) {
       CosineThetaLab = std::sqrt(GammaCmSquared) * (CosinePlusBetaRatio) / Denominator;
-	} else {
+   } else {
       return -1.;
-	}
+   }
 
    return CLHEP::pi - std::acos(CosineThetaLab);
 }
@@ -150,9 +150,9 @@ double Physics::ThetaLab(double beamEnergy, double projectileMass, double target
 
    if(denominator != 0) {
       cosineThetaLab = std::sqrt(gammaCmSquared) * (cosinePlusBetaRatio) / denominator;
-	} else {
+   } else {
       return -1.;
-	}
+   }
 
    return CLHEP::pi - std::acos(cosineThetaLab);
 }
@@ -221,7 +221,7 @@ double Physics::ThetaCm(double BetaCm, double RecoilBetaCm, double RecoilThetaLa
 
    //check whether the denominator will be zero
    if(GammaTangensSquared == -1) {
-      G4cerr << __PRETTY_FUNCTION__ << ": GammaTangensSquared is -1" << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": GammaTangensSquared is -1" << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1.;
    }
 
@@ -240,7 +240,7 @@ double Physics::ThetaCm(double BetaCm, double RecoilBetaCm, double RecoilThetaLa
 double Physics::RelativisticGamma(double Beta)
 {
    if(Beta < 0 || Beta > 1) {
-      G4cerr << __PRETTY_FUNCTION__ << ": Beta is not in range 0-1: " << Beta << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": Beta is not in range 0-1: " << Beta << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1;
    }
 
@@ -274,7 +274,7 @@ double Physics::TRecoilCm(double ECm, double Eex, double EjectileMass, double Re
    double tfCm = TfCm(ECm, Eex, EjectileMass, RecoilMass);
 
    if(ECm == 0.) {
-      G4cerr << __PRETTY_FUNCTION__ << ": ECm is 0" << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": ECm is 0" << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1.;
    }
 
@@ -289,7 +289,7 @@ double Physics::TEjectileCm(double ECm, double Eex, double EjectileMass, double 
    double tfCm = TfCm(ECm, Eex, EjectileMass, RecoilMass);
 
    if(ECm == 0.) {
-      G4cerr << __PRETTY_FUNCTION__ << ": ECm is 0" << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": ECm is 0" << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1.;
    }
 
@@ -306,7 +306,7 @@ double Physics::BetaRecoilCm(double ECm, double Eex, double EjectileMass, double
    //check that neither denominator gets zero or sqrt gets imaginary
    //this is fulfilled if trecoilcm and RecoilMass are larger than zero (which they have to be anyway)
    if(tRecoilCm < 0 || RecoilMass < 0) {
-      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are 0" << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are 0" << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1;
    }
 
@@ -321,7 +321,7 @@ double Physics::BetaEjectileCm(double ECm, double Eex, double EjectileMass, doub
    //check that neither denominator gets zero or sqrt gets imaginary
    //this is fulfilled if tEjectileCm and EjectileMass are larger than zero (which they have to be anyway)
    if(tEjectileCm < 0 || EjectileMass < 0) {
-      G4cerr << __PRETTY_FUNCTION__ << ": either the ejectile mass (" << EjectileMass << ") or the ejectile kinetic energy in the cm system (" << tEjectileCm << ") are 0" << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": either the ejectile mass (" << EjectileMass << ") or the ejectile kinetic energy in the cm system (" << tEjectileCm << ") are 0" << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1;
    }
 
@@ -343,7 +343,7 @@ double Physics::ThetaRecoilCm(double Beta, double ECm, double Eex, double ThetaR
    //this seems to be the right combination, but why?
    if(ThetaRecoilLab < CLHEP::pi / 2.) {
       return std::acos((BetaRatio * GammaTangensSquared - std::sqrt(1. + GammaTangensSquared * (1. - std::pow(BetaRatio, 2)))) / (1 + GammaTangensSquared));
-	}
+   }
 
    return std::acos((BetaRatio * GammaTangensSquared + std::sqrt(1. + GammaTangensSquared * (1. - std::pow(BetaRatio, 2)))) / (1 + GammaTangensSquared));
 }
@@ -356,7 +356,7 @@ double Physics::CosineThetaRecoilCm(double Beta, double ECm, double Eex, double 
 
    //check whether the denominator will be zero or sqrt gets imaginary
    if(GammaTangensSquared == -1) {
-      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << GammaTangensSquared << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << GammaTangensSquared << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -2.;
    }
 
@@ -383,7 +383,7 @@ double Physics::CosineThetaEjectileCm(double Beta, double ECm, double Eex, doubl
 
    //check whether the denominator will be zero or sqrt gets imaginary
    if(GammaTangensSquared == -1) {
-      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << GammaTangensSquared << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << GammaTangensSquared << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -2.;
    }
 
@@ -410,7 +410,7 @@ double Physics::CosineThetaEjectileCm(double beamEnergy, double projectileMass, 
 
    //check whether the denominator will be zero or sqrt gets imaginary
    if(gammaTangensSquared == -1) {
-      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << gammaTangensSquared << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << gammaTangensSquared << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -2.;
    }
 
@@ -435,7 +435,7 @@ double Physics::BetaRecoilCm(double Beta, double ThetaRecoilLab, double ThetaRec
 
    //check whether the denominator will be zero
    if(Denominator == -1 || Denominator == 0 || Beta < 0 || Beta > 1) {
-      G4cerr << __PRETTY_FUNCTION__ << ": Beta is not in range 0-1: " << Beta << " or denominator is wrong: " << Denominator << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": Beta is not in range 0-1: " << Beta << " or denominator is wrong: " << Denominator << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1.;
    }
 
@@ -450,12 +450,12 @@ double Physics::Eex(double ECm, double Beta, double EjectileMass, double RecoilM
    //this one looks best in gnuplot (somewhat matches orbits output) and this and the other BetaRecoilCm solution give the only reasonable Eex-values (i.e. neither around 1e6 nor around -1e7)
 
    if((1 - std::pow(BetaRecoilCm(Beta, ThetaRecoilLab, ThetaRecoilCm), 2)) < 0) {
-      G4cerr << __PRETTY_FUNCTION__ << ": beta of recoil in cm is larger than 1: " << BetaRecoilCm(Beta, ThetaRecoilLab, ThetaRecoilCm) << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": beta of recoil in cm is larger than 1: " << BetaRecoilCm(Beta, ThetaRecoilLab, ThetaRecoilCm) << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1.;
    }
 
    if((std::pow(ECm, 2) + std::pow(RecoilMass, 2) - 2 * ECm * RecoilMass / std::sqrt(1 - std::pow(BetaRecoilCm(Beta, ThetaRecoilLab, ThetaRecoilCm), 2))) < 0) {
-      G4cerr << __PRETTY_FUNCTION__ << ": something is wrong" << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": something is wrong" << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1.;
    }
 
@@ -492,7 +492,7 @@ double Physics::TRecoilLab(double Beta, double ECm, double Eex, double ThetaReco
    }
 
    if(tRecoilCm < 0. || RecoilMass < 0. || cosThetaRecoilCm < -1. || cosThetaRecoilCm > 1.) {
-      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are 0 or the computation of theta of recoil in cm failed: " << cosThetaRecoilCm << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are 0 or the computation of theta of recoil in cm failed: " << cosThetaRecoilCm << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1;
    }
 
@@ -507,7 +507,7 @@ double Physics::TRecoilLab2(double Beta, double ECm, double Eex, double ThetaRec
    double cosThetaRecoilCm = std::cos(ThetaRecoilCm);
 
    if(tRecoilCm < 0. || RecoilMass < 0. || cosThetaRecoilCm < -1. || cosThetaRecoilCm > 1.) {
-      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are 0 or the computation of theta of recoil in cm failed: " << cosThetaRecoilCm << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are 0 or the computation of theta of recoil in cm failed: " << cosThetaRecoilCm << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1;
    }
 
@@ -527,7 +527,7 @@ double Physics::TEjectileLab(double Beta, double ECm, double Eex, double ThetaEj
    }
 
    if(tEjectileCm < 0. || RecoilMass < 0. || cosThetaEjectileCm < -1. || cosThetaEjectileCm > 1.) {
-      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tEjectileCm << ") are 0 or the computation of theta of recoil in cm failed: " << cosThetaEjectileCm << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tEjectileCm << ") are 0 or the computation of theta of recoil in cm failed: " << cosThetaEjectileCm << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1;
    }
 
@@ -584,7 +584,7 @@ double Physics::ThetaRecoilCm(double Beta, double ECm, double ThetaRecoilLab, do
    //this seems to be the right combination, but why?
    if(ThetaRecoilLab < CLHEP::pi / 2.) {
       return std::acos((BetaRatio * GammaTangensSquared - std::sqrt(1. + GammaTangensSquared * (1. - std::pow(BetaRatio, 2)))) / (1 + GammaTangensSquared));
-	}
+   }
 
    return std::acos((BetaRatio * GammaTangensSquared + std::sqrt(1. + GammaTangensSquared * (1. - std::pow(BetaRatio, 2)))) / (1 + GammaTangensSquared));
 }
@@ -597,7 +597,7 @@ double Physics::CosineThetaRecoilCm(double Beta, double ECm, double ThetaRecoilL
 
    //check whether the denominator will be zero or sqrt gets imaginary
    if(GammaTangensSquared == -1) {
-      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << GammaTangensSquared << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": the denominator will be zero: " << GammaTangensSquared << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -2.;
    }
 
@@ -620,7 +620,7 @@ double Physics::TRecoilCm(double ECm, double EjectileMass, double RecoilMass)
    double tfCm = TfCm(ECm, EjectileMass, RecoilMass);
 
    if(ECm == 0.) {
-      G4cerr << __PRETTY_FUNCTION__ << ": ECm is 0" << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": ECm is 0" << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1.;
    }
 
@@ -640,7 +640,7 @@ double Physics::TRecoilLab(double Beta, double ECm, double ThetaRecoilLab, doubl
    }
 
    if(tRecoilCm < 0. || RecoilMass < 0. || cosThetaRecoilCm < -1. || cosThetaRecoilCm > 1.) {
-      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are less than 0 or the computation of theta of recoil in cm failed: " << cosThetaRecoilCm << G4endl; // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
+      G4cerr << __PRETTY_FUNCTION__ << ": either the recoil mass (" << RecoilMass << ") or the recoil kinetic energy in the cm system (" << tRecoilCm << ") are less than 0 or the computation of theta of recoil in cm failed: " << cosThetaRecoilCm << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       return -1;
    }
 
@@ -713,16 +713,16 @@ double Physics::IntegratedSolidAngle(double x, double y, double z, double d, dou
    return (2 * (atan((4. * d * w * y) / (-(d2 + w2 - 4. * (x2 + y2 + z2)) * std::sqrt(y2 + xl + zl) + (-w2 + std::pow(d - 2. * x, 2) + 4. * (y2 + z2)) * std::sqrt(y2 + xh + zl) + (-d2 + 4. * (x2 + y2) + std::pow(w - 2. * z, 2)) * std::sqrt(y2 + xl + zh) + 4. * std::sqrt((y2 + xl + zl) * (y2 + xh + zl) * (y2 + xl + zh)))) + atan((4. * d * w * y) / ((-d2 + 4. * (x2 + y2) + std::pow(w + 2. * z, 2)) * std::sqrt(y2 + xh + zl) + (-w2 + std::pow(d + 2. * x, 2) + 4. * (y2 + z2)) * std::sqrt(y2 + xl + zh) - (d2 + w2 - 4. * (x2 + y2 + z2)) * std::sqrt(y2 + xh + zh) + 4. * std::sqrt((y2 + xh + zl) * (y2 + xl + zh) * (y2 + xh + zh))))));
 }
 
-double Physics::GammaEfficiency(double* x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::GammaEfficiency(double* x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    if(x[0] > 0) {
       return par[0] * log(x[0]) + par[1] * log(x[0]) / x[0] + par[2] * std::pow(log(x[0]), 2) / x[0] + par[3] * std::pow(log(x[0]), 4) / x[0] + par[4] * std::pow(log(x[0]), 5) / x[0];
-	}
+   }
 
    return 1.;
 }
 
-double Physics::GammaEfficiencyError(double* x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::GammaEfficiencyError(double* x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    //parameter 0 is the number of parameters that were fitted
    //parameters 1 to par[0]^2 are the entries of the variance-covariance matrix
@@ -738,7 +738,7 @@ double Physics::GammaEfficiencyError(double* x, double* par) // NOLINT(readabili
       return 0.;
    }
 
-	std::array<double, 5> partialDerivative = {{ log(x[0]), log(x[0]) / x[0], std::pow(log(x[0]), 2) / x[0], std::pow(log(x[0]), 4) / x[0], std::pow(log(x[0]), 5) / x[0] }};
+   std::array<double, 5> partialDerivative = {{log(x[0]), log(x[0]) / x[0], std::pow(log(x[0]), 2) / x[0], std::pow(log(x[0]), 4) / x[0], std::pow(log(x[0]), 5) / x[0]}};
 
    for(int i = 0; i < par[0]; i++) {
       for(int j = 0; j < par[0]; j++) {
@@ -775,20 +775,20 @@ double Physics::GammaEfficiencyError(double* x, double* par) // NOLINT(readabili
    return 0.;
 }
 
-double Physics::GammaEfficiencyLowerBound(double* x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::GammaEfficiencyLowerBound(double* x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    //parameters 0-4 are passed to GammaEfficiency and the remaining parameters to GammaEfficiencyError
    return GammaEfficiency(x, par) - GammaEfficiencyError(x, par + 5);
 }
 
-double Physics::GammaEfficiencyUpperBound(double* x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::GammaEfficiencyUpperBound(double* x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    //parameters 0-4 are passed to GammaEfficiency and the remaining parameters to GammaEfficiencyError
    return GammaEfficiency(x, par) + GammaEfficiencyError(x, par + 5);
 }
 
 //ratio between two gamma efficiencies (e.g. cluster to core :)
-double Physics::GammaEfficiencyRatio(double* x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::GammaEfficiencyRatio(double* x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    //0-4:denominator parameters, 5-9: divisor parameters
    if(x[0] > 0) {
@@ -801,7 +801,7 @@ double Physics::GammaEfficiencyRatio(double* x, double* par) // NOLINT(readabili
    return 1.;
 }
 
-double Physics::ReleaseCurve(double* x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::ReleaseCurve(double* x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    //parameter 0: number of components
    //parameter 1+n*5: rise time of nth component
@@ -813,7 +813,7 @@ double Physics::ReleaseCurve(double* x, double* par) // NOLINT(readability-non-c
    return ReleaseCurve(x[0], par);
 }
 
-double Physics::ReleaseCurve(double x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::ReleaseCurve(double x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    //parameter 0: number of components
    //parameter 1+n*5: rise time of nth component
@@ -835,7 +835,7 @@ double Physics::ReleaseCurve(double x, double* par) // NOLINT(readability-non-co
    return result;
 }
 
-double Physics::IsoldeReleaseCurve(double* x, double* par) // NOLINT(readability-non-const-parameter)
+double Physics::IsoldeReleaseCurve(double* x, double* par)   // NOLINT(readability-non-const-parameter)
 {
    //parameters 0-2: probability to get each 1-3th proton pulse
    //parameter 3: number of components

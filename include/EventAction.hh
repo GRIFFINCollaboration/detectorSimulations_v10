@@ -77,23 +77,23 @@ private:
    void ClearVariables();
 
    //Applying a resolution to SPCIE energies if desired
-	std::array<G4double, 10000> fAmp;   //Bin amp (effective y)
+   std::array<G4double, 10000> fAmp;   //Bin amp (effective y)
    std::array<G4double, 10000> fAmpx;
-   G4double fAmpTot;
+   G4double                    fAmpTot;
 
    // Tracking info
-	std::array<std::array<G4int, MAXHITS>, NUMSTEPVARS>              fHitTrackerI;
-	std::array<std::array<G4double, MAXHITS>, NUMSTEPVARS>           fHitTrackerD;
-   G4int              fNumberOfHits;
-	std::array<DetectorProperties, MAXHITS> fProperties;
+   std::array<std::array<G4int, MAXHITS>, NUMSTEPVARS>    fHitTrackerI;
+   std::array<std::array<G4double, MAXHITS>, NUMSTEPVARS> fHitTrackerD;
+   G4int                                                  fNumberOfHits;
+   std::array<DetectorProperties, MAXHITS>                fProperties;
 
-	std::array<std::array<G4int, MAXHITS>, NUMSTEPVARS>    fStepTrackerI;
-	std::array<std::array<G4double, MAXHITS>, NUMSTEPVARS> fStepTrackerD;
-   G4int    fNumberOfSteps;
+   std::array<std::array<G4int, MAXHITS>, NUMSTEPVARS>    fStepTrackerI;
+   std::array<std::array<G4double, MAXHITS>, NUMSTEPVARS> fStepTrackerD;
+   G4int                                                  fNumberOfSteps;
 
    // Energy deposit in detection systems
-	std::array<std::array<G4double, 12>, 10> fSpiceEnergyDet;
-	std::array<std::array<G4double, 12>, 10> fSpiceTrackDet;
+   std::array<std::array<G4double, 12>, 10> fSpiceEnergyDet;
+   std::array<std::array<G4double, 12>, 10> fSpiceTrackDet;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

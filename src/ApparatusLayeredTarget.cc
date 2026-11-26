@@ -63,7 +63,7 @@ G4int ApparatusLayeredTarget::BuildTargetLayer(const G4String& LayerMaterial, G4
 
    //logical volume
    ss.str("");
-	ss.clear();
+   ss.clear();
    ss << "TargetLayerLog" << fTargetLayerLog.size();
    auto* layerLog = new G4LogicalVolume(target, material, ss.str(), nullptr, nullptr, nullptr);
    layerLog->SetVisAttributes(vis_att);
@@ -82,8 +82,8 @@ void ApparatusLayeredTarget::PlaceTarget(G4LogicalVolume* oexpHallLog)
    G4double placement = LayerStart(fTargetLayerPhys.size()) - fTargetLayerThick[fTargetLayerPhys.size()] / 2.;
    G4cout << "Placement target : " << placement << " " << placement / mm << G4endl;
 
-   G4ThreeVector     move    = G4ThreeVector(0., 0., placement);   //0 for now until read in
-   auto* sRotate = new G4RotationMatrix;
+   G4ThreeVector move    = G4ThreeVector(0., 0., placement);   //0 for now until read in
+   auto*         sRotate = new G4RotationMatrix;
 
    std::stringstream ss;
    ss << "TargetLayer" << fTargetLayerLog.size();
@@ -101,12 +101,12 @@ void ApparatusLayeredTarget::PlaceTarget(G4LogicalVolume* oexpHallLog)
 
 G4double ApparatusLayeredTarget::LayerStart(int layeri)
 {
-	if(fTargetLayerThick.empty()) { return 0; }
+   if(fTargetLayerThick.empty()) { return 0; }
 
-	G4double ret = fBeamPos;
-	for(int i = 0; i < layeri; i++) {
-		if(i < static_cast<int>(fTargetLayerThick.size())) { ret -= fTargetLayerThick[i]; }
-	}
+   G4double ret = fBeamPos;
+   for(int i = 0; i < layeri; i++) {
+      if(i < static_cast<int>(fTargetLayerThick.size())) { ret -= fTargetLayerThick[i]; }
+   }
 
-	return ret;
+   return ret;
 }

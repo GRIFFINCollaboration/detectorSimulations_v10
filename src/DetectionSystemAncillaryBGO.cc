@@ -150,8 +150,8 @@ G4int DetectionSystemAncillaryBGO::PlaceDetector(G4LogicalVolume* expHallLog, G4
    G4double y = 0;
    G4double z = position;
 
-   auto* rotate = new G4RotationMatrix;   // rotation matrix corresponding to direction vector
-   G4ThreeVector     move;
+   auto*         rotate = new G4RotationMatrix;   // rotation matrix corresponding to direction vector
+   G4ThreeVector move;
    for(G4int i = 0; i < 3; i++) {
       rotate->set(0, 0, 0);
       rotate->rotateZ((120 * deg) * i);

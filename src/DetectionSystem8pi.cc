@@ -188,10 +188,10 @@ G4int DetectionSystem8pi::AddGermanium()
    ////////////////////////////////////////////////////////
 
    //positioning
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fGermaniumBlockLog == nullptr) {
@@ -247,10 +247,10 @@ G4int DetectionSystem8pi::AddGermaniumDeadLayer()
    ////////////////////////////////////////////////////////
 
    //positioning
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalLength / 2.0 - halfLengthZ + fCrystalDistFromOrigin;   // adjust for placement
-   G4ThreeVector     move      = G4ThreeVector(0, 0, zPosition);
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalLength / 2.0 - halfLengthZ + fCrystalDistFromOrigin;   // adjust for placement
+   G4ThreeVector move      = G4ThreeVector(0, 0, zPosition);
 
    //logical volume
    if(fGermaniumDeadLayerLog == nullptr) {
@@ -306,8 +306,8 @@ G4int DetectionSystem8pi::AddGermaniumCore()
    ////////////////////////////////////////////////////////
 
    //positioning
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
    //G4double zPosition = fDeadLayerThickness/2.0 + fCrystalLength/2.0 - halfLengthZ + fCrystalDistFromOrigin; // adjust for placement
    G4double      zPosition = fCrystalLength / 2.0 - halfLengthZ + fCrystalDistFromOrigin;   // adjust for placement
    G4ThreeVector move      = G4ThreeVector(0, 0, zPosition);
@@ -376,11 +376,11 @@ G4int DetectionSystem8pi::AddElectrodeMatElectrode()
    }
 
    //position vector
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4ThreeVector     moveLower = lowerZPosition * direction;
-   G4ThreeVector     moveUpper = zPosition * direction;
-   G4ThreeVector     moveNull  = G4ThreeVector(0, 0, 0);
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4ThreeVector moveLower = lowerZPosition * direction;
+   G4ThreeVector moveUpper = zPosition * direction;
+   G4ThreeVector moveNull  = G4ThreeVector(0, 0, 0);
 
    //physical volumes
    fAssembly->AddPlacedVolume(fLowerElectrodeMatElectrodeLog, moveLower, rotate);
@@ -412,10 +412,10 @@ G4int DetectionSystem8pi::AddStructureMatCage()
    auto* innerCage3 = new G4Tubs("innerCage3", innerRadius, outerRadius, halfLengthZ, 180.0 * deg, /*fDetailViewEndAngle*/ 15.0 * deg);
    auto* innerCage4 = new G4Tubs("innerCage4", innerRadius, outerRadius, halfLengthZ, 270.0 * deg, /*fDetailViewEndAngle*/ 15.0 * deg);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + fInnerCanExtendsPastCrystal / 2.0;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + fInnerCanExtendsPastCrystal / 2.0;
+   G4ThreeVector move      = zPosition * direction;
 
    //4 logical sides (quadrants)
    if(fInnerCage1Log == nullptr && fInnerCage2Log == nullptr && fInnerCage3Log == nullptr && fInnerCage4Log == nullptr) {
@@ -440,7 +440,7 @@ G4int DetectionSystem8pi::AddStructureMatCage()
    halfLengthZ = fInnerCanThickness / 2.0;
 
    auto* innerCageBottom = new G4Tubs("innerCageBottom", innerRadius,
-                                        outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
+                                      outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
    zPosition = fCrystalDistFromOrigin - fCrystalLength / 2.0 - halfLengthZ;
    move      = zPosition * direction;
@@ -475,10 +475,10 @@ G4int DetectionSystem8pi::AddInnerStructureMatLids()
 
    auto* lid = new G4Tubs("lid", innerRadius, outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fInnerCanExtendsPastCrystal + halfLengthZ;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fInnerCanExtendsPastCrystal + halfLengthZ;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fInnerCageLidLog == nullptr) {
@@ -520,9 +520,9 @@ G4int DetectionSystem8pi::AddStructureMatCoolingRod()
 
    G4double zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fInnerCanExtendsPastCrystal + halfLengthZ;
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fStructureMatCoolingRodLog == nullptr) {
@@ -556,9 +556,9 @@ G4int DetectionSystem8pi::AddElectrodeMatCoolingRod()
 
    G4double zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + halfLengthZ;
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fElectrodeMatCoolingRodLog == nullptr) {
@@ -593,10 +593,10 @@ G4int DetectionSystem8pi::AddBerylliumWindow()
 
    auto* berylliumWindow = new G4Tubs("berylliumWindow", innerRadius, outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin - (fCrystalLength / 2.0 + fBerylliumDistFromCrystal + halfLengthZ);
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin - (fCrystalLength / 2.0 + fBerylliumDistFromCrystal + halfLengthZ);
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fBerylliumWindowLog == nullptr) {
@@ -629,10 +629,10 @@ G4int DetectionSystem8pi::AddOuterStructureMatCan()
 
    auto* outerCanSide = new G4Tubs("outerCanSide", innerRadius, outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + halfLengthZ - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + halfLengthZ - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fOuterCanSideLog == nullptr) {
@@ -684,10 +684,10 @@ G4int DetectionSystem8pi::AddCoolingRodCover()
 
    auto* coolingRodCover = new G4Tubs("coolingRodCover", innerRadius, outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + halfLengthZ;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + halfLengthZ;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fCoolingRodCoverLog == nullptr) {
@@ -743,10 +743,10 @@ G4int DetectionSystem8pi::AddInnerBGOAnnulus()
 
    auto* innerBGOAnnulus = new G4Tubs("innerBGOAnnulus", innerRadius, outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + fInnerBGOClearance + halfLengthZ;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + fInnerBGOClearance + halfLengthZ;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fInnerBGOAnnulusLog == nullptr) {
@@ -779,10 +779,10 @@ G4int DetectionSystem8pi::AddStructureMatBGOSheath()
 
    auto* structureMatSheath = new G4Tubs("structureMatSheath", innerRadius, outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + halfLengthZ;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + halfLengthZ;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fStructureMatSheathLog == nullptr) {
@@ -818,10 +818,10 @@ G4int DetectionSystem8pi::AddOuterBGOAnnulus()
 
    auto* outerLowerBGOAnnulus = new G4Cons("outerLowerBGOAnnulus", innerRadius, lowerOuterRadius, innerRadius, upperOuterRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + halfLengthZ - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + halfLengthZ - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fOuterLowerBGOAnnulusLog == nullptr) {
@@ -872,10 +872,10 @@ G4int DetectionSystem8pi::AddLiquidN2Container()
 
    auto* liquidN2 = new G4Tubs("liquidN2", innerRadius, outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + fElectrodeMatCoolingRodLength + halfLengthZ;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + fElectrodeMatCoolingRodLength + halfLengthZ;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fLiquidN2Log == nullptr) {
@@ -919,7 +919,7 @@ G4int DetectionSystem8pi::AddLiquidN2Container()
    halfLengthZ = fLiquidN2Length / 2.0;
 
    auto* liquidN2Side = new G4Tubs("liquidN2Side", innerRadius,
-                                     outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
+                                   outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
    zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + fElectrodeMatCoolingRodLength + halfLengthZ - fOuterCanThickness;
    move      = zPosition * direction;
@@ -938,7 +938,7 @@ G4int DetectionSystem8pi::AddLiquidN2Container()
    halfLengthZ = fOuterCanThickness / 2.0;
 
    auto* liquidN2Lid = new G4Tubs("liquidN2Lid", innerRadius,
-                                    outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
+                                  outerRadius, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
    zPosition = fCrystalDistFromOrigin + fCrystalLength / 2.0 + fOuterCanExtendsPastCrystal + fElectrodeMatCoolingRodLength + fLiquidN2Length + halfLengthZ - fOuterCanThickness * 2.0;
 
@@ -998,10 +998,10 @@ G4int DetectionSystem8pi::AddHevimetalCollimator()
    auto* hevimetalWithCavity = new G4SubtractionSolid("hevimetalWithCavity", hevimetal, auxMatPlug, nullptr, moveCut);
    ////////////////////////////////////////////////////////
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement - halfLengthZ;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement - halfLengthZ;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fHevimetalLog == nullptr) {
@@ -1036,9 +1036,9 @@ G4int DetectionSystem8pi::AddAuxMatPlug()
 
    auto* auxMatPlug = new G4Cons("auxMatPlug", innerRadiusNeg, outerRadiusNeg, innerRadiusPos, outerRadiusPos, halfLengthZ, 0.0 * deg, fDetailViewEndAngle);
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement - halfLengthZ;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement - halfLengthZ;
 
    //Nest the auxMat plug in the hevimetal
    G4ThreeVector move = zPosition * direction;   // check this!
@@ -1075,19 +1075,19 @@ G4int DetectionSystem8pi::AddThinAuxMatLayer()
 
    G4double phiStart = 0.0 * deg;   //start angle
    //G4double phiEnd = 360.0*deg;		//end angle
-   G4double phiEnd     = fDetailViewEndAngle;
-   G4int    numSide    = 6;                                     //number of sides => 6: normal hexagon
-   G4int    numZPlanes = 2;                                     //number of Z planes
+   G4double                phiEnd     = fDetailViewEndAngle;
+   G4int                   numSide    = 6;                                       //number of sides => 6: normal hexagon
+   G4int                   numZPlanes = 2;                                       //number of Z planes
    std::array<G4double, 2> zPlane     = {{-halfLengthZ, halfLengthZ}};           //distance between Z planes
    std::array<G4double, 2> rInner     = {{0.0, 0.0}};                            //solid inside
    std::array<G4double, 2> rOuter     = {{frontTangentDist, rearTangentDist}};   //front face and rear face tangent distances
 
    auto* auxMatLayer = new G4Polyhedra("auxMatLayer", phiStart, phiEnd, numSide, numZPlanes, zPlane.data(), rInner.data(), rOuter.data());
 
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   auto* rotate    = new G4RotationMatrix;
-   G4double          zPosition = fCrystalDistFromOrigin - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement - fHevimetalThickness - halfLengthZ;
-   G4ThreeVector     move      = zPosition * direction;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   auto*         rotate    = new G4RotationMatrix;
+   G4double      zPosition = fCrystalDistFromOrigin - fCrystalLength / 2.0 - fBerylliumDistFromCrystal - fBerylliumThickness - fOuterBGODisplacement - fHevimetalThickness - halfLengthZ;
+   G4ThreeVector move      = zPosition * direction;
 
    //logical volume
    if(fAuxMatLayerLog == nullptr) {

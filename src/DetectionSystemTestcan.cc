@@ -29,11 +29,11 @@
 DetectionSystemTestcan::DetectionSystemTestcan(G4double length, G4double radius)
    // can properties
    : fScintillatorLength(length), fAlumCanThickness(1.0 * mm), fScintillatorInnerRadius(0.0 * mm),
-   fScintillatorOuterRadius(radius), fQuartzThickness(6.35 * mm), fQuartzRadius(radius + fAlumCanThickness),
-   fCanMaterial("G4_Al"), fLiquidMaterial("BC537"), fQuartzMaterial("G4_SILICON_DIOXIDE"),
-   fStartPhi(0.0 * deg), fEndPhi(360.0 * deg),
-   fLiquidColour(G4Colour(0.0 / 255.0, 255.0 / 255.0, 225.0 / 255.0)),
-   fGreyColour(G4Colour(0.5, 0.5, 0.5)), fQuartzColour(G4Colour(1.0, 0.0, 1.0))
+     fScintillatorOuterRadius(radius), fQuartzThickness(6.35 * mm), fQuartzRadius(radius + fAlumCanThickness),
+     fCanMaterial("G4_Al"), fLiquidMaterial("BC537"), fQuartzMaterial("G4_SILICON_DIOXIDE"),
+     fStartPhi(0.0 * deg), fEndPhi(360.0 * deg),
+     fLiquidColour(G4Colour(0.0 / 255.0, 255.0 / 255.0, 225.0 / 255.0)),
+     fGreyColour(G4Colour(0.5, 0.5, 0.5)), fQuartzColour(G4Colour(1.0, 0.0, 1.0))
 {
 }
 
@@ -56,8 +56,8 @@ G4int DetectionSystemTestcan::Build()
 
 G4int DetectionSystemTestcan::PlaceDetector(G4LogicalVolume* expHallLog)
 {
-   auto* rotate = new G4RotationMatrix;
-   G4ThreeVector     move   = G4ThreeVector(0., 0., 0.);
+   auto*         rotate = new G4RotationMatrix;
+   G4ThreeVector move   = G4ThreeVector(0., 0., 0.);
 
    fAssemblyTestcan->MakeImprint(expHallLog, move, rotate);
 
@@ -86,12 +86,12 @@ G4int DetectionSystemTestcan::BuildTestcan()
 
    // building the aluminum can
    G4double cutExtra = 10.0 * cm;
-   auto*  cut      = new G4Tubs("cutting volume", fScintillatorInnerRadius, fScintillatorOuterRadius, fScintillatorLength / 2.0 + cutExtra, fStartPhi, fEndPhi);
-   auto*  can      = new G4Tubs("can volume before cut", fScintillatorInnerRadius, fScintillatorOuterRadius + fAlumCanThickness, fScintillatorLength / 2.0 + fAlumCanThickness / 2.0, fStartPhi, fEndPhi);
+   auto*    cut      = new G4Tubs("cutting volume", fScintillatorInnerRadius, fScintillatorOuterRadius, fScintillatorLength / 2.0 + cutExtra, fStartPhi, fEndPhi);
+   auto*    can      = new G4Tubs("can volume before cut", fScintillatorInnerRadius, fScintillatorOuterRadius + fAlumCanThickness, fScintillatorLength / 2.0 + fAlumCanThickness / 2.0, fStartPhi, fEndPhi);
 
    G4ThreeVector move(0., 0., -0.5 * fAlumCanThickness - cutExtra);
-   auto* rotate                                = new G4RotationMatrix;
-   auto* testcanAlumCasing = new G4SubtractionSolid("testcanAlumCan", can, cut, rotate, move);
+   auto*         rotate            = new G4RotationMatrix;
+   auto*         testcanAlumCasing = new G4SubtractionSolid("testcanAlumCan", can, cut, rotate, move);
 
    // building the scintillator
    auto* testcanScintillator = new G4Tubs("testcanScintillator", fScintillatorInnerRadius, fScintillatorOuterRadius, fScintillatorLength / 2.0, fStartPhi, fEndPhi);
@@ -109,9 +109,9 @@ G4int DetectionSystemTestcan::BuildTestcan()
    //quartzVisAtt->SetForceWireframe(true);
 
    // Define rotation and movement objects for aluminum can
-   G4ThreeVector direction (0., 0., 1.);
-   move      = G4ThreeVector(0., 0., -1.0 * fScintillatorLength / 2.0 + fAlumCanThickness / 2.0);
-   rotate    = new G4RotationMatrix;
+   G4ThreeVector direction(0., 0., 1.);
+   move   = G4ThreeVector(0., 0., -1.0 * fScintillatorLength / 2.0 + fAlumCanThickness / 2.0);
+   rotate = new G4RotationMatrix;
 
    //logical volume for aluminum can
    if(fTestcanAlumCasingLog == nullptr) {

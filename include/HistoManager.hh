@@ -149,7 +149,7 @@ private:
    G4int                 fMakeHistogramIndex{0};
    G4String              fFileName{"g4out"};
 
-	std::array<G4int, MAXHISTO> fHistId;
+   std::array<G4int, MAXHISTO> fHistId;
    std::array<G4H1*, MAXHISTO> fHistPt;
    std::array<G4H2*, MAXHISTO> fHistPt2;
 

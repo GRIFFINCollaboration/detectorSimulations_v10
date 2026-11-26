@@ -30,55 +30,55 @@ DetectionSystemPaces::DetectionSystemPaces()
    //OK  confirmed measurement
    // Cut clearance
    : fCutClearance(0.01 * mm),
-   // Aluminum hemisphere
-   fAluminumHemisphereInnerRadius((82.50 / 2) * mm),   //OK
-   fAluminumHemisphereOuterRadius((88.86 / 2) * mm),   //OK
-   fAluminumHemisphereBeamHoleRadius((34.50 / 2) * mm),   //~
-   fAluminumHemisphereBeamHoleRimHeight((3.0) * mm),         //~
-   // Annulus that sits in front of silicon crystal
-   fAluminumAnnulusTopInnerRadius((15.86 / 2) * mm),   //OK
-   fAluminumAnnulusTopOuterRadius((31.71 / 2) * mm),   //OK
-   fAluminumAnnulusTopThickness((2.37) * mm),        //OK
-   // Annulus that sits in back of silicon crystal
-   fAluminumAnnulusBotInnerRadius((15.86 / 2) * mm),   //~
-   fAluminumAnnulusBotOuterRadius((31.71 / 2) * mm),   //~
-   fAluminumAnnulusBotThickness((4.50) * mm),        //~
-   // Canister holding crystal
-   fCanisterInnerRadius((18.50 / 2) * mm),   //~
-   fCanisterOuterRadius((21.00 / 2) * mm),   //~
-   fCanisterThickness((5.00) * mm),        //~
-   // Silicon crystal detector
-   fSiliconBlockRadius((15.86 / 2) * mm),   //~
-   fSiliconBlockThickness((4.90) * mm),        //~
-   fSiliconDeadLayerThickness((0.004) * mm),       //~ Nominal Structure Stopping Power of Window - Ortec, 2u Si equivalent
-   // Screws
-   fScrewRadius((1.00 / 2) * mm),    //~
-   fScrewPlacementRadius((22.50 / 2) * mm),   //~
-   // Teflon bases
-   fTeflonAnnulusTopInnerRadius((21.00 / 2) * mm),   //~
-   fTeflonAnnulusTopOuterRadius((32.00 / 2) * mm),   //~
-   fTeflonAnnulusTopThickness((2.22) * mm),        //OK
-   fTeflonAnnulusBotInnerRadius((31.65 / 2) * mm),   //~
-   fTeflonAnnulusBotOuterRadius((34.50 / 2) * mm),   //~
-   fTeflonAnnulusBotThickness((4.00) * mm),        //~
-   // delrin hemisphere
-   fDelrinHemisphereInnerRadius((84.4) * mm),        //OK
-   fDelrinHemisphereOuterRadius((89.4) * mm),        //OK
-   fDelrinHemisphereBeamHoleRadius((20.00 / 2) * mm),   //OK
-   // placement distances
-   fAluminumHemisphereDist((0.) * mm),
-   fDelrinHemisphereDist((0.) * mm),
-   fAluminumAnnulusTopDist((fAluminumAnnulusTopThickness / 2)),
-   fCanisterDist((fAluminumAnnulusTopThickness) + (fCanisterThickness / 2)),
-   fSiliconBlockDist((fAluminumAnnulusTopThickness) + (fSiliconBlockThickness / 2)),   // Takes dead layer into account
-   fSiliconDeadLayerFrontDist((fAluminumAnnulusTopThickness) + (fSiliconDeadLayerThickness / 2)),
-   fSiliconDeadLayerBackDist((fAluminumAnnulusTopThickness) + (fSiliconBlockThickness) - (fSiliconDeadLayerThickness / 2)),
-   fTeflonAnnulusTopDist((fAluminumAnnulusTopThickness) + (fSiliconBlockThickness) - (fTeflonAnnulusTopThickness / 2)),
-   fTeflonAnnulusBotDist((fTeflonAnnulusTopDist) + (fTeflonAnnulusTopThickness / 2) + (fTeflonAnnulusBotThickness / 2)),
-   fAluminumAnnulusBotDist((fTeflonAnnulusTopDist) + (fTeflonAnnulusTopThickness / 2) + (fAluminumAnnulusBotThickness / 2)),
-   // assembly volume sizes
-   fDetectorAssemblyRadius((34.50 / 2) * mm),   //?
-   fDetectorAssemblyThickness((15.0) * mm)        //?
+     // Aluminum hemisphere
+     fAluminumHemisphereInnerRadius((82.50 / 2) * mm),      //OK
+     fAluminumHemisphereOuterRadius((88.86 / 2) * mm),      //OK
+     fAluminumHemisphereBeamHoleRadius((34.50 / 2) * mm),   //~
+     fAluminumHemisphereBeamHoleRimHeight((3.0) * mm),      //~
+     // Annulus that sits in front of silicon crystal
+     fAluminumAnnulusTopInnerRadius((15.86 / 2) * mm),   //OK
+     fAluminumAnnulusTopOuterRadius((31.71 / 2) * mm),   //OK
+     fAluminumAnnulusTopThickness((2.37) * mm),          //OK
+     // Annulus that sits in back of silicon crystal
+     fAluminumAnnulusBotInnerRadius((15.86 / 2) * mm),   //~
+     fAluminumAnnulusBotOuterRadius((31.71 / 2) * mm),   //~
+     fAluminumAnnulusBotThickness((4.50) * mm),          //~
+     // Canister holding crystal
+     fCanisterInnerRadius((18.50 / 2) * mm),   //~
+     fCanisterOuterRadius((21.00 / 2) * mm),   //~
+     fCanisterThickness((5.00) * mm),          //~
+     // Silicon crystal detector
+     fSiliconBlockRadius((15.86 / 2) * mm),      //~
+     fSiliconBlockThickness((4.90) * mm),        //~
+     fSiliconDeadLayerThickness((0.004) * mm),   //~ Nominal Structure Stopping Power of Window - Ortec, 2u Si equivalent
+     // Screws
+     fScrewRadius((1.00 / 2) * mm),             //~
+     fScrewPlacementRadius((22.50 / 2) * mm),   //~
+     // Teflon bases
+     fTeflonAnnulusTopInnerRadius((21.00 / 2) * mm),   //~
+     fTeflonAnnulusTopOuterRadius((32.00 / 2) * mm),   //~
+     fTeflonAnnulusTopThickness((2.22) * mm),          //OK
+     fTeflonAnnulusBotInnerRadius((31.65 / 2) * mm),   //~
+     fTeflonAnnulusBotOuterRadius((34.50 / 2) * mm),   //~
+     fTeflonAnnulusBotThickness((4.00) * mm),          //~
+     // delrin hemisphere
+     fDelrinHemisphereInnerRadius((84.4) * mm),           //OK
+     fDelrinHemisphereOuterRadius((89.4) * mm),           //OK
+     fDelrinHemisphereBeamHoleRadius((20.00 / 2) * mm),   //OK
+     // placement distances
+     fAluminumHemisphereDist((0.) * mm),
+     fDelrinHemisphereDist((0.) * mm),
+     fAluminumAnnulusTopDist((fAluminumAnnulusTopThickness / 2)),
+     fCanisterDist((fAluminumAnnulusTopThickness) + (fCanisterThickness / 2)),
+     fSiliconBlockDist((fAluminumAnnulusTopThickness) + (fSiliconBlockThickness / 2)),   // Takes dead layer into account
+     fSiliconDeadLayerFrontDist((fAluminumAnnulusTopThickness) + (fSiliconDeadLayerThickness / 2)),
+     fSiliconDeadLayerBackDist((fAluminumAnnulusTopThickness) + (fSiliconBlockThickness) - (fSiliconDeadLayerThickness / 2)),
+     fTeflonAnnulusTopDist((fAluminumAnnulusTopThickness) + (fSiliconBlockThickness) - (fTeflonAnnulusTopThickness / 2)),
+     fTeflonAnnulusBotDist((fTeflonAnnulusTopDist) + (fTeflonAnnulusTopThickness / 2) + (fTeflonAnnulusBotThickness / 2)),
+     fAluminumAnnulusBotDist((fTeflonAnnulusTopDist) + (fTeflonAnnulusTopThickness / 2) + (fAluminumAnnulusBotThickness / 2)),
+     // assembly volume sizes
+     fDetectorAssemblyRadius((34.50 / 2) * mm),   //?
+     fDetectorAssemblyThickness((15.0) * mm)      //?
 {
    // Placement and Orientation scalars
    /*pacesPlacementDistance[5] = {  30.00*mm ,  30.00*mm ,  30.00*mm ,  30.00*mm ,  30.00*mm };
@@ -169,7 +169,7 @@ G4int DetectionSystemPaces::PlaceDetector(G4LogicalVolume* expHallLog, G4int nde
 {
    //place detectors
    if(ndet > 5 || ndet < 0) { ndet = 5; }
-   G4ThreeVector     Ta;
+   G4ThreeVector Ta;
    for(G4int i = 0; i < ndet; i++) {
       G4double dDist  = fPacesPlacementDistance[i];
       G4double dPhi   = fPacesPlacementPhi[i];
@@ -189,8 +189,8 @@ G4int DetectionSystemPaces::PlaceDetector(G4LogicalVolume* expHallLog, G4int nde
    }
 
    //place hemisphere
-   auto* R0 = new G4RotationMatrix;
-   G4ThreeVector     T0;
+   auto*         R0 = new G4RotationMatrix;
+   G4ThreeVector T0;
    fAssembly->MakeImprint(expHallLog, T0, R0, 5 * 40);
 
    return 1;
@@ -198,8 +198,8 @@ G4int DetectionSystemPaces::PlaceDetector(G4LogicalVolume* expHallLog, G4int nde
 
 G4int DetectionSystemPaces::CombineAssemblySilicon()
 {
-   auto* Ra = new G4RotationMatrix;
-   G4ThreeVector     Ta;
+   auto*         Ra = new G4RotationMatrix;
+   G4ThreeVector Ta;
    Ta.setZ(fSiliconBlockDist);
    fAssemblySilicon->AddPlacedVolume(fSiliconBlockLog, Ta, Ra);
 
@@ -208,8 +208,8 @@ G4int DetectionSystemPaces::CombineAssemblySilicon()
 
 G4int DetectionSystemPaces::CombineAssemblyDetector()
 {
-   auto* Ra = new G4RotationMatrix;
-   G4ThreeVector     Ta;
+   auto*         Ra = new G4RotationMatrix;
+   G4ThreeVector Ta;
    Ta.setZ(fSiliconDeadLayerFrontDist);
    fAssemblyDetector->AddPlacedVolume(fSiliconDeadLayerLog, Ta, Ra);
    Ta.setZ(fSiliconDeadLayerBackDist);
@@ -231,8 +231,8 @@ G4int DetectionSystemPaces::CombineAssemblyDetector()
 G4int DetectionSystemPaces::CombineAssembly()
 {
    //place aluminum hemisphere
-   auto* Ra = new G4RotationMatrix;
-   G4ThreeVector     Ta;
+   auto*         Ra = new G4RotationMatrix;
+   G4ThreeVector Ta;
    Ta.setZ(fAluminumHemisphereDist);
    fAssembly->AddPlacedVolume(fAluminumHemisphereLog, Ta, Ra);
 
@@ -369,7 +369,7 @@ G4int DetectionSystemPaces::AddAluminumAnnulusTop()
    auto* cutScrewHole      = new G4Tubs("cutScrewHole", cutInnerRadius, cutOuterRadius, cutHalfLengthZ, 0 * M_PI, 2 * M_PI);
 
    //cut out screw holes
-   G4double      cI = 0.;
+   G4double      cI  = 0.;
    G4double      cR  = fScrewPlacementRadius;
    G4double      cDt = 45. * deg;
    G4ThreeVector moveCut;
@@ -682,14 +682,14 @@ G4int DetectionSystemPaces::AddAluminumHemisphere()
    //primitive volumes
    auto* alHeShell   = new G4Sphere("alHeShell", innerRadius, outerRadius, 0 * M_PI, 2 * M_PI, startPhi, endPhi);
    auto* alHeRim     = new G4Sphere("alHeRim", rimInnerRadius, rimOuterRadius, 0 * M_PI, 2 * M_PI, rimStartPhi, rimEndPhi);
-   auto*   cutBeamHole = new G4Tubs("cutBeamHole", beamHoleInnerRadius, beamHoleOuterRadius, beamHoleHalfLengthZ, 0 * M_PI, 2 * M_PI);
-   auto*   cutDetector = new G4Tubs("cutDetector", detectorInnerRadius, detectorOuterRadius, detectorHalfLengthZ, 0 * M_PI, 2 * M_PI);
+   auto* cutBeamHole = new G4Tubs("cutBeamHole", beamHoleInnerRadius, beamHoleOuterRadius, beamHoleHalfLengthZ, 0 * M_PI, 2 * M_PI);
+   auto* cutDetector = new G4Tubs("cutDetector", detectorInnerRadius, detectorOuterRadius, detectorHalfLengthZ, 0 * M_PI, 2 * M_PI);
 
    //add rim and beam hole
-   auto*   R0 = new G4RotationMatrix;
-   G4ThreeVector       T0;
-   auto*       alHeShellRim     = new G4UnionSolid("alHeShellRim", alHeShell, alHeRim, R0, T0);
-   auto* alHeShellRimHole = new G4SubtractionSolid("alHeShellRimHole", alHeShellRim, cutBeamHole, R0, T0);
+   auto*         R0 = new G4RotationMatrix;
+   G4ThreeVector T0;
+   auto*         alHeShellRim     = new G4UnionSolid("alHeShellRim", alHeShell, alHeRim, R0, T0);
+   auto*         alHeShellRimHole = new G4SubtractionSolid("alHeShellRimHole", alHeShellRim, cutBeamHole, R0, T0);
    //cut out detectors
 
    G4ThreeVector moveCut;

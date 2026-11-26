@@ -27,10 +27,10 @@ void BeamDistribution::LoadDistribution(const G4String& filename)
       return;
    }
 
-   double              x = 0.;
+   double              x    = 0.;
    double              prob = 0.;
    std::vector<double> xv;
-	std::vector<double> pv;
+   std::vector<double> pv;
    double              probsum = 0.;
 
    while(distrodata >> x >> prob) {

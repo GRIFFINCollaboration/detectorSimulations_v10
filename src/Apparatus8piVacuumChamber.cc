@@ -61,7 +61,7 @@ void Apparatus8piVacuumChamber::BuildApparatus8piVacuumChamberSphere()
    G4double innerRadius = fVacuumChamberInnerRadius;
    G4double outerRadius = fVacuumChamberOuterRadius;
 
-   auto*   vacuumChamberSphere   = new G4Sphere("VacuumChamberSphere", innerRadius, outerRadius, startPhi, endPhi, startTheta, endTheta);
+   auto*       vacuumChamberSphere    = new G4Sphere("VacuumChamberSphere", innerRadius, outerRadius, startPhi, endPhi, startTheta, endTheta);
    G4Material* vacuumChamberSphereMat = G4Material::GetMaterial(fVacuumChamberSphereMaterial);
    fVacuumChamberSphereLog            = new G4LogicalVolume(vacuumChamberSphere, vacuumChamberSphereMat, "VacuumChamberSphereLog", nullptr, nullptr, nullptr);
    fVacuumChamberSphereLog->SetVisAttributes(visAtt);
@@ -74,7 +74,7 @@ void Apparatus8piVacuumChamber::BuildApparatus8piVacuumChamberSphere()
 
 void Apparatus8piVacuumChamber::PlaceApparatus8piVacuumChamberSphere()
 {
-   G4double zPosition = 0.0;
+   G4double      zPosition = 0.0;
    G4ThreeVector move(0., 0., zPosition);
    // Establish physical volumes
    fVacuumChamberSpherePhys = new G4PVPlacement(nullptr, move, fVacuumChamberSphereLog, "VacuumChamberSpherePhys", fExpHallLog, false, 0);

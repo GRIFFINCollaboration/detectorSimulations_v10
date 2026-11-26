@@ -138,8 +138,8 @@ void PhysicsList::ConstructProcess()
       }
    }
    if(fHadPhysicsList != nullptr) {
-		fHadPhysicsList->ConstructProcess();
-	}
+      fHadPhysicsList->ConstructProcess();
+   }
    G4cout << "### PhysicsList::ConstructProcess is done" << G4endl;
 }
 
@@ -197,152 +197,152 @@ void PhysicsList::ConstructOp(G4bool constructOp)
       G4cout << "NOT Building Optical Phyiscs" << G4endl;
       return;
    }
-	G4cout << "Building Optical Phyiscs... " << G4endl;
-	// G4Cerenkov* cerenkovProcess = new G4Cerenkov("Cerenkov");
+   G4cout << "Building Optical Phyiscs... " << G4endl;
+   // G4Cerenkov* cerenkovProcess = new G4Cerenkov("Cerenkov");
 
-	//   turning on particle-specific scintillation process
-	auto* scintillationProcess = new G4Scintillation("Scintillation");
-	scintillationProcess->SetScintillationByParticleType(true);
+   //   turning on particle-specific scintillation process
+   auto* scintillationProcess = new G4Scintillation("Scintillation");
+   scintillationProcess->SetScintillationByParticleType(true);
 
-	auto* absorptionProcess         = new G4OpAbsorption();
+   auto* absorptionProcess         = new G4OpAbsorption();
    auto* rayleighScatteringProcess = new G4OpRayleigh();
    //G4OpMieHG* mieHGScatteringProcess = new G4OpMieHG();
-	//G4OpBoundaryProcess* boundaryProcess = new G4OpBoundaryProcess();
+   //G4OpBoundaryProcess* boundaryProcess = new G4OpBoundaryProcess();
 
-	// Use Birks Correction in the Scintillation process
-	if(!G4Threading::IsWorkerThread()) {
-		G4EmSaturation* emSaturation =
-			G4LossTableManager::Instance()->EmSaturation();
-		fScintProcess->AddSaturation(emSaturation);
-	}
+   // Use Birks Correction in the Scintillation process
+   if(!G4Threading::IsWorkerThread()) {
+      G4EmSaturation* emSaturation =
+         G4LossTableManager::Instance()->EmSaturation();
+      fScintProcess->AddSaturation(emSaturation);
+   }
 
-	auto* aParticleIterator = GetParticleIterator();
-	aParticleIterator->reset();
-	while((*aParticleIterator)()) {
-		G4ParticleDefinition* particle     = aParticleIterator->value();
-		G4ProcessManager*     pmanager     = particle->GetProcessManager();
-		G4String              particleName = particle->GetParticleName();
+   auto* aParticleIterator = GetParticleIterator();
+   aParticleIterator->reset();
+   while((*aParticleIterator)()) {
+      G4ParticleDefinition* particle     = aParticleIterator->value();
+      G4ProcessManager*     pmanager     = particle->GetProcessManager();
+      G4String              particleName = particle->GetParticleName();
 
-		if(scintillationProcess->IsApplicable(*particle)) {
-			pmanager->AddProcess(scintillationProcess);
-			pmanager->SetProcessOrderingToLast(scintillationProcess, idxAtRest);
-			pmanager->SetProcessOrderingToLast(scintillationProcess, idxPostStep);
-		}
+      if(scintillationProcess->IsApplicable(*particle)) {
+         pmanager->AddProcess(scintillationProcess);
+         pmanager->SetProcessOrderingToLast(scintillationProcess, idxAtRest);
+         pmanager->SetProcessOrderingToLast(scintillationProcess, idxPostStep);
+      }
 
-		if(particleName == "opticalphoton") {
-			G4cout << "AddDiscreteProcess to OpticalPhoton " << G4endl;
-			pmanager->AddDiscreteProcess(absorptionProcess);
-			pmanager->AddDiscreteProcess(rayleighScatteringProcess);
-			// pmanager->AddDiscreteProcess(mieHGScatteringProcess);
-			//  pmanager->AddDiscreteProcess(boundaryProcess);
-		}
-	}
-	G4cout << "Done Building Optical Physics" << G4endl;
+      if(particleName == "opticalphoton") {
+         G4cout << "AddDiscreteProcess to OpticalPhoton " << G4endl;
+         pmanager->AddDiscreteProcess(absorptionProcess);
+         pmanager->AddDiscreteProcess(rayleighScatteringProcess);
+         // pmanager->AddDiscreteProcess(mieHGScatteringProcess);
+         //  pmanager->AddDiscreteProcess(boundaryProcess);
+      }
+   }
+   G4cout << "Done Building Optical Physics" << G4endl;
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SpiceStepper(G4bool step)
 {
-	if(!step) {
-		G4cout << "No SPICE step" << G4endl;
-		return;
-	}
-	G4ProcessManager* pmanager = G4Electron::Electron()->GetProcessManager();
-	pmanager->AddDiscreteProcess(new G4StepLimiter);
-	//Electrons will now use user defined maxstep set by LogicVolume->SetUserLimits(new G4UserLimits(1.*mm));
+   if(!step) {
+      G4cout << "No SPICE step" << G4endl;
+      return;
+   }
+   G4ProcessManager* pmanager = G4Electron::Electron()->GetProcessManager();
+   pmanager->AddDiscreteProcess(new G4StepLimiter);
+   //Electrons will now use user defined maxstep set by LogicVolume->SetUserLimits(new G4UserLimits(1.*mm));
 
-	G4cout << "SPICE stepper" << G4endl;
+   G4cout << "SPICE stepper" << G4endl;
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::AddExtraBuilders(G4bool flagHP)
 {
-	fNhadcomp = 5;
-	fHadronPhys.push_back(new G4EmExtraPhysics(verboseLevel));
-	if(flagHP) {
-		fHadronPhys.push_back(new G4HadronElasticPhysicsHP(verboseLevel));
-	} else {
-		fHadronPhys.push_back(new G4HadronElasticPhysics(verboseLevel));
-	}
-	fHadronPhys.push_back(new G4StoppingPhysics(verboseLevel));
-	fHadronPhys.push_back(new G4IonBinaryCascadePhysics(verboseLevel));
-	fHadronPhys.push_back(new G4NeutronTrackingCut(verboseLevel));
+   fNhadcomp = 5;
+   fHadronPhys.push_back(new G4EmExtraPhysics(verboseLevel));
+   if(flagHP) {
+      fHadronPhys.push_back(new G4HadronElasticPhysicsHP(verboseLevel));
+   } else {
+      fHadronPhys.push_back(new G4HadronElasticPhysics(verboseLevel));
+   }
+   fHadronPhys.push_back(new G4StoppingPhysics(verboseLevel));
+   fHadronPhys.push_back(new G4IonBinaryCascadePhysics(verboseLevel));
+   fHadronPhys.push_back(new G4NeutronTrackingCut(verboseLevel));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetCuts()
 {
-	SetCutValue(fCutForGamma, "gamma");
-	SetCutValue(fCutForElectron, "e-");
-	SetCutValue(fCutForPositron, "e+");
+   SetCutValue(fCutForGamma, "gamma");
+   SetCutValue(fCutForElectron, "e-");
+   SetCutValue(fCutForPositron, "e+");
 
-	SetCutValue(1.0 * nm, "proton");
-	SetCutValue(1.0 * nm, "deuteron");
-	SetCutValue(1.0 * nm, "C12");
-	SetCutValue(1.0 * um, "C13");
-	SetCutValue(1.0 * um, "Be9");
-	SetCutValue(1.0 * um, "B10");
+   SetCutValue(1.0 * nm, "proton");
+   SetCutValue(1.0 * nm, "deuteron");
+   SetCutValue(1.0 * nm, "C12");
+   SetCutValue(1.0 * um, "C13");
+   SetCutValue(1.0 * um, "Be9");
+   SetCutValue(1.0 * um, "B10");
 
-	G4cout << "world cuts are set" << G4endl;
+   G4cout << "world cuts are set" << G4endl;
 
-	//  if(!fTargetCuts) SetTargetCut(fCutForElectron);
-	//  G4Region* region = (G4RegionStore::GetInstance())->GetRegion("Target");
-	//  region->SetProductionCuts(fTargetCuts);
-	//  G4cout<<"Target cuts are set"<<G4endl;
+   //  if(!fTargetCuts) SetTargetCut(fCutForElectron);
+   //  G4Region* region = (G4RegionStore::GetInstance())->GetRegion("Target");
+   //  region->SetProductionCuts(fTargetCuts);
+   //  G4cout<<"Target cuts are set"<<G4endl;
 
-	//  if(!fDetectorCuts) SetDetectorCut(fCutForElectron);
-	//  region = (G4RegionStore::GetInstance())->GetRegion("Detector");
-	//  region->SetProductionCuts(fDetectorCuts);
-	//  G4cout<<"Detector cuts are set"<<G4endl;
+   //  if(!fDetectorCuts) SetDetectorCut(fCutForElectron);
+   //  region = (G4RegionStore::GetInstance())->GetRegion("Detector");
+   //  region->SetProductionCuts(fDetectorCuts);
+   //  G4cout<<"Detector cuts are set"<<G4endl;
 
-	if(verboseLevel > 0) { DumpCutValuesTable(); }
+   if(verboseLevel > 0) { DumpCutValuesTable(); }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetCutForGamma(G4double cut)
 {
-	fCutForGamma = cut;
-	SetParticleCuts(fCutForGamma, G4Gamma::Gamma());
+   fCutForGamma = cut;
+   SetParticleCuts(fCutForGamma, G4Gamma::Gamma());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetCutForElectron(G4double cut)
 {
-	fCutForElectron = cut;
-	SetParticleCuts(fCutForElectron, G4Electron::Electron());
+   fCutForElectron = cut;
+   SetParticleCuts(fCutForElectron, G4Electron::Electron());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetCutForPositron(G4double cut)
 {
-	fCutForPositron = cut;
-	SetParticleCuts(fCutForPositron, G4Positron::Positron());
+   fCutForPositron = cut;
+   SetParticleCuts(fCutForPositron, G4Positron::Positron());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetTargetCut(G4double cut)
 {
-	if(fTargetCuts == nullptr) { fTargetCuts = new G4ProductionCuts(); }
+   if(fTargetCuts == nullptr) { fTargetCuts = new G4ProductionCuts(); }
 
-	fTargetCuts->SetProductionCut(cut, idxG4GammaCut);
-	fTargetCuts->SetProductionCut(cut, idxG4ElectronCut);
-	fTargetCuts->SetProductionCut(cut, idxG4PositronCut);
+   fTargetCuts->SetProductionCut(cut, idxG4GammaCut);
+   fTargetCuts->SetProductionCut(cut, idxG4ElectronCut);
+   fTargetCuts->SetProductionCut(cut, idxG4PositronCut);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetDetectorCut(G4double cut)
 {
-	if(fDetectorCuts == nullptr) { fDetectorCuts = new G4ProductionCuts(); }
+   if(fDetectorCuts == nullptr) { fDetectorCuts = new G4ProductionCuts(); }
 
-	fDetectorCuts->SetProductionCut(cut, idxG4GammaCut);
-	fDetectorCuts->SetProductionCut(cut, idxG4ElectronCut);
-	fDetectorCuts->SetProductionCut(cut, idxG4PositronCut);
+   fDetectorCuts->SetProductionCut(cut, idxG4GammaCut);
+   fDetectorCuts->SetProductionCut(cut, idxG4ElectronCut);
+   fDetectorCuts->SetProductionCut(cut, idxG4PositronCut);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

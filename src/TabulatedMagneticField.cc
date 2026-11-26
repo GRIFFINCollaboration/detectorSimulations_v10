@@ -26,8 +26,8 @@ TabulatedMagneticField::TabulatedMagneticField(const char* filename, G4double zO
    }
 
    // Ignore first blank line
-	std::string line;
-	std::getline(file, line);
+   std::string line;
+   std::getline(file, line);
 
    // Read table dimensions
    file >> fNx >> fNy >> fNz;   // Note dodgy order //20/7 what? xyz looks fine!
@@ -55,16 +55,16 @@ TabulatedMagneticField::TabulatedMagneticField(const char* filename, G4double zO
    // The first line whose second character is '0' is considered to
    // be the last line of the header.
    do {
-		std::getline(file, line);
+      std::getline(file, line);
    } while(line[1] != '0');
 
    // Read in the data and fill arrays
-   G4double bx   = 0.;
-   G4double by   = 0.;
-   G4double bz   = 0.;
-   G4double xval = 0.;
-   G4double yval = 0.;
-   G4double zval = 0.;
+   G4double bx           = 0.;
+   G4double by           = 0.;
+   G4double bz           = 0.;
+   G4double xval         = 0.;
+   G4double yval         = 0.;
+   G4double zval         = 0.;
    G4double permeability = 0.;   // Not used in this example. (is 0 for spice)
    for(G4int iz = 0; iz < fNz; iz++) {
       for(G4int iy = 0; iy < fNy; iy++) {
@@ -136,7 +136,7 @@ TabulatedMagneticField::TabulatedMagneticField(const char* filename, G4double zO
           << "\n-----------------------------------------------------------" << std::endl;
 }
 
-void TabulatedMagneticField::GetFieldValue(const G4double point[4], G4double* Bfield) const // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+void TabulatedMagneticField::GetFieldValue(const G4double point[4], G4double* Bfield) const   // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
 {
    G4double x = point[0];
    G4double y = point[1];
@@ -181,8 +181,8 @@ void TabulatedMagneticField::GetFieldValue(const G4double point[4], G4double* Bf
       // Need addresses of these to pass to modf below.
       // modf uses its second argument as an OUTPUT argument.
       G4double xdindex = 0.;
-		G4double ydindex = 0.;
-		G4double zdindex = 0.;
+      G4double ydindex = 0.;
+      G4double zdindex = 0.;
 
       // Position of the point within the cuboid defined by the
       // nearest surrounding tabulated points

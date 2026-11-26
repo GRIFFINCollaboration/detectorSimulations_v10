@@ -53,13 +53,13 @@ public:
 
    void ConstructParticle() override;
 
-   void         SetCuts() override;
-   void         SetCutForGamma(G4double);
-   void         SetCutForElectron(G4double);
-   void         SetCutForPositron(G4double);
+   void SetCuts() override;
+   void SetCutForGamma(G4double);
+   void SetCutForElectron(G4double);
+   void SetCutForPositron(G4double);
 
-   void         SelectPhysicsList(const G4String& name);
-   void         ConstructProcess() override;
+   void SelectPhysicsList(const G4String& name);
+   void ConstructProcess() override;
 
    void ConstructOp(G4bool);
    void SpiceStepper(G4bool);

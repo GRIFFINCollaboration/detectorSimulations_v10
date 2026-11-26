@@ -72,7 +72,7 @@ private:
 
    G4ThreeVector fCellColour;
 
-	// private functions
+   // private functions
    G4Box* BuildXNormalSide() const;
    G4Box* BuildYNormalSide() const;
    G4Box* BuildZNormalSide() const;

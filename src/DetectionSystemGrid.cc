@@ -67,8 +67,8 @@ G4int DetectionSystemGrid::PlaceDetector(G4LogicalVolume* expHallLog)
 
    G4int cellNumber = 0;
 
-   G4ThreeVector     position = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   auto* rotate   = new G4RotationMatrix;
+   G4ThreeVector position = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
+   auto*         rotate   = new G4RotationMatrix;
 
    for(G4int rowX = 0; rowX < fCellsXRow; rowX++) {
       G4double posX = startX + (fCellWidth * rowX) + (fCellWidth / 2.0);
@@ -108,10 +108,10 @@ G4int DetectionSystemGrid::BuildCellVolume()
    G4Box* gridcell = BuildCell();
 
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 0);
-   G4double          zPosition = 0.0 * mm;
-   G4ThreeVector     move      = zPosition * direction;
-   auto* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 0);
+   G4double      zPosition = 0.0 * mm;
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fGridcellLog == nullptr) {

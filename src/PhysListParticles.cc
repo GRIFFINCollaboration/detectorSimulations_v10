@@ -90,16 +90,16 @@ void PhysListParticles::ConstructParticle()
    G4AntiNeutrinoMu::AntiNeutrinoMuDefinition();
 
    // mesons
-	G4MesonConstructor::ConstructParticle();
+   G4MesonConstructor::ConstructParticle();
 
    // barions
-	G4BaryonConstructor::ConstructParticle();
+   G4BaryonConstructor::ConstructParticle();
 
    // ions
-	G4IonConstructor::ConstructParticle();
+   G4IonConstructor::ConstructParticle();
 
    //  Construct  resonaces and quarks
-	G4ShortLivedConstructor::ConstructParticle();
+   G4ShortLivedConstructor::ConstructParticle();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

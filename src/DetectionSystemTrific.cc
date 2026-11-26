@@ -37,25 +37,25 @@
 #include "HistoManager.hh"   // for Trific histogram array when placing detector
 
 DetectionSystemTrific::DetectionSystemTrific(G4double setpressure, G4double setwindow, G4bool setal, G4bool setflat, G4double setdegrader, G4String degradermat)
-	: fFlatWindow(setflat), fAluminised(setal),
-   //-----------------------------//
-   // Materials     			   //
-   //-----------------------------//
-   fWireMaterial("Tungsten"), fPCBMaterial("Acrylic"), fChamberMaterial("G4_STAINLESS-STEEL"), fWindowFrameMaterial("G4_Al"),
-   fWindowMaterial("Mylar"), fWindowSurfaceMaterial("G4_Al"), fGasMaterial("TrificCF4"),
-   fDegraderThickness(setdegrader), fDegraderMaterial(std::move(degradermat)),
-   // ----------------------------
-   // Dimensions
-   // ----------------------------
-   fPCBThickness(2.6 * mm), fGridAngle(30 * deg), fSpacerZThickness(1.0 * cm), fGridSpacing(fPCBThickness / cos(fGridAngle) + fSpacerZThickness),
-   fWireD(20 * um), fWirePitch(2 * mm), fChamberLength(60 * cm), fChamberInnerD(14.68 * cm), fChamberOuterD(15.91 * cm),
-   fPCBInnerD(10.0 * cm), fPCBOuterD(14.0 * cm), fPCBCutDepth(1.22 * cm), fPCBCutHalfHeight(1.5 * cm), fRodD(0.635 * cm), fRodPlaceD(12.8 * cm),
-   fChamberWindowZ(5.2 * cm), fWindowWasherZ(1.5 * cm), fWindowGridZ(fWindowWasherZ + 0.8 * cm), fWindowThickness(setwindow),
-   fWindowCoatingThickness(0.9 * um), fWindowInnerD(7 * cm), fWindowOuterD(14.4 * cm), fWindowChamberLength(2.88 * cm), fWindowPipeInnerD(13 * cm),
-   //This is the correct offset to place the first grid at 53.4 cm which is correct for BAMBINO
-   fTargetChamberZOffset(53.4 * cm - (fChamberWindowZ + fWindowGridZ)),
-   //Set XY grid no. >23 <0 to turn off
-   fYgrid(2), fYwires({{4, 4, 4, 4, 4, 20}}), fXgrid(4), fXwires({{3, 3, 3, 3, 3, 10}})
+   : fFlatWindow(setflat), fAluminised(setal),
+     //-----------------------------//
+     // Materials     			   //
+     //-----------------------------//
+     fWireMaterial("Tungsten"), fPCBMaterial("Acrylic"), fChamberMaterial("G4_STAINLESS-STEEL"), fWindowFrameMaterial("G4_Al"),
+     fWindowMaterial("Mylar"), fWindowSurfaceMaterial("G4_Al"), fGasMaterial("TrificCF4"),
+     fDegraderThickness(setdegrader), fDegraderMaterial(std::move(degradermat)),
+     // ----------------------------
+     // Dimensions
+     // ----------------------------
+     fPCBThickness(2.6 * mm), fGridAngle(30 * deg), fSpacerZThickness(1.0 * cm), fGridSpacing(fPCBThickness / cos(fGridAngle) + fSpacerZThickness),
+     fWireD(20 * um), fWirePitch(2 * mm), fChamberLength(60 * cm), fChamberInnerD(14.68 * cm), fChamberOuterD(15.91 * cm),
+     fPCBInnerD(10.0 * cm), fPCBOuterD(14.0 * cm), fPCBCutDepth(1.22 * cm), fPCBCutHalfHeight(1.5 * cm), fRodD(0.635 * cm), fRodPlaceD(12.8 * cm),
+     fChamberWindowZ(5.2 * cm), fWindowWasherZ(1.5 * cm), fWindowGridZ(fWindowWasherZ + 0.8 * cm), fWindowThickness(setwindow),
+     fWindowCoatingThickness(0.9 * um), fWindowInnerD(7 * cm), fWindowOuterD(14.4 * cm), fWindowChamberLength(2.88 * cm), fWindowPipeInnerD(13 * cm),
+     //This is the correct offset to place the first grid at 53.4 cm which is correct for BAMBINO
+     fTargetChamberZOffset(53.4 * cm - (fChamberWindowZ + fWindowGridZ)),
+     //Set XY grid no. >23 <0 to turn off
+     fYgrid(2), fYwires({{4, 4, 4, 4, 4, 20}}), fXgrid(4), fXwires({{3, 3, 3, 3, 3, 10}})
 {
    auto* ElC = new G4Element("C", "C", 6., 12.01 * g / mole);
    auto* ElF = new G4Element("F", "F", 9., 18.9984 * g / mole);
@@ -103,9 +103,9 @@ G4VSolid* DetectionSystemTrific::GasCell(int N) const
    rotate->rotateX(fGridAngle);
 
    auto* CellTube = new G4Tubs("CellTube", 0, cell_rad, tubelength, 0, 360. * deg);
-   auto*  CutBox   = new G4Box("CutBox", cutwidth, cutheight, cutlength);
+   auto* CutBox   = new G4Box("CutBox", cutwidth, cutheight, cutlength);
 
-   G4VSolid* Cell  = new G4SubtractionSolid("Cell", CellTube, CutBox, rotate, G4ThreeVector(0, 0, cutfrontZ));
+   G4VSolid* Cell = new G4SubtractionSolid("Cell", CellTube, CutBox, rotate, G4ThreeVector(0, 0, cutfrontZ));
    return new G4SubtractionSolid("CellB", Cell, CutBox, rotate, G4ThreeVector(0, 0, cutbackZ));
 }
 
@@ -148,8 +148,8 @@ void DetectionSystemTrific::BuildPCB()
    G4double box_half_length    = fPCBOuterD / (2 * cos(fGridAngle)) - 3 * mm;
    G4double box_half_thickness = fPCBThickness / 2.;
 
-   auto*    PCBbase = new G4Box("PCBbase", box_half_width, box_half_length, box_half_thickness);
-   auto*    PCBCut  = new G4Box("PCBcutout", fPCBCutDepth, fPCBCutHalfHeight, fPCBThickness);
+   auto*     PCBbase = new G4Box("PCBbase", box_half_width, box_half_length, box_half_thickness);
+   auto*     PCBCut  = new G4Box("PCBcutout", fPCBCutDepth, fPCBCutHalfHeight, fPCBThickness);
    G4VSolid* CutPCBa = new G4SubtractionSolid("CutPCBa", PCBbase, PCBCut, nullptr, G4ThreeVector(box_half_width, 0., 0.));
    G4VSolid* CutPCBb = new G4SubtractionSolid("CutPCBb", CutPCBa, PCBCut, nullptr, G4ThreeVector(-box_half_width, 0., 0.));
 
@@ -204,9 +204,9 @@ void DetectionSystemTrific::BuildPCB()
 
    G4double wireplacedistance = (fWireD / 2) / cos(fGridAngle);
    while(wireX < fPCBInnerD / 2) {
-      G4double         WireHalfLength = sqrt((fPCBInnerD * fPCBInnerD / 4) - wireX * wireX) / cos(fGridAngle) + 1 * cm;
-      auto*          WireSolid      = new G4Tubs("WireSolid", 0, fWireD / 2, WireHalfLength, 0, 360. * CLHEP::deg);
-      auto* WireLogical    = new G4LogicalVolume(WireSolid, material, "WireLogical", nullptr, nullptr, nullptr);
+      G4double WireHalfLength = sqrt((fPCBInnerD * fPCBInnerD / 4) - wireX * wireX) / cos(fGridAngle) + 1 * cm;
+      auto*    WireSolid      = new G4Tubs("WireSolid", 0, fWireD / 2, WireHalfLength, 0, 360. * CLHEP::deg);
+      auto*    WireLogical    = new G4LogicalVolume(WireSolid, material, "WireLogical", nullptr, nullptr, nullptr);
       WireLogical->SetVisAttributes(vis_att);
 
       G4ThreeVector moveL(wireX, 0, wireplacedistance);
@@ -319,7 +319,7 @@ void DetectionSystemTrific::BuildPlaceXSense(G4LogicalVolume* TrificGasVol)
 
    G4VSolid* Cell     = GasCell(1);
    G4double  cell_rad = (fChamberInnerD / 2) - 0.1 * mm;
-   auto*    CutBox   = new G4Box("CutBox", cell_rad, cell_rad, cell_rad);
+   auto*     CutBox   = new G4Box("CutBox", cell_rad, cell_rad, cell_rad);
 
    G4double edge = 0.5 * fPCBInnerD;
 
@@ -411,14 +411,17 @@ void DetectionSystemTrific::BuildGasVolume(G4LogicalVolume* ExpHallLog)
       return;
    }
 
-   auto*          Pipe         = new G4Tubs("Pipe", 0, (fChamberInnerD / 2) - 0.05 * mm, fChamberLength / 2, 0, 360. * CLHEP::deg);
+   auto* Pipe         = new G4Tubs("Pipe", 0, (fChamberInnerD / 2) - 0.05 * mm, fChamberLength / 2, 0, 360. * CLHEP::deg);
    auto* TrificGasVol = new G4LogicalVolume(Pipe, material, "TrificGasVol", nullptr, nullptr, nullptr);
    TrificGasVol->SetVisAttributes(G4VisAttributes::GetInvisible());
 
    BuildPCB();
    PlacePCBs(TrificGasVol);
-   if(fFlatWindow) { BuildPlaceFlatWindow(TrificGasVol);
-	} else { BuildPlaceWindow(TrificGasVol); }
+   if(fFlatWindow) {
+      BuildPlaceFlatWindow(TrificGasVol);
+   } else {
+      BuildPlaceWindow(TrificGasVol);
+   }
 
    G4double      sPosZ = fTargetChamberZOffset + fChamberLength / 2;
    G4ThreeVector sTranslate(0, 0, sPosZ);
@@ -443,7 +446,7 @@ void DetectionSystemTrific::BuildPlaceWindow(G4LogicalVolume* TrificGasVol)
    G4double cutheight         = (fWindowOuterD / 2) / cos(fGridAngle) + winframhalfrise * tan(fGridAngle);
 
    auto* CellTube = new G4Tubs("CellTube", fWindowInnerD / 2, fWindowOuterD / 2, winframhalflength, 0, 360. * deg);
-   auto*  CutBox   = new G4Box("CutBox", 0.1 * mm + fWindowOuterD / 2, cutheight, winframhalfrise);
+   auto* CutBox   = new G4Box("CutBox", 0.1 * mm + fWindowOuterD / 2, cutheight, winframhalfrise);
 
    G4double cutZ = winframhalfrise / cos(fGridAngle) + fChamberWindowZ - winframhalflength;
 
@@ -468,9 +471,9 @@ void DetectionSystemTrific::BuildPlaceWindow(G4LogicalVolume* TrificGasVol)
       return;
    }
 
-   auto*          VacTube  = new G4Tubs("VacTube", 0, (fWindowInnerD / 2) - 0.1 * mm, winframhalflength, 0, 360. * deg);
-   G4VSolid*        VacSolid = new G4SubtractionSolid("VacSolid", VacTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
-   auto* VacLog   = new G4LogicalVolume(VacSolid, material, "VacLog", nullptr, nullptr, nullptr);
+   auto*     VacTube  = new G4Tubs("VacTube", 0, (fWindowInnerD / 2) - 0.1 * mm, winframhalflength, 0, 360. * deg);
+   G4VSolid* VacSolid = new G4SubtractionSolid("VacSolid", VacTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
+   auto*     VacLog   = new G4LogicalVolume(VacSolid, material, "VacLog", nullptr, nullptr, nullptr);
    VacLog->SetVisAttributes(G4VisAttributes::GetInvisible());
    new G4PVPlacement(nullptr, sTranslate, VacLog, "fVacLog", TrificGasVol, false, 0);
 
@@ -484,12 +487,12 @@ void DetectionSystemTrific::BuildPlaceWindow(G4LogicalVolume* TrificGasVol)
       return;
    }
 
-   auto* WindowTube       = new G4Tubs("CellTube", 0, fWindowOuterD / 2, winframhalfrise, 0, 360. * deg);
-   cutZ                     = winframhalfrise / cos(fGridAngle) + fWindowThickness / 2;
-   G4VSolid*        WindowA = new G4SubtractionSolid("WindowA", WindowTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
-   G4VSolid*        WindowB = new G4SubtractionSolid("WindowB", WindowA, CutBox, rotate, G4ThreeVector(0, 0, -cutZ));
-   auto* Window  = new G4LogicalVolume(WindowB, material, "Window", nullptr, nullptr, nullptr);
-   auto* vis_att = new G4VisAttributes(G4Colour(1.0, 0.5, 0.0));
+   auto* WindowTube  = new G4Tubs("CellTube", 0, fWindowOuterD / 2, winframhalfrise, 0, 360. * deg);
+   cutZ              = winframhalfrise / cos(fGridAngle) + fWindowThickness / 2;
+   G4VSolid* WindowA = new G4SubtractionSolid("WindowA", WindowTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
+   G4VSolid* WindowB = new G4SubtractionSolid("WindowB", WindowA, CutBox, rotate, G4ThreeVector(0, 0, -cutZ));
+   auto*     Window  = new G4LogicalVolume(WindowB, material, "Window", nullptr, nullptr, nullptr);
+   auto*     vis_att = new G4VisAttributes(G4Colour(1.0, 0.5, 0.0));
    vis_att->SetVisibility(true);
    Window->SetVisAttributes(vis_att);
 
@@ -507,11 +510,11 @@ void DetectionSystemTrific::BuildPlaceWindow(G4LogicalVolume* TrificGasVol)
          return;
       }
 
-      cutZ                          = winframhalfrise / cos(fGridAngle) + fWindowCoatingThickness / 2;
-      G4VSolid*        WindowCoverA = new G4SubtractionSolid("WindowCoverA", WindowTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
-      G4VSolid*        WindowCoverB = new G4SubtractionSolid("WindowCoverB", WindowCoverA, CutBox, rotate, G4ThreeVector(0, 0, -cutZ));
-      auto* WindowCo     = new G4LogicalVolume(WindowCoverB, material, "WindowCo", nullptr, nullptr, nullptr);
-      vis_att                       = new G4VisAttributes(G4Colour(1.0, 0.5, 1.0));
+      cutZ                   = winframhalfrise / cos(fGridAngle) + fWindowCoatingThickness / 2;
+      G4VSolid* WindowCoverA = new G4SubtractionSolid("WindowCoverA", WindowTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
+      G4VSolid* WindowCoverB = new G4SubtractionSolid("WindowCoverB", WindowCoverA, CutBox, rotate, G4ThreeVector(0, 0, -cutZ));
+      auto*     WindowCo     = new G4LogicalVolume(WindowCoverB, material, "WindowCo", nullptr, nullptr, nullptr);
+      vis_att                = new G4VisAttributes(G4Colour(1.0, 0.5, 1.0));
       vis_att->SetVisibility(true);
       WindowCo->SetVisAttributes(vis_att);
 
@@ -526,10 +529,10 @@ void DetectionSystemTrific::BuildPlaceWindow(G4LogicalVolume* TrificGasVol)
 
    material = G4Material::GetMaterial(fWindowFrameMaterial);
 
-   cutZ                           = winframhalfrise / cos(fGridAngle) + fWindowWasherZ / 2;
-   G4VSolid*        WindowWasherA = new G4SubtractionSolid("WindowWasherA", CellTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
-   G4VSolid*        WindowWasherB = new G4SubtractionSolid("WindowWasherB", WindowWasherA, CutBox, rotate, G4ThreeVector(0, 0, -cutZ));
-   auto* WindowWasher  = new G4LogicalVolume(WindowWasherB, material, "WindowWasher", nullptr, nullptr, nullptr);
+   cutZ                    = winframhalfrise / cos(fGridAngle) + fWindowWasherZ / 2;
+   G4VSolid* WindowWasherA = new G4SubtractionSolid("WindowWasherA", CellTube, CutBox, rotate, G4ThreeVector(0, 0, cutZ));
+   G4VSolid* WindowWasherB = new G4SubtractionSolid("WindowWasherB", WindowWasherA, CutBox, rotate, G4ThreeVector(0, 0, -cutZ));
+   auto*     WindowWasher  = new G4LogicalVolume(WindowWasherB, material, "WindowWasher", nullptr, nullptr, nullptr);
 
    sPosZ = fChamberWindowZ + fWindowThickness + fWindowCoatingThickness + fWindowWasherZ / 2 - fChamberLength / 2;
    G4ThreeVector sWindWashTrans(0, 0, sPosZ);
@@ -539,7 +542,7 @@ void DetectionSystemTrific::BuildPlaceWindow(G4LogicalVolume* TrificGasVol)
    if(fDegraderThickness > 0) {
       material = G4Material::GetMaterial(fDegraderMaterial);
       if(material != nullptr) {
-         auto*          degrad = new G4Tubs("CellTube", 0, 40 * mm, fDegraderThickness, 0, 360. * deg);
+         auto* degrad = new G4Tubs("CellTube", 0, 40 * mm, fDegraderThickness, 0, 360. * deg);
          auto* deglog = new G4LogicalVolume(degrad, material, "deglog", nullptr, nullptr, nullptr);
          deglog->SetVisAttributes(vis_att);
          G4ThreeVector degpod(0, 0, -fChamberLength / 2);
@@ -564,9 +567,9 @@ void DetectionSystemTrific::BuildPlaceFlatWindow(G4LogicalVolume* TrificGasVol)
    G4double winframhalfrise     = (fWindowOuterD * tan(fGridAngle)) / 2;
    G4double fFlatChamberWindowZ = fChamberWindowZ - winframhalfrise + 8 * mm;
 
-   G4double         winframhalflength = fFlatChamberWindowZ / 2;
-   auto*          CellTube          = new G4Tubs("CellTube", fWindowInnerD / 2, fWindowOuterD / 2, winframhalflength, 0, 360. * deg);
-   auto* fWindowFrame      = new G4LogicalVolume(CellTube, material, "fWindowFrame", nullptr, nullptr, nullptr);
+   G4double winframhalflength = fFlatChamberWindowZ / 2;
+   auto*    CellTube          = new G4Tubs("CellTube", fWindowInnerD / 2, fWindowOuterD / 2, winframhalflength, 0, 360. * deg);
+   auto*    fWindowFrame      = new G4LogicalVolume(CellTube, material, "fWindowFrame", nullptr, nullptr, nullptr);
 
    G4double      sPosZ = winframhalflength - fChamberLength / 2;
    G4ThreeVector sTranslate(0, 0, sPosZ);
@@ -582,7 +585,7 @@ void DetectionSystemTrific::BuildPlaceFlatWindow(G4LogicalVolume* TrificGasVol)
       return;
    }
 
-   auto*          VacTube = new G4Tubs("VacTube", 0, (fWindowInnerD / 2) - 0.1 * mm, winframhalflength, 0, 360. * deg);
+   auto* VacTube = new G4Tubs("VacTube", 0, (fWindowInnerD / 2) - 0.1 * mm, winframhalflength, 0, 360. * deg);
    auto* VacLog  = new G4LogicalVolume(VacTube, material, "VacLog", nullptr, nullptr, nullptr);
    VacLog->SetVisAttributes(G4VisAttributes::GetInvisible());
    new G4PVPlacement(nullptr, sTranslate, VacLog, "fVacLog", TrificGasVol, false, 0);
@@ -597,7 +600,7 @@ void DetectionSystemTrific::BuildPlaceFlatWindow(G4LogicalVolume* TrificGasVol)
       return;
    }
 
-   auto*          WindowTube = new G4Tubs("CellTube", 0, fWindowOuterD / 2, fWindowThickness / 2, 0, 360. * deg);
+   auto* WindowTube = new G4Tubs("CellTube", 0, fWindowOuterD / 2, fWindowThickness / 2, 0, 360. * deg);
    auto* Window     = new G4LogicalVolume(WindowTube, material, "Window", nullptr, nullptr, nullptr);
    auto* vis_att    = new G4VisAttributes(G4Colour(1.0, 0.5, 0.0));
    vis_att->SetVisibility(true);
@@ -617,9 +620,9 @@ void DetectionSystemTrific::BuildPlaceFlatWindow(G4LogicalVolume* TrificGasVol)
          return;
       }
 
-      auto*          CoatingTube = new G4Tubs("CellTube", 0, fWindowOuterD / 2, fWindowCoatingThickness / 2, 0, 360. * deg);
+      auto* CoatingTube = new G4Tubs("CellTube", 0, fWindowOuterD / 2, fWindowCoatingThickness / 2, 0, 360. * deg);
       auto* WindowCo    = new G4LogicalVolume(CoatingTube, material, "WindowCo", nullptr, nullptr, nullptr);
-      vis_att                      = new G4VisAttributes(G4Colour(1.0, 0.5, 1.0));
+      vis_att           = new G4VisAttributes(G4Colour(1.0, 0.5, 1.0));
       vis_att->SetVisibility(true);
       WindowCo->SetVisAttributes(vis_att);
 
@@ -634,7 +637,7 @@ void DetectionSystemTrific::BuildPlaceFlatWindow(G4LogicalVolume* TrificGasVol)
 
    material = G4Material::GetMaterial(fWindowFrameMaterial);
 
-   auto*          WasherTube   = new G4Tubs("CellTube", fWindowInnerD / 2, fWindowOuterD / 2, fWindowWasherZ / 2, 0, 360. * deg);
+   auto* WasherTube   = new G4Tubs("CellTube", fWindowInnerD / 2, fWindowOuterD / 2, fWindowWasherZ / 2, 0, 360. * deg);
    auto* WindowWasher = new G4LogicalVolume(WasherTube, material, "WindowWasher", nullptr, nullptr, nullptr);
 
    sPosZ = fFlatChamberWindowZ + fWindowThickness + fWindowCoatingThickness + fWindowWasherZ / 2 - fChamberLength / 2;

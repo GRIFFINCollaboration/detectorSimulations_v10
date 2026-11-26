@@ -52,7 +52,7 @@ private:
    //------------------------------------------------//
    // logical and physical volumes
    //------------------------------------------------//
-   G4LogicalVolume* fGasCell{nullptr};
+   G4LogicalVolume*  fGasCell{nullptr};
    G4AssemblyVolume* fGridPCB{nullptr};
 
    //--------------------------------------------------------//

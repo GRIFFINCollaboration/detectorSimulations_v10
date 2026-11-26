@@ -22,11 +22,11 @@
 
 NonUniformMagneticField::NonUniformMagneticField(const char* fieldName, G4double zOffset, G4double zRotation)
    : fChordFinder(nullptr), fStepper(nullptr),
-   fMagneticField(new TabulatedMagneticField(fieldName, zOffset, zRotation)),   //sets field to that read in from the table
-   fEquation(new G4Mag_UsualEqRhs(fMagneticField)),
-   fMinStep(0.001 * CLHEP::mm),   // minimal step of 1 mm is default //0.25 potentially but seems too high //chosen is neither
-   fStepperType(4),                   // ClassicalRK4 is default stepper
-   fFieldManager(GetGlobalFieldManager())
+     fMagneticField(new TabulatedMagneticField(fieldName, zOffset, zRotation)),   //sets field to that read in from the table
+     fEquation(new G4Mag_UsualEqRhs(fMagneticField)),
+     fMinStep(0.001 * CLHEP::mm),   // minimal step of 1 mm is default //0.25 potentially but seems too high //chosen is neither
+     fStepperType(4),               // ClassicalRK4 is default stepper
+     fFieldManager(GetGlobalFieldManager())
 {
    GetGlobalFieldManager()->CreateChordFinder(fMagneticField);
 

@@ -127,7 +127,7 @@ public:
    void AddApparatus8piVacuumChamberAuxMatShell(G4double thickness);
    void AddApparatusGriffinStructure(G4int selector);
 
-	// Trific setter functions
+   // Trific setter functions
    void SetTrifWindowThickness(G4double input) { fTrifWindowThickness = input; }
    void SetTrifDegraderThickness(G4double input) { fTrifDegraderThickness = input; }
    void SetTrifDegraderMat(G4String input) { fTrifDegraderMat = std::move(input); }
@@ -219,8 +219,8 @@ private:
    bool               CheckVolumeName(const G4String& volumeName);
    DetectorProperties ParseVolumeName(const G4String& volumeName);
 
-   G4int fGriffinDetectorsMapIndex;
-	std::array<G4int, 16> fGriffinDetectorsMap;
+   G4int                 fGriffinDetectorsMapIndex;
+   std::array<G4int, 16> fGriffinDetectorsMap;
 
    G4double fWorldSizeX;
    G4double fWorldSizeY;

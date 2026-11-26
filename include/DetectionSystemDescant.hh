@@ -52,7 +52,7 @@ public:
    G4int PlaceDetector(G4LogicalVolume* expHallLog, G4int detectorNumber);
    G4int PlaceDetectorAuxPorts(G4LogicalVolume* expHallLog, G4int detectorNumber, G4double radialpos);
 
-	G4int PlaceDetector(G4LogicalVolume* expHallLog, const G4String& color, G4ThreeVector pos, const G4ThreeVector& rot);
+   G4int PlaceDetector(G4LogicalVolume* expHallLog, const G4String& color, G4ThreeVector pos, const G4ThreeVector& rot);
 
 private:
    // Logical volumes
@@ -119,7 +119,7 @@ private:
 
    // Saint Gobain data files, 6 points around the front face of the can, and 6 on the back
    // from Dan Brennan
-	std::array<std::array<G4double, 3>, 12> fBlueDetector;
+   std::array<std::array<G4double, 3>, 12> fBlueDetector;
    std::array<std::array<G4double, 3>, 12> fGreenDetector;
    std::array<std::array<G4double, 3>, 12> fRedDetector;
    std::array<std::array<G4double, 3>, 12> fWhiteDetector;
@@ -130,7 +130,7 @@ private:
    G4double fTrimBlueX;
 
    // These are the angles of the cuts for each of the 6 sides of the detectors
-	std::array<G4double, 6> fBluePhi;
+   std::array<G4double, 6> fBluePhi;
    std::array<G4double, 6> fGreenPhi;
    std::array<G4double, 6> fRedPhi;
    std::array<G4double, 6> fWhitePhi;
@@ -139,15 +139,15 @@ private:
    // The Euler angles from James' MSc thesis which gives us the detector positions
    // Some of the angles for the green and yellow detectors are wrong in James' thesis,
    // note the +180 on a few angles.
-	std::array<std::array<G4double, 3>, 15> fBlueAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 15> fBlueAlphaBetaGamma;
    std::array<std::array<G4double, 3>, 10> fGreenAlphaBetaGamma;
    std::array<std::array<G4double, 3>, 15> fRedAlphaBetaGamma;
    std::array<std::array<G4double, 3>, 20> fWhiteAlphaBetaGamma;
    std::array<std::array<G4double, 3>, 10> fYellowAlphaBetaGamma;
 
    // for LaBr3 detector locations
-	std::array<std::array<G4double, 5>, 8> fDetectorAngles;
-   G4double fSetRadialPos;
+   std::array<std::array<G4double, 5>, 8> fDetectorAngles;
+   G4double                               fSetRadialPos;
 
    // The colours of the detectors
    G4Colour fBlueColour;
@@ -165,7 +165,7 @@ private:
    G4int BuildCanVolume();
    G4int BuildDetectorVolume();
 
-	G4SubtractionSolid* CanVolume(G4bool insideVol, G4double volumeLength, std::array<std::array<G4double, 3>, 12> detector, std::array<G4double, 6> detectorPhi);
+   G4SubtractionSolid* CanVolume(G4bool insideVol, G4double volumeLength, std::array<std::array<G4double, 3>, 12> detector, std::array<G4double, 6> detectorPhi);
    G4SubtractionSolid* CutVolumeOnFourPoints(G4int idx, G4bool insideVol, G4double volumeLength, std::array<G4double, 6> detectorPhi, G4SubtractionSolid* volume, const G4ThreeVector& frontP1, const G4ThreeVector& frontP2);
 
    G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi);

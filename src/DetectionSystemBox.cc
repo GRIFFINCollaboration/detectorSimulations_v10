@@ -51,8 +51,8 @@ G4int DetectionSystemBox::PlaceDetector(G4LogicalVolume* expHallLog)
 {
    G4int cellNumber = 1;
 
-   G4ThreeVector     position = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   auto* rotate   = new G4RotationMatrix;
+   G4ThreeVector position = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
+   auto*         rotate   = new G4RotationMatrix;
 
    fAssembly->MakeImprint(expHallLog, position, rotate, cellNumber);
 
@@ -75,10 +75,10 @@ G4int DetectionSystemBox::BuildXNormalVolumes()
 
    // place first side
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(1, 0, 0);
-   G4double          zPosition = (fXLength + fThickness) / 2.0;
-   G4ThreeVector     move      = zPosition * direction;
-   auto* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(1, 0, 0);
+   G4double      zPosition = (fXLength + fThickness) / 2.0;
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fSideNormXLog == nullptr) {
@@ -115,10 +115,10 @@ G4int DetectionSystemBox::BuildYNormalVolumes()
 
    // place first side
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(0, 1, 0);
-   G4double          zPosition = (fYLength + fThickness) / 2.0;
-   G4ThreeVector     move      = zPosition * direction;
-   auto* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 1, 0);
+   G4double      zPosition = (fYLength + fThickness) / 2.0;
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fSideNormYLog == nullptr) {
@@ -155,10 +155,10 @@ G4int DetectionSystemBox::BuildZNormalVolumes()
 
    // place first side
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition = (fZLength + fThickness) / 2.0;
-   G4ThreeVector     move      = zPosition * direction;
-   auto* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   G4double      zPosition = (fZLength + fThickness) / 2.0;
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fSideNormZLog == nullptr) {

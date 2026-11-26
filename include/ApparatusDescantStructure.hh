@@ -69,21 +69,21 @@ private:
    G4double fStructureRadialDistance{0.};
 
    //for subtraction polyhedra
-   G4int    fNumSides{0};
-   G4int    fNumZplanes{0};
-	std::array<G4double, 2> fZPlanes;
+   G4int                   fNumSides{0};
+   G4int                   fNumZplanes{0};
+   std::array<G4double, 2> fZPlanes;
 
-   G4double fPolyRadiusRed{0.};
-	std::array<G4double, 2> fInnerRadiusRed;
-	std::array<G4double, 2> fOuterRadiusRed;
+   G4double                fPolyRadiusRed{0.};
+   std::array<G4double, 2> fInnerRadiusRed;
+   std::array<G4double, 2> fOuterRadiusRed;
 
-   G4double fPolyRadiusGreenYellow{0.};
-	std::array<G4double, 2> fInnerRadiusGreenYellow;
-	std::array<G4double, 2> fOuterRadiusGreenYellow;
+   G4double                fPolyRadiusGreenYellow{0.};
+   std::array<G4double, 2> fInnerRadiusGreenYellow;
+   std::array<G4double, 2> fOuterRadiusGreenYellow;
 
-   G4double fPolyRadiusWhite{0.};
-	std::array<G4double, 2> fInnerRadiusWhite;
-	std::array<G4double, 2> fOuterRadiusWhite;
+   G4double                fPolyRadiusWhite{0.};
+   std::array<G4double, 2> fInnerRadiusWhite;
+   std::array<G4double, 2> fOuterRadiusWhite;
 
    //for the subtraction box
    G4double fSubBoxX{0.};
@@ -92,10 +92,10 @@ private:
    G4double fMoveCut{0.};
 
    //for back polyhedra
-   G4double fBackRadius{0.};
-	std::array<G4double, 2> fInnerRadiusBack;
-	std::array<G4double, 2> fOuterRadiusBack;
-	std::array<G4double, 2> fZPlanesBack;
+   G4double                fBackRadius{0.};
+   std::array<G4double, 2> fInnerRadiusBack;
+   std::array<G4double, 2> fOuterRadiusBack;
+   std::array<G4double, 2> fZPlanesBack;
 
    // for subtraction cylinder
    G4double fMinRadius{0.};
@@ -107,7 +107,7 @@ private:
    // The Euler angles from James' MSc thesis which gives us the detector positions
    // Some of the angles for the green and yellow detectors are wrong in James' thesis,
    // note the +180 on a few angles.
-	std::array<std::array<G4double, 3>, 15> fBlueAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 15> fBlueAlphaBetaGamma;
    std::array<std::array<G4double, 3>, 10> fGreenAlphaBetaGamma;
    std::array<std::array<G4double, 3>, 15> fRedAlphaBetaGamma;
    std::array<std::array<G4double, 3>, 20> fWhiteAlphaBetaGamma;
