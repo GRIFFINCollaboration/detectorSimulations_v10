@@ -1,2 +1,9 @@
+DetectionSystemGriffinSuppressed.cc
+DetectorConstructionSuppressed.cc
 .DS_Store
-g4out*.root
+g4out_t*.root
+*.swp
+
+megalinter-reports
+suppressed 
+build
