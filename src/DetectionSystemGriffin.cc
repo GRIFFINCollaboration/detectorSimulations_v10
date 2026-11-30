@@ -546,12 +546,12 @@ void DetectionSystemGriffin::ConstructComplexDetectorBlock()
 {
    G4Material* materialGe = G4Material::GetMaterial("G4_Ge");
    if(materialGe == nullptr) {
-      G4cout << " ----> Material G4_Ge not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material G4_Ge not found, cannot build the detector block! " << G4endl;
       exit(1);
    }
    G4Material* materialVacuum = G4Material::GetMaterial("Vacuum");
    if(materialVacuum == nullptr) {
-      G4cout << " ----> Material Vacuum not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material Vacuum not found, cannot build the detector block! " << G4endl;
       exit(1);
    }
 
@@ -600,12 +600,12 @@ void DetectionSystemGriffin::ConstructComplexDetectorBlockWithDeadLayer()
 {
    G4Material* materialGe = G4Material::GetMaterial("G4_Ge");
    if(materialGe == nullptr) {
-      G4cout << " ----> Material G4_Ge not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material G4_Ge not found, cannot build the detector block with dead layer! " << G4endl;
       exit(1);
    }
    G4Material* materialVacuum = G4Material::GetMaterial("Vacuum");
    if(materialVacuum == nullptr) {
-      G4cout << " ----> Material Vacuum not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material Vacuum not found, cannot build the detector block with dead layer! " << G4endl;
       exit(1);
    }
 
@@ -690,12 +690,12 @@ void DetectionSystemGriffin::ConstructComplexDetectorBlockWithDetectorSpecificDe
 
    G4Material* materialGe = G4Material::GetMaterial("G4_Ge");
    if(materialGe == nullptr) {
-      G4cout << " ----> Material G4_Ge not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material G4_Ge not found, cannot build the detector specific dead layer! " << G4endl;
       exit(1);
    }
    G4Material* materialVacuum = G4Material::GetMaterial("Vacuum");
    if(materialVacuum == nullptr) {
-      G4cout << " ----> Material Vacuum not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material Vacuum not found, cannot build the detector specific dead layer! " << G4endl;
       exit(1);
    }
 
@@ -784,7 +784,7 @@ void DetectionSystemGriffin::BuildelectrodeMatElectrodes()
 
    G4Material* electrodeMat = G4Material::GetMaterial(fElectrodeMaterial);
    if(electrodeMat == nullptr) {
-      G4cout << " ----> Electrode material " << fElectrodeMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Electrode material " << fElectrodeMaterial << " not found, cannot build the electrodes! " << G4endl;
       exit(1);
    }
 
@@ -830,12 +830,12 @@ void DetectionSystemGriffin::ConstructDetector()
 
    G4Material* structureMat = G4Material::GetMaterial(fStructureMaterial);
    if(structureMat == nullptr) {
-      G4cout << " ----> Structure material " << fStructureMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Structure material " << fStructureMaterial << " not found, cannot build the detector! " << G4endl;
       exit(1);
    }
    G4Material* liquidN2Material = G4Material::GetMaterial("LiquidN2");
    if(liquidN2Material == nullptr) {
-      G4cout << " ----> Material LiquidN2 not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material LiquidN2 not found, cannot build the detector! " << G4endl;
       exit(1);
    }
    // first we make the can's front face
@@ -1117,17 +1117,17 @@ void DetectionSystemGriffin::ConstructColdFinger()
 {
    G4Material* materialAir = G4Material::GetMaterial("Air");
    if(materialAir == nullptr) {
-      G4cout << " ----> Material Air not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material Air not found, cannot build the cold finger! " << G4endl;
       exit(1);
    }
    G4Material* structureMat = G4Material::GetMaterial(fStructureMaterial);
    if(structureMat == nullptr) {
-      G4cout << " ----> Structure material " << fStructureMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Structure material " << fStructureMaterial << " not found, cannot build the cold finger! " << G4endl;
       exit(1);
    }
    G4Material* electrodeMat = G4Material::GetMaterial(fElectrodeMaterial);
    if(electrodeMat == nullptr) {
-      G4cout << " ----> Electrode material " << fElectrodeMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Electrode material " << fElectrodeMaterial << " not found, cannot build the cold finger! " << G4endl;
       exit(1);
    }
 
@@ -1490,12 +1490,12 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingWithShells(G4int det)
 
    G4Material* structureMat = G4Material::GetMaterial(fStructureMaterial);
    if(structureMat == nullptr) {
-      G4cout << " ----> Structure material " << fStructureMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Structure material " << fStructureMaterial << " not found, cannot build the suppressor with shells! " << G4endl;
       exit(1);
    }
    G4Material* materialBGO = G4Material::GetMaterial(fBGOMaterial);
    if(materialBGO == nullptr) {
-      G4cout << " ----> BGO material " << fBGOMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> BGO material " << fBGOMaterial << " not found, cannot build the suppressor with shells! " << G4endl;
       exit(1);
    }
 
@@ -1536,7 +1536,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingWithShells(G4int det)
 
       G4Material* backMaterial = G4Material::GetMaterial(fBackSuppressorMaterial);
       if(backMaterial == nullptr) {
-         G4cout << " ----> Back suppressor material " << fBackSuppressorMaterial << " not found, cannot build the detector shell! " << G4endl;
+         G4cout << " ----> Back suppressor material " << fBackSuppressorMaterial << " not found, cannot build the suppressor with shells! " << G4endl;
          exit(1);
       }
 
@@ -1776,7 +1776,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingDetectorSpecificDeadLay
 
    G4Material* materialBGO = G4Material::GetMaterial(fBGOMaterial);
    if(materialBGO == nullptr) {
-      G4cout << " ----> BGO material " << fBGOMaterial << " not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> BGO material " << fBGOMaterial << " not found, cannot build the suppressor casing dead layer! " << G4endl;
       exit(1);
    }
 
@@ -1798,7 +1798,7 @@ void DetectionSystemGriffin::ConstructNewSuppressorCasingDetectorSpecificDeadLay
       G4Material* backMaterial = G4Material::GetMaterial(fBackSuppressorMaterial);
 
       if(backMaterial == nullptr) {
-         G4cout << " ----> Back suppressor material " << fBackSuppressorMaterial << " not found, cannot build the detector shell! " << G4endl;
+         G4cout << " ----> Back suppressor material " << fBackSuppressorMaterial << " not found, cannot build the suppressor casing dead layer! " << G4endl;
          exit(1);
       }
 
@@ -1911,7 +1911,7 @@ void DetectionSystemGriffin::ConstructNewHeavyMet()
 {
    G4Material* materialHevimetal = G4Material::GetMaterial("Hevimetal");
    if(materialHevimetal == nullptr) {
-      G4cout << " ----> Material Hevimetal not found, cannot build the detector shell! " << G4endl;
+      G4cout << " ----> Material Hevimetal not found, cannot build the new heavymet! " << G4endl;
       exit(1);
    }
 
