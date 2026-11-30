@@ -71,7 +71,7 @@ private:
 
    EReaction fReaction;
 
-   TF1*   fCrossSectionFunction{nullptr};
+   TF1* fCrossSectionFunction{nullptr};
 
    double fZeroDegreeEnergy{0.};
    double fBeamEnergy{0.};

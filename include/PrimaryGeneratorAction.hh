@@ -132,17 +132,17 @@ private:
    //variables
    G4int fVerbosityLevel;
 
-   G4int         fNumberOfDecayingLaBrDetectors;
-   G4double      fEffEnergy;
-   G4ThreeVector fEffDirection;
-   G4ThreeVector fEffPosition;
-   G4bool        fEffDirectionBool;
-   G4bool        fEffPositionBool;
-   G4String      fEffParticle;
-   G4bool        fEffParticleBool;
+   G4int                                  fNumberOfDecayingLaBrDetectors;
+   G4double                               fEffEnergy;
+   G4ThreeVector                          fEffDirection;
+   G4ThreeVector                          fEffPosition;
+   G4bool                                 fEffDirectionBool;
+   G4bool                                 fEffPositionBool;
+   G4String                               fEffParticle;
+   G4bool                                 fEffParticleBool;
    std::array<std::array<G4double, 5>, 8> fDetectorAnglesLaBr3;
-   G4bool        fEffPolarization;
-   G4ThreeVector fEffPolarizationVector;
+   G4bool                                 fEffPolarization;
+   G4ThreeVector                          fEffPolarizationVector;
 
    G4double fAngleInit;
    G4bool   fConeAngleBool;
