@@ -1,16 +1,15 @@
-detectorSimulations_v10
-===================
+# detectorSimulations_v10
 
 The detectorSimulations_v10 package contains the Geant4 simulations for GRIFFIN, TIGRESS, and all of their auxiliary detectors.
 Please note that in order to respect our non-disclosure agreements, all source containing third party IP have been omitted from this repo (see "Getting the code" on how to get the suppressed files).
 
-# Release
+## Release
 
 version | DOI
 --------|------
 1.0.0   | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.1123461.svg)](https://doi.org/10.5281/zenodo.1123461)
 
-# Setup
+## Setup
 
 ### Requirements
 The main branch of detectorSimulations is confirmed to run on geant4.10.04 and ROOT 6.10.08. Do not use geant4.10.01 as it has a bug in the gamma de-excitation (see issue #35). For angular correlations there is a special branch (called angular-correlations) which runs with earlier geant4 versions.
@@ -45,7 +44,7 @@ Keep in mind that cmake does not regenerate all the files it uses every time it 
 - Yes, you need both the secret suppressed files AND their unsuppressed equivalents, not just either / or.
 
 
-# Usage
+## Usage
 
 The following might be out of date with the change to geant4.10, we haven't had time yet to verify the information below.
 
@@ -54,7 +53,7 @@ The following might be out of date with the change to geant4.10, we haven't had 
 #### General
 | Command | Brief Description | Default |
 | :------ | :---------------- | :------ |
-| ``` /DetSys/gun/energy double unit ``` | Set energy of particle | 1000 keV |
+| ` /DetSys/gun/energy double unit ``` | Set energy of particle | 1000 keV |
 | ``` /DetSys/gun/particle string ``` | Set particle type (e-, e+, gamma, proton, alpha) | gamma |
 | ``` /DetSys/gun/ion Z A E ``` | Set ion type (excitation energy E in keV) | |
 | ``` /DetSys/gun/direction x y z ``` | Set momentum direction | |
