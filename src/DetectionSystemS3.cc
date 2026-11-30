@@ -23,39 +23,27 @@
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 
-DetectionSystemS3::DetectionSystemS3() :   // LogicalVolumes
-                                         fS3InnerGuardRingLog(0),
-                                         fS3OuterGuardRingLog(0)
-{
+DetectionSystemS3::DetectionSystemS3()
    /////////////////////////////////////////////////////////////////////
    // SPICE Physical Properties
    /////////////////////////////////////////////////////////////////////
-
-   fWaferMaterial = "Silicon";
-
-   //-----------------------------//
-   // parameters for the annular  //
-   // planar detector crystal     //
-   //-----------------------------//
-   fS3DetCrystalOuterDiameter = 70. * mm;
-   fS3DetCrystalInnerDiameter = 22. * mm;
-   fS3DetCrystalThickness     = .15 * mm;
-   fS3DetRadialSegments       = 24.;
-   fS3DetPhiSegments          = 32.;
-
-   //-----------------------------//
-   // parameters for guard ring   //
-   //-----------------------------//
-   fS3DetGuardRingOuterDiameter = 76 * mm;
-   fS3DetGuardRingInnerDiameter = 20 * mm;
+   : fWaferMaterial("Silicon"),
+     //-----------------------------//
+     // parameters for the annular  //
+     // planar detector crystal     //
+     //-----------------------------//
+     fS3DetCrystalOuterDiameter(70. * mm), fS3DetCrystalInnerDiameter(22. * mm), fS3DetCrystalThickness(.15 * mm), fS3DetRadialSegments(24.), fS3DetPhiSegments(32.),
+     //-----------------------------//
+     // parameters for guard ring   //
+     //-----------------------------//
+     fS3DetGuardRingOuterDiameter(76 * mm), fS3DetGuardRingInnerDiameter(20 * mm)
+{
 }
 
 DetectionSystemS3::~DetectionSystemS3()
 {
-   for(int i = 0; i < 24; ++i) {
-      if(fSiDetS3RingLog[i] != nullptr) {
-         delete fSiDetS3RingLog[i];
-      }
+   for(auto& ringLog : fSiDetS3RingLog) {
+      delete ringLog;
    }
    delete fS3InnerGuardRingLog;
    delete fS3OuterGuardRingLog;
@@ -87,9 +75,9 @@ G4int DetectionSystemS3::Build()
 //---------------------------------------------------------//
 G4int DetectionSystemS3::PlaceDetector(G4LogicalVolume* expHallLog, G4ThreeVector move, G4int ringNumber, G4int Seg, G4int detectorNumber)
 {
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
-   G4int             NumberSeg = (G4int)fS3DetPhiSegments;
-   G4double          angle     = (360. / NumberSeg) * (Seg - 0.5) * deg;
+   auto*    rotate    = new G4RotationMatrix;
+   auto     NumberSeg = static_cast<G4int>(fS3DetPhiSegments);
+   G4double angle     = (360. / NumberSeg) * (Seg - 0.5) * deg;
    rotate->rotateZ(angle);
    fAssemblyS3Ring[ringNumber]->MakeImprint(expHallLog, move, rotate, detectorNumber);
 
@@ -98,7 +86,7 @@ G4int DetectionSystemS3::PlaceDetector(G4LogicalVolume* expHallLog, G4ThreeVecto
 
 G4int DetectionSystemS3::PlaceGuardRing(G4LogicalVolume* expHallLog, G4ThreeVector move)
 {
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto* rotate = new G4RotationMatrix;
    rotate->rotateZ(0 * deg);
    fAssembly->MakeImprint(expHallLog, move, rotate, 0);
 
@@ -120,26 +108,26 @@ G4int DetectionSystemS3::BuildSiliconWafer(G4int RingID)
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 1.0));
    visAtt->SetVisibility(true);
 
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition = -(fS3DetCrystalThickness / 2.);
-   G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   G4double      zPosition = -(fS3DetCrystalThickness / 2.);
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
    rotate->rotateZ(0 * deg);
 
    // construct solid
    G4Tubs* siDetS3RingSec = BuildCrystal(RingID);
 
    // construct logical volume if it doesn't already exist
-   if(!fSiDetS3RingLog[RingID]) {
+   if(fSiDetS3RingLog[RingID] == nullptr) {
       G4String s3name = "siDetS3Ring_";
       s3name += G4UIcommand::ConvertToString(RingID);
       s3name += "_Log";
 
-      fSiDetS3RingLog[RingID] = new G4LogicalVolume(siDetS3RingSec, material, s3name, 0, 0, 0);
+      fSiDetS3RingLog[RingID] = new G4LogicalVolume(siDetS3RingSec, material, s3name, nullptr, nullptr, nullptr);
       fSiDetS3RingLog[RingID]->SetVisAttributes(visAtt);
    }
    fAssemblyS3Ring[RingID]->AddPlacedVolume(fSiDetS3RingLog[RingID], move, rotate);
@@ -156,24 +144,24 @@ G4int DetectionSystemS3::BuildInnerGuardRing()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 1.0));
    visAtt->SetVisibility(true);
 
-   G4Tubs* innerGuardRing = new G4Tubs("innerGuardRing",
-                                       fS3DetGuardRingInnerDiameter / 2.,
-                                       fS3DetCrystalInnerDiameter / 2.,
-                                       fS3DetCrystalThickness / 2., 0, 360);
+   auto* innerGuardRing = new G4Tubs("innerGuardRing",
+                                     fS3DetGuardRingInnerDiameter / 2.,
+                                     fS3DetCrystalInnerDiameter / 2.,
+                                     fS3DetCrystalThickness / 2., 0, 360);
 
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition = -(fS3DetCrystalThickness / 2.);
-   G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   G4double      zPosition = -(fS3DetCrystalThickness / 2.);
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
    rotate->rotateZ(0 * deg);
 
    //logical volume
    if(fS3InnerGuardRingLog == nullptr) {
-      fS3InnerGuardRingLog = new G4LogicalVolume(innerGuardRing, material, "innerGuardRing", 0, 0, 0);
+      fS3InnerGuardRingLog = new G4LogicalVolume(innerGuardRing, material, "innerGuardRing", nullptr, nullptr, nullptr);
       fS3InnerGuardRingLog->SetVisAttributes(visAtt);
    }
 
@@ -191,24 +179,24 @@ G4int DetectionSystemS3::BuildOuterGuardRing()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 1.0));
    visAtt->SetVisibility(true);
 
-   G4Tubs* outerGuardRing = new G4Tubs("outerGuardRing",
-                                       fS3DetCrystalOuterDiameter / 2.,
-                                       fS3DetGuardRingOuterDiameter / 2.,
-                                       fS3DetCrystalThickness / 2., 0, 360);
+   auto* outerGuardRing = new G4Tubs("outerGuardRing",
+                                     fS3DetCrystalOuterDiameter / 2.,
+                                     fS3DetGuardRingOuterDiameter / 2.,
+                                     fS3DetCrystalThickness / 2., 0, 360);
 
    // Define rotation and movement objects
-   G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition = -(fS3DetCrystalThickness / 2.);
-   G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   G4ThreeVector direction = G4ThreeVector(0, 0, 1);
+   G4double      zPosition = -(fS3DetCrystalThickness / 2.);
+   G4ThreeVector move      = zPosition * direction;
+   auto*         rotate    = new G4RotationMatrix;
    rotate->rotateZ(0 * deg);
 
    //logical volume
    if(fS3OuterGuardRingLog == nullptr) {
-      fS3OuterGuardRingLog = new G4LogicalVolume(outerGuardRing, material, "outerGuardRing", 0, 0, 0);
+      fS3OuterGuardRingLog = new G4LogicalVolume(outerGuardRing, material, "outerGuardRing", nullptr, nullptr, nullptr);
       fS3OuterGuardRingLog->SetVisAttributes(visAtt);
    }
 
@@ -227,12 +215,12 @@ G4Tubs* DetectionSystemS3::BuildCrystal(G4int RingID)
    // of silicon detector segment
    G4double tubeElementLength        = (fS3DetCrystalOuterDiameter - fS3DetCrystalInnerDiameter) / (2 * (fS3DetRadialSegments));
    G4double tubeElementAngularWidth  = (360. / fS3DetPhiSegments) * deg;
-   G4double tubeElementInnerRadius   = (fS3DetCrystalInnerDiameter) / 2.0 + tubeElementLength * (RingID);
-   G4double tubeElementOuterRadius   = ((G4double)fS3DetCrystalInnerDiameter) / 2.0 + tubeElementLength * (RingID + 1);
-   G4double tubeElementHalfThickness = (fS3DetCrystalThickness) / 2.0;
+   G4double tubeElementInnerRadius   = fS3DetCrystalInnerDiameter / 2.0 + tubeElementLength * (RingID);
+   G4double tubeElementOuterRadius   = fS3DetCrystalInnerDiameter / 2.0 + tubeElementLength * (RingID + 1);
+   G4double tubeElementHalfThickness = fS3DetCrystalThickness / 2.0;
 
    // establish solid
-   G4Tubs* crystalBlock = new G4Tubs("crystalBlock", tubeElementInnerRadius, tubeElementOuterRadius, tubeElementHalfThickness, 0, tubeElementAngularWidth);
+   auto* crystalBlock = new G4Tubs("crystalBlock", tubeElementInnerRadius, tubeElementOuterRadius, tubeElementHalfThickness, 0, tubeElementAngularWidth);
 
    return crystalBlock;
 }   //end ::BuildCrystal

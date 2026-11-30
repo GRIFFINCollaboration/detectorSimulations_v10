@@ -57,19 +57,12 @@ class G4Event;
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
-private:
-   G4ParticleGun*             fParticleGun;        //pointer a to G4 class
-   DetectorConstruction*      fDetector;           //pointer to the geometry
-   HistoManager*              fHistoManager;       //pointer to the histo manager
-   PrimaryGeneratorMessenger* fGunMessenger;       //messenger of this class
-   BeamDistribution*          fBeamDistribution;   //pointer to the BeamDistribution class
-
 public:
-   PrimaryGeneratorAction(HistoManager*);
+   explicit PrimaryGeneratorAction(HistoManager*);
    virtual ~PrimaryGeneratorAction();
-   void GeneratePrimaries(G4Event*);
-   void GenerateKentuckyPrimaries(G4Event*);
-   void GenerateAngularCorrelation(G4Event*);
+   void         GeneratePrimaries(G4Event*) override;
+   virtual void GenerateKentuckyPrimaries(G4Event*);
+   virtual void GenerateAngularCorrelation(G4Event*);
 
    void SetNumberOfDecayingLaBrDetectors(G4int num) { fNumberOfDecayingLaBrDetectors = num; }
    void SetEfficiencyEnergy(G4double num)
@@ -77,28 +70,28 @@ public:
       fEffEnergy = num;
       fHistoManager->BeamEnergy(num);
    }
-   void SetEfficiencyDirection(G4ThreeVector num)
+   void SetEfficiencyDirection(const G4ThreeVector& dir)
    {
-      fEffDirection     = num;
+      fEffDirection     = dir;
       fEffDirectionBool = true;
    }
 
-   void PassEfficiencyPosition(G4ThreeVector num);
-   void SetEfficiencyPosition(G4ThreeVector num)
+   void PassEfficiencyPosition(const G4ThreeVector& num);
+   void SetEfficiencyPosition(const G4ThreeVector& pos)
    {
-      fEffPosition     = num;
+      fEffPosition     = pos;
       fEffPositionBool = true;
       PassEfficiencyPosition(fEffPosition);
    }
 
    void SetEfficiencyParticle(G4String val)
    {
-      fEffParticle     = val;
+      fEffParticle     = std::move(val);
       fEffParticleBool = true;
    }
-   void SetEfficiencyPolarization(G4ThreeVector num)
+   void SetEfficiencyPolarization(const G4ThreeVector& pol)
    {
-      fEffPolarizationVector = num;
+      fEffPolarizationVector = pol;
       fEffPolarization       = true;
    }
    void SetConeMaxAngle(G4double num1)
@@ -110,7 +103,7 @@ public:
    void SetConeMinAngle(G4double num1) { fAngleMinInit = num1; }
    void SetBeamSpotSigma(G4double num1) { fBeamSpotSigma = num1; }
    void PassTarget(G4double);
-   void PrepareBeamFile(G4String);
+   void PrepareBeamFile(const G4String&);
    void SetLayeredTargetBeamDistro(G4int layer);
 
    void SetAngularCorrelation(G4ThreeVector num)
@@ -130,6 +123,12 @@ public:
    void SetVerbosityLevel(G4int val) { fVerbosityLevel = val; }
 
 private:
+   G4ParticleGun*             fParticleGun{nullptr};        //pointer a to G4 class
+   DetectorConstruction*      fDetector{nullptr};           //pointer to the geometry
+   HistoManager*              fHistoManager{nullptr};       //pointer to the histo manager
+   PrimaryGeneratorMessenger* fGunMessenger{nullptr};       //messenger of this class
+   BeamDistribution*          fBeamDistribution{nullptr};   //pointer to the BeamDistribution class
+
    //variables
    G4int fVerbosityLevel;
 
@@ -141,7 +140,7 @@ private:
    G4bool        fEffPositionBool;
    G4String      fEffParticle;
    G4bool        fEffParticleBool;
-   G4double      fDetectorAnglesLaBr3[8][5];
+   std::array<std::array<G4double, 5>, 8> fDetectorAnglesLaBr3;
    G4bool        fEffPolarization;
    G4ThreeVector fEffPolarizationVector;
 
@@ -160,7 +159,7 @@ private:
    G4double fMinimumTheta;
    G4double fMaximumTheta;
 
-   Kentucky* fKentucky;
+   Kentucky* fKentucky{nullptr};
 
    // angular correlation settings
    enum class AcType { Z0                   = 0,

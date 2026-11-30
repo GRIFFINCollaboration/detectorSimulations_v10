@@ -36,7 +36,8 @@
 #define HISTOMANAGER_HH
 
 #include "globals.hh"
-#include "g4root.hh"
+#include "G4RootAnalysisManager.hh"
+#include "g4hntools_defs.hh"
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 
@@ -80,7 +81,7 @@ const G4double MINENERGYTHRES = 0.001 * keV;
 
 class HistoManager {
 public:
-   HistoManager(DetectorConstruction*);
+   explicit HistoManager(DetectorConstruction*);
    ~HistoManager();
 
    void Book();
@@ -91,7 +92,7 @@ public:
    void FillStepNtuple(G4int eventNumber);
    void FillStepNtuple(G4int eventNumber, G4int trackID, G4int parentID, G4int stepNumber, G4int particleType, G4int processType, G4int systemID, G4int cryNumber, G4int detNumber, G4double depEnergy, G4double posx, G4double posy, G4double posz, G4double time, G4int targetZ);
 
-   void FillHistogram(G4int ih, G4double e, G4double weight = 1.0);
+   void FillHistogram(G4int ih, G4double xbin, G4double weight = 1.0);
    void Fill2DHistogram(G4int ih, G4double xbin, G4double ybin, G4double weight = 1.0);
    void Normalize(G4int id, G4double fac);
 
@@ -99,8 +100,8 @@ public:
 
    DetectorConstruction* GetDetectorConstruction() { return fDetectorConstruction; }
 
-   G4bool GetStepTrackerBool() { return fStepTrackerBool; }
-   G4bool GetHitTrackerBool() { return fHitTrackerBool; }
+   G4bool GetStepTrackerBool() const { return fStepTrackerBool; }
+   G4bool GetHitTrackerBool() const { return fHitTrackerBool; }
 
    void PushBack(G4double depEnergy, G4double kinEnergy, G4int particleType)
    {
@@ -117,67 +118,67 @@ public:
    void BeamEnergy(G4double val) { fBeamEnergy = val; }
    void BeamTheta(G4double val) { fBeamTheta = val; }
    void BeamPhi(G4double val) { fBeamPhi = val; }
-   void BeamPos(G4ThreeVector val) { fBeamPos = val; }
+   void BeamPos(const G4ThreeVector& val) { fBeamPos = val; }
 
-   G4double      BeamEnergy() { return fBeamEnergy; }
-   G4double      BeamTheta() { return fBeamTheta; }
-   G4double      BeamPhi() { return fBeamPhi; }
-   G4ThreeVector BeamPos() { return fBeamPos; }
+   G4double      BeamEnergy() const { return fBeamEnergy; }
+   G4double      BeamTheta() const { return fBeamTheta; }
+   G4double      BeamPhi() const { return fBeamPhi; }
+   G4ThreeVector BeamPos() const { return fBeamPos; }
 
-   G4double RecordGun() { return fRecordGun; }
-   G4double RecordAll() { return fRecordAll; }
+   G4bool RecordGun() const { return fRecordGun; }
+   G4bool RecordAll() const { return fRecordAll; }
 
    void RecordGun(G4bool val) { fRecordGun = val; }
    void RecordAll(G4bool val) { fRecordAll = val; }
 
-   void FileName(G4String val) { fFileName = val; }
+   void FileName(const G4String& val) { fFileName = val; }
+
+   int16_t PacesHistNumbers(int i) const { return fPacesHistNumbers[i]; }
+   int16_t AngleDistro(int i) const { return fAngleDistro[i]; }
 
 private:
-   void MakeHistogram(G4AnalysisManager* analysisManager, G4String filename, G4String title, G4double xmin, G4double xmax, G4int nbins);
-   void Make2DHistogram(G4AnalysisManager* analysisManager, const G4String& name, const G4String& title,
+   void MakeHistogram(G4RootAnalysisManager* analysisManager, const G4String& filename, const G4String& title, G4double xmin, G4double xmax, G4int nbins);
+   void Make2DHistogram(G4RootAnalysisManager* analysisManager, const G4String& name, const G4String& title,
                         G4int nxbins, G4double xmin, G4double xmax,
                         G4int nybins, G4double ymin, G4double ymax);
 
    G4String G4intToG4String(G4int value);
 
-   DetectorConstruction* fDetectorConstruction;
-   G4bool                fFactoryOn;
-   G4int                 fMakeHistogramIndex;
-   G4String              fFileName;
+   DetectorConstruction* fDetectorConstruction{nullptr};
+   G4bool                fFactoryOn{false};
+   G4int                 fMakeHistogramIndex{0};
+   G4String              fFileName{"g4out"};
 
-   G4int fHistId[MAXHISTO];
-   G4H1* fHistPt[MAXHISTO];
-   G4H2* fHistPt2[MAXHISTO];
+   std::array<G4int, MAXHISTO> fHistId;
+   std::array<G4H1*, MAXHISTO> fHistPt;
+   std::array<G4H2*, MAXHISTO> fHistPt2;
 
-   G4int fNtColId[MAXNTCOL];
-   G4int fNtColIdHit[MAXNTCOL];
-   G4int fNtColIdStep[MAXNTCOL];
+   std::array<G4int, MAXNTCOL> fNtColId;
+   std::array<G4int, MAXNTCOL> fNtColIdHit;
+   std::array<G4int, MAXNTCOL> fNtColIdStep;
 
-   G4int fFirstRecordingId;
+   G4int fFirstRecordingId{0};
 
-   G4bool fStepTrackerBool;
-   G4bool fHitTrackerBool;
+   // Only fill one NTuple at a time. If fStepTrackerBool is true, then fHitTrackerBool should be false, or vise-versa.
+   // There is no need to have the hit NTuple and the step NTuple.
+   G4bool fStepTrackerBool{false};
+   G4bool fHitTrackerBool{true};
 
    std::vector<G4double> fEdepVector;
    std::vector<G4double> fEkinVector;
    std::vector<G4int>    fParticleTypeVector;
 
-   G4double      fBeamEnergy;
-   G4double      fBeamTheta;
-   G4double      fBeamPhi;
+   G4double      fBeamEnergy{0.};
+   G4double      fBeamTheta{0.};
+   G4double      fBeamPhi{0.};
    G4ThreeVector fBeamPos;
 
-   HistoMessenger* fMessenger;
-   G4bool          fRecordGun;
-   G4bool          fRecordAll;
+   HistoMessenger* fMessenger{nullptr};
+   G4bool          fRecordGun{false};
+   G4bool          fRecordAll{false};
 
-public:
-   short PacesHistNumbers(int i) { return fPacesHistNumbers[i]; }
-   short AngleDistro(int i) { return fAngleDistro[i]; }
-
-private:
-   short fPacesHistNumbers[MAXNUMDETPACES + 2];   //+2 for edep and sum histos
-   short fAngleDistro[10];                        //this variable will hold the histogran ID for various beam distribution histograms
+   std::array<int16_t, MAXNUMDETPACES + 2> fPacesHistNumbers;   //+2 for edep and sum histos
+   std::array<int16_t, 10>                 fAngleDistro;        //this variable will hold the histogran ID for various beam distribution histograms
 };
 
 enum HISTONAME {

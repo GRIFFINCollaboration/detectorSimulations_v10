@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMPACES_HH
 #define DETECTIONSYSTEMPACES_HH
 
+#include "G4AssemblyVolume.hh"
+#include "G4LogicalVolume.hh"
 #include "globals.hh"
 
 class DetectionSystemPaces {
@@ -42,27 +44,26 @@ public:
    DetectionSystemPaces();
    ~DetectionSystemPaces();
 
-   // Assembly volumes
-   G4AssemblyVolume* fAssembly;
-   G4AssemblyVolume* fAssemblyDetector;
-   G4AssemblyVolume* fAssemblySilicon;
+   G4int Build();   //G4SDManager* mySDman);
+   G4int PlaceDetector(G4LogicalVolume* expHallLog, G4int ndet);
 
 private:
+   // Assembly volumes
+   G4AssemblyVolume* fAssembly{nullptr};
+   G4AssemblyVolume* fAssemblyDetector{nullptr};
+   G4AssemblyVolume* fAssemblySilicon{nullptr};
+
    // Logical volumes
-   G4LogicalVolume* fAluminumHemisphereLog;
-   G4LogicalVolume* fAluminumAnnulusTopLog;
-   G4LogicalVolume* fAluminumAnnulusBotLog;
-   G4LogicalVolume* fCanisterLog;
-   G4LogicalVolume* fSiliconBlockLog;
-   G4LogicalVolume* fSiliconDeadLayerLog;
-   //G4LogicalVolume* screwLog;
-   G4LogicalVolume* fTeflonAnnulusTopLog;
-   G4LogicalVolume* fTeflonAnnulusBotLog;
-   G4LogicalVolume* fDelrinHemisphereLog;
+   G4LogicalVolume* fAluminumHemisphereLog{nullptr};
+   G4LogicalVolume* fAluminumAnnulusTopLog{nullptr};
+   G4LogicalVolume* fAluminumAnnulusBotLog{nullptr};
+   G4LogicalVolume* fCanisterLog{nullptr};
+   G4LogicalVolume* fSiliconBlockLog{nullptr};
+   G4LogicalVolume* fSiliconDeadLayerLog{nullptr};
+   G4LogicalVolume* fTeflonAnnulusTopLog{nullptr};
+   G4LogicalVolume* fTeflonAnnulusBotLog{nullptr};
+   G4LogicalVolume* fDelrinHemisphereLog{nullptr};
 
-   //SensitiveDetector* siliconBlockSD;
-
-public:
    G4double fCutClearance;
 
    // Solid parameters
@@ -100,30 +101,25 @@ public:
 
    // distances from FRONT of detector facing the source, for assembly
    G4double fAluminumAnnulusTopDist;   // will be half the annulus thickness
-   G4double fAluminumAnnulusBotDist;
    G4double fCanisterDist;
    G4double fSiliconBlockDist;
    G4double fSiliconDeadLayerFrontDist;
    G4double fSiliconDeadLayerBackDist;
    G4double fTeflonAnnulusTopDist;
    G4double fTeflonAnnulusBotDist;
+   G4double fAluminumAnnulusBotDist;
 
    // detector placement and orientation scalars
-   G4double fPacesPlacementDistance[5];
-   G4double fPacesPlacementTheta[5];
-   G4double fPacesPlacementPhi[5];
-   G4double fPacesOrientationTheta[5];
-   G4double fPacesOrientationPhi[5];
+   std::array<G4double, 5> fPacesPlacementDistance;
+   std::array<G4double, 5> fPacesPlacementTheta;
+   std::array<G4double, 5> fPacesPlacementPhi;
+   std::array<G4double, 5> fPacesOrientationTheta;
+   std::array<G4double, 5> fPacesOrientationPhi;
 
    // assembly volume sizes
    G4double fDetectorAssemblyRadius;
    G4double fDetectorAssemblyThickness;
 
-public:
-   G4int Build();   //G4SDManager* mySDman);
-   G4int PlaceDetector(G4LogicalVolume* expHallLog, G4int ndet);
-
-private:
    // Construction methods
    G4int AddAluminumHemisphere();
    G4int AddAluminumAnnulusTop();
@@ -131,7 +127,7 @@ private:
    G4int AddCanister();
    G4int AddSiliconBlock();
    G4int AddSiliconDeadLayer();
-   G4int AddScrews();
+   G4int AddScrews() const;
    G4int AddTeflonAnnulusTop();
    G4int AddTeflonAnnulusBot();
    G4int AddDelrinHemisphere();

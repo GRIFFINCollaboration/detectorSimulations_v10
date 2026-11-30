@@ -80,36 +80,22 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsList::PhysicsList() : G4VModularPhysicsList(),
-                             fCutForGamma(1. * mm), fCutForElectron(0.01 * mm),   //e- cut to follow old code
+PhysicsList::PhysicsList() : fCutForGamma(1. * mm), fCutForElectron(0.01 * mm),   //e- cut to follow old code
                              fCutForPositron(1. * mm),                            //just sets defaults, can be altered through commands in a macro
-                             fEmPhysicsList(0),
-                             fRaddecayList(0),
-                             fParticleList(0),
-                             fHadPhysicsList(0),
+                             fEmPhysicsList(new G4EmStandardPhysics()),
+                             fRaddecayList(new G4RadioactiveDecayPhysics()),
+                             fParticleList(new G4DecayPhysics()),
+                             fHadPhysicsList(nullptr),
                              fNhadcomp(0),
-                             fPMessenger(0), fDetectorCuts(0), fTargetCuts(0),
-                             fScintProcess(0)
+                             fPMessenger(new PhysicsListMessenger(this)), fDetectorCuts(nullptr), fTargetCuts(nullptr),
+                             fScintProcess(new G4Scintillation())
 {
    G4LossTableManager::Instance();
    defaultCutValue = 0.1 * mm;
 
-   fPMessenger = new PhysicsListMessenger(this);
-
    SetVerboseLevel(1);
 
-   //default physics
-   fParticleList = new G4DecayPhysics();
-
-   //default radioactive physics
-   fRaddecayList = new G4RadioactiveDecayPhysics();
-
-   // EM physics
-   fEmPhysicsList = new G4EmStandardPhysics();
-
-   // Scintillation phyics
-   fScintProcess = new G4Scintillation();
-   fScintProcess->SetScintillationYieldFactor(1.);
+   //fScintProcess->SetScintillationYieldFactor(1.);
    fScintProcess->SetTrackSecondariesFirst(true);
 }
 
@@ -120,7 +106,7 @@ PhysicsList::~PhysicsList()
    delete fPMessenger;
    delete fRaddecayList;
    delete fEmPhysicsList;
-   if(fHadPhysicsList) delete fHadPhysicsList;
+   delete fHadPhysicsList;
    if(fNhadcomp > 0) {
       for(G4int i = 0; i < fNhadcomp; i++) {
          delete fHadronPhys[i];
@@ -148,10 +134,12 @@ void PhysicsList::ConstructProcess()
    // had
    if(fNhadcomp > 0) {
       for(G4int i = 0; i < fNhadcomp; i++) {
-         (fHadronPhys[i])->ConstructProcess();
+         fHadronPhys[i]->ConstructProcess();
       }
    }
-   if(fHadPhysicsList) fHadPhysicsList->ConstructProcess();
+   if(fHadPhysicsList != nullptr) {
+      fHadPhysicsList->ConstructProcess();
+   }
    G4cout << "### PhysicsList::ConstructProcess is done" << G4endl;
 }
 
@@ -163,21 +151,21 @@ void PhysicsList::SelectPhysicsList(const G4String& name)
       G4cout << "PhysicsList::SelectPhysicsList: <" << name << ">" << G4endl;
    }
    // default  Had physics
-   if(name == "Hadron" && !fHadPhysicsList) {
+   if(name == "Hadron" && fHadPhysicsList == nullptr) {
       fHadPhysicsList = new PhysListHadron("hadron");
    } else if(name == "QGSP_BERT") {
       AddExtraBuilders(false);
       fHadPhysicsList = new G4HadronPhysicsQGSP_BERT(verboseLevel);
-   } else if(name == "QGSP_BIC" && !fHadPhysicsList) {
+   } else if(name == "QGSP_BIC" && fHadPhysicsList == nullptr) {
       AddExtraBuilders(false);
       fHadPhysicsList = new G4HadronPhysicsQGSP_BIC(verboseLevel);
-   } else if(name == "QGSP_BERT_HP" && !fHadPhysicsList) {
+   } else if(name == "QGSP_BERT_HP" && fHadPhysicsList == nullptr) {
       AddExtraBuilders(true);
       fHadPhysicsList = new G4HadronPhysicsQGSP_BERT_HP(verboseLevel);
-   } else if(name == "QGSP_BIC_HP" && !fHadPhysicsList) {
+   } else if(name == "QGSP_BIC_HP" && fHadPhysicsList == nullptr) {
       AddExtraBuilders(true);
       fHadPhysicsList = new G4HadronPhysicsQGSP_BIC_HP(verboseLevel);
-   } else if(name == "FTFP_BERT_HP" && !fHadPhysicsList) {
+   } else if(name == "FTFP_BERT_HP" && fHadPhysicsList == nullptr) {
       AddExtraBuilders(true);
       fHadPhysicsList = new G4HadronPhysicsFTFP_BERT_HP(verboseLevel);
    } else if(name == "emlivermore") {
@@ -205,19 +193,19 @@ void PhysicsList::SelectPhysicsList(const G4String& name)
 
 void PhysicsList::ConstructOp(G4bool constructOp)
 {
-   if(constructOp == false) {
+   if(!constructOp) {
       G4cout << "NOT Building Optical Phyiscs" << G4endl;
       return;
-   } else if(constructOp == true) {
+   }
       G4cout << "Building Optical Phyiscs... " << G4endl;
       // G4Cerenkov* cerenkovProcess = new G4Cerenkov("Cerenkov");
 
       //   turning on particle-specific scintillation process
-      G4Scintillation* scintillationProcess = new G4Scintillation("Scintillation");
+   auto* scintillationProcess = new G4Scintillation("Scintillation");
       scintillationProcess->SetScintillationByParticleType(true);
 
-      G4OpAbsorption* absorptionProcess         = new G4OpAbsorption();
-      G4OpRayleigh*   rayleighScatteringProcess = new G4OpRayleigh();
+   auto* absorptionProcess         = new G4OpAbsorption();
+   auto* rayleighScatteringProcess = new G4OpRayleigh();
       //G4OpMieHG* mieHGScatteringProcess = new G4OpMieHG();
       //G4OpBoundaryProcess* boundaryProcess = new G4OpBoundaryProcess();
 
@@ -228,7 +216,7 @@ void PhysicsList::ConstructOp(G4bool constructOp)
          fScintProcess->AddSaturation(emSaturation);
       }
 
-      auto aParticleIterator = GetParticleIterator();
+   auto* aParticleIterator = GetParticleIterator();
       aParticleIterator->reset();
       while((*aParticleIterator)()) {
          G4ParticleDefinition* particle     = aParticleIterator->value();
@@ -251,22 +239,20 @@ void PhysicsList::ConstructOp(G4bool constructOp)
       }
       G4cout << "Done Building Optical Physics" << G4endl;
    }
-}
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SpiceStepper(G4bool step)
 {
-   if(step == false) {
+   if(!step) {
       G4cout << "No SPICE step" << G4endl;
       return;
-   } else if(step == true) {
+   }
       G4ProcessManager* pmanager = G4Electron::Electron()->GetProcessManager();
       pmanager->AddDiscreteProcess(new G4StepLimiter);
       //Electrons will now use user defined maxstep set by LogicVolume->SetUserLimits(new G4UserLimits(1.*mm));
 
       G4cout << "SPICE stepper" << G4endl;
    }
-}
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::AddExtraBuilders(G4bool flagHP)
@@ -300,17 +286,17 @@ void PhysicsList::SetCuts()
 
    G4cout << "world cuts are set" << G4endl;
 
-   //  if(fTargetCuts == nullptr) SetTargetCut(fCutForElectron);
+   //  if(!fTargetCuts) SetTargetCut(fCutForElectron);
    //  G4Region* region = (G4RegionStore::GetInstance())->GetRegion("Target");
    //  region->SetProductionCuts(fTargetCuts);
    //  G4cout<<"Target cuts are set"<<G4endl;
 
-   //  if(fDetectorCuts == nullptr) SetDetectorCut(fCutForElectron);
+   //  if(!fDetectorCuts) SetDetectorCut(fCutForElectron);
    //  region = (G4RegionStore::GetInstance())->GetRegion("Detector");
    //  region->SetProductionCuts(fDetectorCuts);
    //  G4cout<<"Detector cuts are set"<<G4endl;
 
-   if(verboseLevel > 0) DumpCutValuesTable();
+   if(verboseLevel > 0) { DumpCutValuesTable(); }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -341,7 +327,7 @@ void PhysicsList::SetCutForPositron(G4double cut)
 
 void PhysicsList::SetTargetCut(G4double cut)
 {
-   if(fTargetCuts == nullptr) fTargetCuts = new G4ProductionCuts();
+   if(fTargetCuts == nullptr) { fTargetCuts = new G4ProductionCuts(); }
 
    fTargetCuts->SetProductionCut(cut, idxG4GammaCut);
    fTargetCuts->SetProductionCut(cut, idxG4ElectronCut);
@@ -352,7 +338,7 @@ void PhysicsList::SetTargetCut(G4double cut)
 
 void PhysicsList::SetDetectorCut(G4double cut)
 {
-   if(fDetectorCuts == nullptr) fDetectorCuts = new G4ProductionCuts();
+   if(fDetectorCuts == nullptr) { fDetectorCuts = new G4ProductionCuts(); }
 
    fDetectorCuts->SetProductionCut(cut, idxG4GammaCut);
    fDetectorCuts->SetProductionCut(cut, idxG4ElectronCut);

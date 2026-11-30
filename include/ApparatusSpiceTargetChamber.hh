@@ -35,6 +35,10 @@
 #ifndef APPARATUSSPICETARGETCHAMBER_HH
 #define APPARATUSSPICETARGETCHAMBER_HH
 
+#include "G4SystemOfUnits.hh"
+#include "G4Types.hh"
+#include "G4String.hh"
+
 class G4VSolid;
 class G4LogicalVolume;
 class G4VPhysicalVolume;
@@ -58,92 +62,91 @@ class DetectorMessenger;
 
 class ApparatusSpiceTargetChamber {
 public:
-   ApparatusSpiceTargetChamber(G4String);
+   explicit ApparatusSpiceTargetChamber(G4String);
    ~ApparatusSpiceTargetChamber();
 
-public:
    void Build(G4LogicalVolume*);
+
+   static G4double TargetChamberDistanceFromTarget() { return fTargetChamberDistanceFromTarget; }
 
 private:
    ////////////////////////////////////////////
    // Logical Volumes used in ApparatusSpiceTargetChamber
    ////////////////////////////////////////////
-   G4LogicalVolume* fTargetChamberFrontRingLog;
-   G4LogicalVolume* fTargetChamberFrontConeLog;
-   G4LogicalVolume* fTargetChamberSphereLog;
-   G4LogicalVolume* fTargetChamberCylinderDownLog;
-   G4LogicalVolume* fTargetWheelLog;
-   G4LogicalVolume* fFrameLogical;
-   G4LogicalVolume* fCollimLogical;
-   G4LogicalVolume* fExtLogical;
-   G4LogicalVolume* fRodLogical;
-   G4LogicalVolume* fFirstGearLog;
-   G4LogicalVolume* fSecondGearLog;
-   G4LogicalVolume* fThirdGearLog;
-   G4LogicalVolume* fGearPlateOneLog;
-   G4LogicalVolume* fGearPlateTwoLog;
-   G4LogicalVolume* fGearStickLog;
-   G4LogicalVolume* fTargetMountPlateLog;
-   G4LogicalVolume* fTargetMountRodLog;
-   G4LogicalVolume* fBiasPlateLog;
-   G4LogicalVolume* fPhotonShieldLayerOneLog;
-   G4LogicalVolume* fPhotonShieldLayerTwoLog;
-   G4LogicalVolume* fPhotonShieldLayerThreeLog;
-   G4LogicalVolume* fPsTargetClampLog;
-   G4LogicalVolume* fPsDetectorClampLog;
-   G4LogicalVolume* fShieldBoltLog;
-   G4LogicalVolume* fDetectorBoltLog;
-   G4LogicalVolume* fMagnetLog;
-   G4LogicalVolume* fMagnetCoverLog;
-   G4LogicalVolume* fMclampChamberLog;
-   G4LogicalVolume* fElectroBoxLog;
-   G4LogicalVolume* fShieldCoverLog;
-   G4LogicalVolume* fColdFingerLog;
-   G4LogicalVolume* fS3CaseLogical;
-   G4LogicalVolume* fConicalCollimatorLog;   //11/8
-   G4LogicalVolume* fXRayInsertLog;
+   G4LogicalVolume* fTargetChamberFrontRingLog{nullptr};
+   G4LogicalVolume* fTargetChamberFrontConeLog{nullptr};
+   G4LogicalVolume* fTargetChamberSphereLog{nullptr};
+   G4LogicalVolume* fTargetChamberCylinderDownLog{nullptr};
+   G4LogicalVolume* fTargetWheelLog{nullptr};
+   G4LogicalVolume* fFrameLogical{nullptr};
+   G4LogicalVolume* fCollimLogical{nullptr};
+   G4LogicalVolume* fExtLogical{nullptr};
+   G4LogicalVolume* fRodLogical{nullptr};
+   G4LogicalVolume* fFirstGearLog{nullptr};
+   G4LogicalVolume* fSecondGearLog{nullptr};
+   G4LogicalVolume* fThirdGearLog{nullptr};
+   G4LogicalVolume* fGearPlateOneLog{nullptr};
+   G4LogicalVolume* fGearPlateTwoLog{nullptr};
+   G4LogicalVolume* fGearStickLog{nullptr};
+   G4LogicalVolume* fTargetMountPlateLog{nullptr};
+   G4LogicalVolume* fTargetMountRodLog{nullptr};
+   G4LogicalVolume* fBiasPlateLog{nullptr};
+   G4LogicalVolume* fPhotonShieldLayerOneLog{nullptr};
+   G4LogicalVolume* fPhotonShieldLayerTwoLog{nullptr};
+   G4LogicalVolume* fPhotonShieldLayerThreeLog{nullptr};
+   G4LogicalVolume* fPsTargetClampLog{nullptr};
+   G4LogicalVolume* fPsDetectorClampLog{nullptr};
+   G4LogicalVolume* fShieldBoltLog{nullptr};
+   G4LogicalVolume* fDetectorBoltLog{nullptr};
+   G4LogicalVolume* fMagnetLog{nullptr};
+   G4LogicalVolume* fMagnetCoverLog{nullptr};
+   G4LogicalVolume* fMclampChamberLog{nullptr};
+   G4LogicalVolume* fElectroBoxLog{nullptr};
+   G4LogicalVolume* fShieldCoverLog{nullptr};
+   G4LogicalVolume* fColdFingerLog{nullptr};
+   G4LogicalVolume* fS3CaseLogical{nullptr};
+   G4LogicalVolume* fConicalCollimatorLog{nullptr};   //11/8
+   G4LogicalVolume* fXRayInsertLog{nullptr};
 
-private:
    ////////////////////////////////////////////
    // Physical Volumes used in ApparatusSpiceTargetChamber
    ////////////////////////////////////////////
-   G4VPhysicalVolume* fTargetChamberFrontRingPhys;
-   G4VPhysicalVolume* fTargetChamberFrontConePhys;
-   G4VPhysicalVolume* fTargetChamberSpherePhys;
-   G4VPhysicalVolume* fTargetChamberCylinderDownPhys;
-   G4VPhysicalVolume* fTargetWheelPhys;
-   G4VPhysicalVolume* fFramePhysical;
-   G4VPhysicalVolume* fCollimPhysical;
-   G4VPhysicalVolume* fExtPhysical;
-   G4VPhysicalVolume* fRodPhysical;
-   G4VPhysicalVolume* fFirstGearPhys;
-   G4VPhysicalVolume* fSecondGearPhys;
-   G4VPhysicalVolume* fThirdGearPhys;
-   G4VPhysicalVolume* fGearPlateOnePhys;
-   G4VPhysicalVolume* fGearPlateTwoPhys;
-   G4VPhysicalVolume* fGearStickPhys;
-   G4VPhysicalVolume* fTargetMountPlatePhys;
-   G4VPhysicalVolume* fTargetMountRodPhys;
-   G4VPhysicalVolume* fBiasPlatePhys;
-   G4VPhysicalVolume* fPhotonShieldLayerOnePhys;
-   G4VPhysicalVolume* fPhotonShieldLayerTwoPhys;
-   G4VPhysicalVolume* fPhotonShieldLayerThreePhys;
-   G4VPhysicalVolume* fPsTargetClampPhys;
-   G4VPhysicalVolume* fPsDetectorClampPhys;
-   G4VPhysicalVolume* fTargetBoltPhys;
-   G4VPhysicalVolume* fDetectorBoltPhys;
-   G4VPhysicalVolume* fMagnetPhys;
-   G4VPhysicalVolume* fMagnetCoverPhys;
-   G4VPhysicalVolume* fMclampChamberPhys;
-   G4VPhysicalVolume* fMclampShieldPhys;
-   G4VPhysicalVolume* fElectroBoxPhys;
-   G4VPhysicalVolume* fShieldCoverPhys;
-   G4VPhysicalVolume* fColdFingerPhys;
-   G4VPhysicalVolume* fS3CasePhysical;
-   G4VPhysicalVolume* fConicalCollimatorPhys;   //11/8
-   G4VPhysicalVolume* fXRayInsertPhys;
+   G4VPhysicalVolume* fTargetChamberFrontRingPhys{nullptr};
+   G4VPhysicalVolume* fTargetChamberFrontConePhys{nullptr};
+   G4VPhysicalVolume* fTargetChamberSpherePhys{nullptr};
+   G4VPhysicalVolume* fTargetChamberCylinderDownPhys{nullptr};
+   G4VPhysicalVolume* fTargetWheelPhys{nullptr};
+   G4VPhysicalVolume* fFramePhysical{nullptr};
+   G4VPhysicalVolume* fCollimPhysical{nullptr};
+   G4VPhysicalVolume* fExtPhysical{nullptr};
+   G4VPhysicalVolume* fRodPhysical{nullptr};
+   G4VPhysicalVolume* fFirstGearPhys{nullptr};
+   G4VPhysicalVolume* fSecondGearPhys{nullptr};
+   G4VPhysicalVolume* fThirdGearPhys{nullptr};
+   G4VPhysicalVolume* fGearPlateOnePhys{nullptr};
+   G4VPhysicalVolume* fGearPlateTwoPhys{nullptr};
+   G4VPhysicalVolume* fGearStickPhys{nullptr};
+   G4VPhysicalVolume* fTargetMountPlatePhys{nullptr};
+   G4VPhysicalVolume* fTargetMountRodPhys{nullptr};
+   G4VPhysicalVolume* fBiasPlatePhys{nullptr};
+   G4VPhysicalVolume* fPhotonShieldLayerOnePhys{nullptr};
+   G4VPhysicalVolume* fPhotonShieldLayerTwoPhys{nullptr};
+   G4VPhysicalVolume* fPhotonShieldLayerThreePhys{nullptr};
+   G4VPhysicalVolume* fPsTargetClampPhys{nullptr};
+   G4VPhysicalVolume* fPsDetectorClampPhys{nullptr};
+   G4VPhysicalVolume* fTargetBoltPhys{nullptr};
+   G4VPhysicalVolume* fDetectorBoltPhys{nullptr};
+   G4VPhysicalVolume* fMagnetPhys{nullptr};
+   G4VPhysicalVolume* fMagnetCoverPhys{nullptr};
+   G4VPhysicalVolume* fMclampChamberPhys{nullptr};
+   G4VPhysicalVolume* fMclampShieldPhys{nullptr};
+   G4VPhysicalVolume* fElectroBoxPhys{nullptr};
+   G4VPhysicalVolume* fShieldCoverPhys{nullptr};
+   G4VPhysicalVolume* fColdFingerPhys{nullptr};
+   G4VPhysicalVolume* fS3CasePhysical{nullptr};
+   G4VPhysicalVolume* fConicalCollimatorPhys{nullptr};   //11/8
+   G4VPhysicalVolume* fXRayInsertPhys{nullptr};
 
-private:
    ////////////////////////////////////////////
    // Properties used in ApparatusSpiceTargetChamber
    ////////////////////////////////////////////
@@ -154,7 +157,6 @@ private:
    G4String fMagnetMaterial;                   //
    G4String fTargetChamberMaterial;            //
    G4String fDownstreamConeMaterial;           //
-   G4String fMountLead;                        //doesn't exist
    G4String fPhotonShieldLayerOneMaterial;     //
    G4String fPhotonShieldLayerTwoMaterial;     //
    G4String fPhotonShieldLayerThreeMaterial;   //
@@ -175,19 +177,14 @@ private:
    G4String fS3CableCaseMaterial;              //
    G4String fConicalCollimatorMaterial;        //11/8
    G4String fXRayInsertMaterial;               //
-                                               //-------------------------
-                                               // Dimensions:
-                                               //-------------------------
 
    //-----------------------------
    // Dimensions of Target Chamber
    //-----------------------------
-public:
-   static G4double fTargetChamberDistanceFromTarget;
-   static G4int    fTargetWheelTargetPos[6];
-   static G4double fTargetWheelFaceZ;
+   static G4double      fTargetChamberDistanceFromTarget;
+   std::array<G4int, 6> fTargetWheelTargetPos = {{0, 0, 1, 0, 1, 0}};
+   G4double             fTargetWheelFaceZ{0. * CLHEP::mm};
 
-private:
    G4double fTargetChamberCylinderInnerRadius;
    G4double fTargetChamberCylinderOuterRadius;
    G4double fTargetChamberCylinderLength;
@@ -464,15 +461,14 @@ private:
    // Construction option bools
    // --------------------------
 
-   bool BuildMEL;
-   bool Empty;
-   bool Light;
-   bool Bunny;
-   bool Eff;
-   bool Source;
-   bool Col;
+   bool fBuildMEL{false};
+   bool fEmpty{false};
+   bool fLight{false};
+   bool fBunny{false};
+   bool fEff{false};
+   bool fSource{false};
+   bool fCol{false};
 
-private:
    //////////////////////////////////////////////////////
    // internal methods and functions in ApparatusSpiceTargetChamber::Build()
    //////////////////////////////////////////////////////
@@ -505,7 +501,7 @@ private:
    void BuildXrayInsert();
 
    void BuildPlaceEfficiencySource(G4LogicalVolume*);
-   void BuildMEezagSource(G4LogicalVolume*);
+   void BuildMEezagSource(G4LogicalVolume*) const;
    void BuildPlaceSource(G4LogicalVolume*);
 
    void PlaceTargetChamberFrontRing(G4LogicalVolume*);

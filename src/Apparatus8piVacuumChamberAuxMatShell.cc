@@ -48,7 +48,7 @@ void Apparatus8piVacuumChamberAuxMatShell::Build(G4LogicalVolume* expHallLog, G4
 void Apparatus8piVacuumChamberAuxMatShell::BuildApparatus8piVacuumChamberAuxMatShellSphere(G4double thickness)
 {
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.4, 0.4, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.4, 0.4, 1.0));
    visAtt->SetVisibility(true);
 
    G4double startPhi = 0;
@@ -60,10 +60,10 @@ void Apparatus8piVacuumChamberAuxMatShell::BuildApparatus8piVacuumChamberAuxMatS
    G4double innerRadius = fVacuumChamberOuterRadius;
    G4double outerRadius = fVacuumChamberOuterRadius + thickness;
 
-   G4Sphere*   vacuumChamberSphere    = new G4Sphere("VacuumChamberSphere", innerRadius, outerRadius, startPhi, endPhi, startTheta, endTheta);
+   auto*       vacuumChamberSphere    = new G4Sphere("VacuumChamberSphere", innerRadius, outerRadius, startPhi, endPhi, startTheta, endTheta);
    G4Material* vacuumChamberSphereMat = G4Material::GetMaterial(fVacuumChamberSphereMaterial);
 
-   fVacuumChamberAuxSphereLog = new G4LogicalVolume(vacuumChamberSphere, vacuumChamberSphereMat, "VacuumChamberAuxSphereLog", 0, 0, 0);
+   fVacuumChamberAuxSphereLog = new G4LogicalVolume(vacuumChamberSphere, vacuumChamberSphereMat, "VacuumChamberAuxSphereLog", nullptr, nullptr, nullptr);
    fVacuumChamberAuxSphereLog->SetVisAttributes(visAtt);
 
 }   //end ::Apparatus8piVacuumChamberAuxMatShellCylinder
@@ -74,9 +74,8 @@ void Apparatus8piVacuumChamberAuxMatShell::BuildApparatus8piVacuumChamberAuxMatS
 
 void Apparatus8piVacuumChamberAuxMatShell::PlaceApparatus8piVacuumChamberAuxMatShellSphere()
 {
-   G4double zPosition;
-   zPosition = 0.0;
+   G4double      zPosition = 0.0;
    G4ThreeVector move(0, 0, zPosition);
    // Establish physical volumes
-   fVacuumChamberSpherePhys = new G4PVPlacement(0, move, fVacuumChamberAuxSphereLog, "VacuumChamberSpherePhys", fExpHallLog, false, 0);
+   fVacuumChamberSpherePhys = new G4PVPlacement(nullptr, move, fVacuumChamberAuxSphereLog, "VacuumChamberSpherePhys", fExpHallLog, false, 0);
 }   //end ::PlaceApparatus8piVacuumChamberAuxMatShellCylinder()

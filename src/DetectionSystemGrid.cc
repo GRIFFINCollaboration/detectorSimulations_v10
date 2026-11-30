@@ -24,31 +24,14 @@
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 
-DetectionSystemGrid::DetectionSystemGrid(G4double xLengthIn, G4double yLengthIn, G4double zLengthIn, G4double cubeSizeIn, G4String gridMat, G4ThreeVector gridColour, G4ThreeVector posOffset) :   // LogicalVolumes
-                                                                                                                                                                                                 fGridcellLog(0)
+DetectionSystemGrid::DetectionSystemGrid(G4double xLengthIn, G4double yLengthIn, G4double zLengthIn, G4double cubeSizeIn, G4String gridMat, G4ThreeVector gridColour, const G4ThreeVector& posOffset)
+   : fXLength(xLengthIn), fYLength(yLengthIn), fZLength(zLengthIn),
+     fXPosOffset(posOffset.x()), fYPosOffset(posOffset.y()), fZPosOffset(posOffset.z()),
+     fCubeSize(cubeSizeIn),
+     fCellsXRow(static_cast<G4int>(fXLength / fCubeSize)), fCellsYRow(static_cast<G4int>(fYLength / fCubeSize)), fCellsZRow(static_cast<G4int>(fZLength / fCubeSize)),
+     fNumberOfCells(fCellsXRow * fCellsYRow * fCellsZRow), fCellsPerRow(10), fCellWidth(fCubeSize),
+     fCellMaterial(std::move(gridMat)), fCellColour(std::move(gridColour))
 {
-   fXLength = xLengthIn;
-   fYLength = yLengthIn;
-   fZLength = zLengthIn;
-
-   fXPosOffset = posOffset.x();
-   fYPosOffset = posOffset.y();
-   fZPosOffset = posOffset.z();
-
-   fCubeSize = cubeSizeIn;
-
-   fCellsXRow = (G4int)(fXLength / cubeSizeIn);
-   fCellsYRow = (G4int)(fYLength / cubeSizeIn);
-   fCellsZRow = (G4int)(fZLength / cubeSizeIn);
-
-   fNumberOfCells = fCellsXRow * fCellsYRow * fCellsZRow;
-   fCellsPerRow   = 10;
-   fCellWidth     = fCubeSize;
-
-   fCellMaterial = gridMat;
-
-   fCellColour = gridColour;
-
    //fEmFieldSetup = theFieldSetup;
 
    G4cout << "xLength = " << fXLength / cm << G4endl;
@@ -81,25 +64,22 @@ G4int DetectionSystemGrid::PlaceDetector(G4LogicalVolume* expHallLog)
    G4double startX = (-1.0 * fXLength / 2.0);
    G4double startY = (-1.0 * fYLength / 2.0);
    G4double startZ = (-1.0 * fZLength / 2.0);
-   G4double posX;
-   G4double posY;
-   G4double posZ;
 
    G4int cellNumber = 0;
 
    G4ThreeVector     position = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   G4RotationMatrix* rotate   = new G4RotationMatrix;
+   auto*         rotate   = new G4RotationMatrix;
 
    for(G4int rowX = 0; rowX < fCellsXRow; rowX++) {
-      posX = startX + (fCellWidth * rowX) + (fCellWidth / 2.0);
+      G4double posX = startX + (fCellWidth * rowX) + (fCellWidth / 2.0);
       position.setX(posX + fXPosOffset);
 
       for(G4int rowY = 0; rowY < fCellsYRow; rowY++) {
-         posY = startY + (fCellWidth * rowY) + (fCellWidth / 2.0);
+         G4double posY = startY + (fCellWidth * rowY) + (fCellWidth / 2.0);
          position.setY(posY + fYPosOffset);
 
          for(G4int rowZ = 0; rowZ < fCellsZRow; rowZ++) {
-            posZ = startZ + (fCellWidth * rowZ) + (fCellWidth / 2.0);
+            G4double posZ = startZ + (fCellWidth * rowZ) + (fCellWidth / 2.0);
             position.setZ(posZ + fZPosOffset);
 
             cellNumber++;
@@ -122,7 +102,7 @@ G4int DetectionSystemGrid::BuildCellVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(fCellColour));
+   auto* visAtt = new G4VisAttributes(G4Colour(fCellColour));
    visAtt->SetVisibility(true);
 
    G4Box* gridcell = BuildCell();
@@ -131,11 +111,11 @@ G4int DetectionSystemGrid::BuildCellVolume()
    G4ThreeVector     direction = G4ThreeVector(0, 0, 0);
    G4double          zPosition = 0.0 * mm;
    G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fGridcellLog == nullptr) {
-      fGridcellLog = new G4LogicalVolume(gridcell, material, "gridcellLog", 0, 0, 0);
+      fGridcellLog = new G4LogicalVolume(gridcell, material, "gridcellLog", nullptr, nullptr, nullptr);
       fGridcellLog->SetVisAttributes(visAtt);
 
       //// Set local field manager and local field in radiator and its daughters:
@@ -151,13 +131,11 @@ G4int DetectionSystemGrid::BuildCellVolume()
 ///////////////////////////////////////////////////////////////////////
 // Methods used to build shapes
 ///////////////////////////////////////////////////////////////////////
-G4Box* DetectionSystemGrid::BuildCell()
+G4Box* DetectionSystemGrid::BuildCell() const
 {
    G4double halfLengthX = fCellWidth / 2.0;
    G4double halfLengthY = fCellWidth / 2.0;
    G4double halfLengthZ = fCellWidth / 2.0;
 
-   G4Box* cell = new G4Box("cell", halfLengthX, halfLengthY, halfLengthZ);
-
-   return cell;
+   return new G4Box("cell", halfLengthX, halfLengthY, halfLengthZ);
 }   //end ::BuildCell

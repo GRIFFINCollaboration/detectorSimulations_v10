@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMGRID_HH
 #define DETECTIONSYSTEMGRID_HH
 
+#include "G4ThreeVector.hh"
+#include "G4Box.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
@@ -43,23 +45,20 @@ class FieldSetup;
 
 class DetectionSystemGrid {
 public:
-   DetectionSystemGrid(G4double xLengthIn, G4double yLengthIn, G4double zLengthIn, G4double gridSizeIn, G4String gridMat, G4ThreeVector gridColour, G4ThreeVector posOffset);
+   DetectionSystemGrid(G4double xLengthIn, G4double yLengthIn, G4double zLengthIn, G4double cubeSizeIn, G4String gridMat, G4ThreeVector gridColour, const G4ThreeVector& posOffset);
    ~DetectionSystemGrid();
 
-   //    G4int Build(G4SDManager* mySDman);
    G4int Build();
    G4int PlaceDetector(G4LogicalVolume* expHallLog);
 
 private:
    // Logical volumes
-   G4LogicalVolume* fGridcellLog;
+   G4LogicalVolume* fGridcellLog{nullptr};
 
    // Assembly volumes
-   G4AssemblyVolume* fAssembly;
+   G4AssemblyVolume* fAssembly{nullptr};
 
-   //    SensitiveDetector* crystalBlockSD;
-
-   FieldSetup* fEmFieldSetup;
+   FieldSetup* fEmFieldSetup{nullptr};
 
    G4double fXLength;
    G4double fYLength;
@@ -84,7 +83,7 @@ private:
 
    G4ThreeVector fCellColour;
 
-   G4Box* BuildCell();
+   G4Box* BuildCell() const;
 
    G4int BuildCellVolume();
 };

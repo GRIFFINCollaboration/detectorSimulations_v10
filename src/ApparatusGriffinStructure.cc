@@ -28,13 +28,14 @@
 
 ApparatusGriffinStructure::ApparatusGriffinStructure()
    : fStructureMaterial("G4_Al"), fRodMaterial("G4_STAINLESS-STEEL"), fInnerDistanceToSquareFace(470.0 * mm), fSquareAndTriangleFaceThickness(95.0 * mm),
-     fSquareHoleLength(314.0 * mm), fSquareHoleRoundedEdgeRadius(20.0 * mm), fTriangleOuterHoleRadius(120.65 * mm), fTriangleInnerHoleRadius(101.7 * mm),
-     fSquareRodHoleRadius((31.75 * mm) / 2.0), fSquareRodHoleInnerRadius(568.14 * mm), fSquareRodPositionFromCenterOfSquareFace((350.0 * mm) / 2.0),
+     fSquareHoleLength(314.0 * mm), fSquareHoleRoundedEdgeRadius(20.0 * mm), fSquareRodHoleRadius((31.75 * mm) / 2.0),
+     fSquareRodHoleInnerRadius(568.14 * mm), fSquareRodPositionFromCenterOfSquareFace((350.0 * mm) / 2.0),
      fSquareRodTotalLength(570.0 * mm), fSquareBgoCutLength((118.5 * mm) * 2.0), fSquareBgoCutWidth(30.0 * mm), fSquareSquareAngle(144.74 * deg),
-     fSquareTriangleAngle(135.0 * deg), fLargeRingFrameInnerRadius(850.0 * mm), fLargeRingFrameOuterRadius(1100.0 * mm),
+     fSquareTriangleAngle(135.0 * deg), fTriangleOuterHoleRadius(120.65 * mm), fTriangleInnerHoleRadius(101.7 * mm),
+     fLargeRingFrameInnerRadius(850.0 * mm), fLargeRingFrameOuterRadius(1100.0 * mm),
      fLargeRingFrameThickness(50.8 * mm), fLargeRingFrameZPosition(240.0 * mm), fTriangleThetaAngle(54.735610317245360 * deg),
-   // Check surfaces to determine any problematic overlaps. Turn this on to have Geant4 check the surfaces.
-   // Do not leave this on, it will slow the DetectorConstruction process!
+     // Check surfaces to determine any problematic overlaps. Turn this on to have Geant4 check the surfaces.
+     // Do not leave this on, it will slow the DetectorConstruction process!
      fSurfCheck(false)
 {
    /////////////////////////////////////////////////////////////////////
@@ -333,7 +334,7 @@ G4int ApparatusGriffinStructure::BuildSquarePiece()
 G4int ApparatusGriffinStructure::BuildTrianglePiece()
 {
    G4Material* material = G4Material::GetMaterial(fStructureMaterial);
-   if(material != nullptr) {
+   if(material == nullptr) {
       G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the triangle piece! " << G4endl;
       return 0;
    }
@@ -409,7 +410,7 @@ G4int ApparatusGriffinStructure::BuildRodPiece()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.30, 0.30, 0.30));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.30, 0.30, 0.30));
    visAtt->SetVisibility(true);
 
    G4Tubs* rodPiece = RodPiece();
@@ -418,11 +419,11 @@ G4int ApparatusGriffinStructure::BuildRodPiece()
    G4ThreeVector move      = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
    G4double      zPosition = sqrt((fSquareRodHoleInnerRadius * fSquareRodHoleInnerRadius) - (fSquareRodPositionFromCenterOfSquareFace * fSquareRodPositionFromCenterOfSquareFace)) + fSquareRodTotalLength / 2.0;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto* rotate = new G4RotationMatrix;
 
    //logical volume
    if(fRodPieceLog == nullptr) {
-      fRodPieceLog = new G4LogicalVolume(rodPiece, material, "rodPieceLog", 0, 0, 0);
+      fRodPieceLog = new G4LogicalVolume(rodPiece, material, "rodPieceLog", nullptr, nullptr, nullptr);
       fRodPieceLog->SetVisAttributes(visAtt);
    }
 
@@ -441,10 +442,10 @@ G4int ApparatusGriffinStructure::BuildRodPiece()
    return 1;
 }
 
-G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
+G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece() const
 {
-   G4double innerRadius;
-   G4double outerRadius;
+   G4double innerRadius = 0.;
+   G4double outerRadius = 0.;
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 360.0 * deg;
 
@@ -455,31 +456,22 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
    G4double halfLengthY = halfLengthX;
    G4double halfLengthZ = fSquareAndTriangleFaceThickness / 2.0;
 
-   G4Box* griffinStructureSquarePlate = new G4Box("griffinStructureSquarePlate", halfLengthX, halfLengthY, halfLengthZ);
-
-   G4double cutHalfLengthX;
-   G4double cutHalfLengthY;
-   G4double cutHalfLengthZ;
-   G4double extraCut;
-
-   G4ThreeVector     moveCut = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   G4RotationMatrix* rotateCut;
-   rotateCut = new G4RotationMatrix;
+   auto* griffinStructureSquarePlate = new G4Box("griffinStructureSquarePlate", halfLengthX, halfLengthY, halfLengthZ);
 
    //Now cut bgo slots
-   extraCut       = 50.0 * mm;
-   cutHalfLengthX = ((fSquareBgoCutWidth / 2.0 + extraCut) * cos(22.5 * deg));
-   cutHalfLengthY = fSquareBgoCutLength / 2.0;
-   cutHalfLengthZ = fSquareAndTriangleFaceThickness;
+   G4double extraCut       = 50.0 * mm;
+   G4double cutHalfLengthX = ((fSquareBgoCutWidth / 2.0 + extraCut) * cos(22.5 * deg));
+   G4double cutHalfLengthY = fSquareBgoCutLength / 2.0;
+   G4double cutHalfLengthZ = fSquareAndTriangleFaceThickness;
 
-   G4Box* cutBgo = new G4Box("cutBgo", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutBgo = new G4Box("cutBgo", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // snip first bgo slot
-   moveCut   = G4ThreeVector(-1.0 * (x - fSquareBgoCutWidth / 2.0 + extraCut), 0.0 * mm, 0.0 * mm);   // halfLengthX, the outer length of the original square
-   rotateCut = new G4RotationMatrix;
+   G4ThreeVector moveCut   = G4ThreeVector(-1.0 * (x - fSquareBgoCutWidth / 2.0 + extraCut), 0.0 * mm, 0.0 * mm);   // halfLengthX, the outer length of the original square
+   auto*         rotateCut = new G4RotationMatrix;
    rotateCut->rotateY(22.5 * deg);
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut1 = new G4SubtractionSolid("griffinStructureSquarePlateCut1", griffinStructureSquarePlate, cutBgo, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut1 = new G4SubtractionSolid("griffinStructureSquarePlateCut1", griffinStructureSquarePlate, cutBgo, rotateCut, moveCut);
 
    // snip first bgo slot
    moveCut   = G4ThreeVector(1.0 * (x - fSquareBgoCutWidth / 2.0 + extraCut), 0.0 * mm, 0.0 * mm);   // halfLengthX, the outer length of the original square
@@ -487,7 +479,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
    rotateCut->rotateZ(180.0 * deg);
    rotateCut->rotateY(22.5 * deg);
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut2 = new G4SubtractionSolid("griffinStructureSquarePlateCut2", griffinStructureSquarePlateCut1, cutBgo, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut2 = new G4SubtractionSolid("griffinStructureSquarePlateCut2", griffinStructureSquarePlateCut1, cutBgo, rotateCut, moveCut);
 
    // snip next bgo slot
    moveCut   = G4ThreeVector(0.0 * mm, 1.0 * (x - fSquareBgoCutWidth / 2.0 + extraCut), 0.0 * mm);   // halfLengthX, the outer length of the original square
@@ -495,7 +487,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
    rotateCut->rotateZ(90.0 * deg);
    rotateCut->rotateY(22.5 * deg);
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut3 = new G4SubtractionSolid("griffinStructureSquarePlateCut3", griffinStructureSquarePlateCut2, cutBgo, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut3 = new G4SubtractionSolid("griffinStructureSquarePlateCut3", griffinStructureSquarePlateCut2, cutBgo, rotateCut, moveCut);
 
    // snip last bgo slot
    moveCut   = G4ThreeVector(0.0 * mm, -1.0 * (x - fSquareBgoCutWidth / 2.0 + extraCut), 0.0 * mm);   // halfLengthX, the outer length of the original square
@@ -503,21 +495,21 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
    rotateCut->rotateZ(270.0 * deg);
    rotateCut->rotateY(22.5 * deg);
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut4 = new G4SubtractionSolid("griffinStructureSquarePlateCut4", griffinStructureSquarePlateCut3, cutBgo, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut4 = new G4SubtractionSolid("griffinStructureSquarePlateCut4", griffinStructureSquarePlateCut3, cutBgo, rotateCut, moveCut);
 
    // Now cut the edges so that they fit nicely together
    cutHalfLengthX = halfLengthZ;
    cutHalfLengthY = 2.0 * r;
    cutHalfLengthZ = 2.0 * r;
 
-   G4Box* cutSide = new G4Box("cutSide", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutSide = new G4Box("cutSide", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    moveCut   = G4ThreeVector(-1.0 * cutHalfLengthX / cos(22.5 * deg), 0.0 * mm, -1.0 * r);
    rotateCut = new G4RotationMatrix;
    rotateCut->rotateY(22.5 * deg);
 
    // snip 1st edge
-   G4SubtractionSolid* griffinStructureSquarePlateCut5 = new G4SubtractionSolid("griffinStructureSquarePlateCut5", griffinStructureSquarePlateCut4, cutSide, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut5 = new G4SubtractionSolid("griffinStructureSquarePlateCut5", griffinStructureSquarePlateCut4, cutSide, rotateCut, moveCut);
 
    moveCut   = G4ThreeVector(1.0 * cutHalfLengthX / cos(22.5 * deg), 0.0 * mm, -1.0 * r);
    rotateCut = new G4RotationMatrix;
@@ -525,7 +517,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
    rotateCut->rotateY(22.5 * deg);
 
    // snip next edge
-   G4SubtractionSolid* griffinStructureSquarePlateCut6 = new G4SubtractionSolid("griffinStructureSquarePlateCut6", griffinStructureSquarePlateCut5, cutSide, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut6 = new G4SubtractionSolid("griffinStructureSquarePlateCut6", griffinStructureSquarePlateCut5, cutSide, rotateCut, moveCut);
 
    moveCut   = G4ThreeVector(0.0 * mm, 1.0 * cutHalfLengthX / cos(22.5 * deg), -1.0 * r);
    rotateCut = new G4RotationMatrix;
@@ -533,7 +525,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
    rotateCut->rotateY(22.5 * deg);
 
    // snip next edge
-   G4SubtractionSolid* griffinStructureSquarePlateCut7 = new G4SubtractionSolid("griffinStructureSquarePlateCut7", griffinStructureSquarePlateCut6, cutSide, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut7 = new G4SubtractionSolid("griffinStructureSquarePlateCut7", griffinStructureSquarePlateCut6, cutSide, rotateCut, moveCut);
 
    moveCut   = G4ThreeVector(0.0 * mm, -1.0 * cutHalfLengthX / cos(22.5 * deg), -1.0 * r);
    rotateCut = new G4RotationMatrix;
@@ -541,14 +533,14 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
    rotateCut->rotateY(22.5 * deg);
 
    // snip last edge
-   G4SubtractionSolid* griffinStructureSquarePlateCut8 = new G4SubtractionSolid("griffinStructureSquarePlateCut8", griffinStructureSquarePlateCut7, cutSide, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut8 = new G4SubtractionSolid("griffinStructureSquarePlateCut8", griffinStructureSquarePlateCut7, cutSide, rotateCut, moveCut);
 
    // Now cut the holes for the steel rods
    innerRadius = 0.0 * mm;
    outerRadius = fSquareRodHoleRadius;
    halfLengthZ = fSquareRodTotalLength / 2.0;
 
-   G4Tubs* rodHole = new G4Tubs("rodHole", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* rodHole = new G4Tubs("rodHole", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    G4double zPositionRod    = sqrt((fSquareRodHoleInnerRadius * fSquareRodHoleInnerRadius) - (fSquareRodPositionFromCenterOfSquareFace * fSquareRodPositionFromCenterOfSquareFace)) + fSquareRodTotalLength / 2.0;
    G4double zPositionSquare = fInnerDistanceToSquareFace + (fSquareAndTriangleFaceThickness) / 2.0;
@@ -558,52 +550,41 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece()
 
    rotateCut = new G4RotationMatrix;
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut9 = new G4SubtractionSolid("griffinStructureSquarePlateCut9", griffinStructureSquarePlateCut8, rodHole, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut9 = new G4SubtractionSolid("griffinStructureSquarePlateCut9", griffinStructureSquarePlateCut8, rodHole, rotateCut, moveCut);
 
    // snip next hole
    moveCut   = G4ThreeVector(-1.0 * fSquareRodPositionFromCenterOfSquareFace, 1.0 * fSquareRodPositionFromCenterOfSquareFace, zPositionRod - zPositionSquare);
    rotateCut = new G4RotationMatrix;
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut10 = new G4SubtractionSolid("griffinStructureSquarePlateCut10", griffinStructureSquarePlateCut9, rodHole, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut10 = new G4SubtractionSolid("griffinStructureSquarePlateCut10", griffinStructureSquarePlateCut9, rodHole, rotateCut, moveCut);
 
    // snip next hole
    moveCut   = G4ThreeVector(1.0 * fSquareRodPositionFromCenterOfSquareFace, -1.0 * fSquareRodPositionFromCenterOfSquareFace, zPositionRod - zPositionSquare);
    rotateCut = new G4RotationMatrix;
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut11 = new G4SubtractionSolid("griffinStructureSquarePlateCut11", griffinStructureSquarePlateCut10, rodHole, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut11 = new G4SubtractionSolid("griffinStructureSquarePlateCut11", griffinStructureSquarePlateCut10, rodHole, rotateCut, moveCut);
 
    // snip last hole
    moveCut   = G4ThreeVector(-1.0 * fSquareRodPositionFromCenterOfSquareFace, -1.0 * fSquareRodPositionFromCenterOfSquareFace, zPositionRod - zPositionSquare);
    rotateCut = new G4RotationMatrix;
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut12 = new G4SubtractionSolid("griffinStructureSquarePlateCut12", griffinStructureSquarePlateCut11, rodHole, rotateCut, moveCut);
+   auto* griffinStructureSquarePlateCut12 = new G4SubtractionSolid("griffinStructureSquarePlateCut12", griffinStructureSquarePlateCut11, rodHole, rotateCut, moveCut);
 
    // cut out the square hole with rounded corners
    moveCut   = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
    rotateCut = new G4RotationMatrix;
 
-   G4SubtractionSolid* squareWithRoundedCorners = SquareWithRoundedCorners();
+   auto* squareWithRoundedCorners = SquareWithRoundedCorners();
 
-   G4SubtractionSolid* griffinStructureSquarePlateCut13 = new G4SubtractionSolid("griffinStructureSquarePlateCut13", griffinStructureSquarePlateCut12, squareWithRoundedCorners, rotateCut, moveCut);
-
-   return griffinStructureSquarePlateCut13;
+   return new G4SubtractionSolid("griffinStructureSquarePlateCut13", griffinStructureSquarePlateCut12, squareWithRoundedCorners, rotateCut, moveCut);
 }
 
-G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece()
+G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece() const
 {
    // grab the scissors, time to cut.
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 360.0 * deg;
    G4double phi      = 0.0 * deg;
-
-   G4double innerRadius;
-   G4double outerRadius;
-   G4double cutHalfLengthX;
-   G4double cutHalfLengthY;
-   G4double cutHalfLengthZ;
-
-   G4ThreeVector     move, moveCut;
-   G4RotationMatrix* rotateCut;
 
    // to centre
    G4double r           = fInnerDistanceToSquareFace + fSquareAndTriangleFaceThickness / 2.0;
@@ -613,26 +594,26 @@ G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece()
    G4double halfLengthZ = fSquareAndTriangleFaceThickness / 2.0;
 
    // equilateral triangle is inscribed in a circle of radius a.
-   innerRadius                           = 0.0 * mm;
-   outerRadius                           = (2.0 * halfLengthX) / (sqrt(3));
-   G4Tubs* griffinStructureTrianglePlate = new G4Tubs("griffinStructureTrianglePlate", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   G4double innerRadius                   = 0.0 * mm;
+   G4double outerRadius                   = (2.0 * halfLengthX) / (sqrt(3));
+   auto*    griffinStructureTrianglePlate = new G4Tubs("griffinStructureTrianglePlate", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    G4SubtractionSolid* truncatedThreeSidedCylinder = TruncatedThreeSidedCylinder();
 
-   move      = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   rotateCut = new G4RotationMatrix;
+   G4ThreeVector move      = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
+   auto*         rotateCut = new G4RotationMatrix;
 
    // cut out inside truncatedThreeSidedCylinder hole
-   G4SubtractionSolid* griffinStructureTrianglePlateCut1 = new G4SubtractionSolid("griffinStructureTrianglePlateCut1", griffinStructureTrianglePlate, truncatedThreeSidedCylinder, rotateCut, move);
+   auto* griffinStructureTrianglePlateCut1 = new G4SubtractionSolid("griffinStructureTrianglePlateCut1", griffinStructureTrianglePlate, truncatedThreeSidedCylinder, rotateCut, move);
 
    r = fInnerDistanceToSquareFace + fSquareAndTriangleFaceThickness / 2.0;
    x = r * tan(22.5 * deg);
 
    // Now cut the edges so that the pieces fit nicely together
-   cutHalfLengthX = 1.0 * r;
-   cutHalfLengthY = 2.0 * r;
-   cutHalfLengthZ = 2.0 * r;
-   G4Box* cutSide = new G4Box("cutSide", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   G4double cutHalfLengthX = 1.0 * r;
+   G4double cutHalfLengthY = 2.0 * r;
+   G4double cutHalfLengthZ = 2.0 * r;
+   auto*    cutSide        = new G4Box("cutSide", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    G4double theta = ((90.0 * deg - fTriangleThetaAngle) - 22.5 * deg);
 
@@ -645,10 +626,10 @@ G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece()
    rotateCut->rotateZ(-1.0 * phi);
    rotateCut->rotateY(-1.0 * theta);
 
-   moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
+   G4ThreeVector moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
 
    // snip snip
-   G4SubtractionSolid* griffinStructureTrianglePlateCut2 = new G4SubtractionSolid("griffinStructureTrianglePlateCut2", griffinStructureTrianglePlateCut1, cutSide, rotateCut, moveCut);
+   auto* griffinStructureTrianglePlateCut2 = new G4SubtractionSolid("griffinStructureTrianglePlateCut2", griffinStructureTrianglePlateCut1, cutSide, rotateCut, moveCut);
 
    // 2nd edge
    phi       = 120.0 * deg;
@@ -659,7 +640,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece()
    moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
 
    // snip snip
-   G4SubtractionSolid* griffinStructureTrianglePlateCut3 = new G4SubtractionSolid("griffinStructureTrianglePlateCut3", griffinStructureTrianglePlateCut2, cutSide, rotateCut, moveCut);
+   auto* griffinStructureTrianglePlateCut3 = new G4SubtractionSolid("griffinStructureTrianglePlateCut3", griffinStructureTrianglePlateCut2, cutSide, rotateCut, moveCut);
 
    // last edge
    phi = 240.0 * deg;
@@ -671,12 +652,10 @@ G4SubtractionSolid* ApparatusGriffinStructure::TrianglePiece()
    moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
 
    // snip snip
-   G4SubtractionSolid* griffinStructureTrianglePlateCut4 = new G4SubtractionSolid("griffinStructureTrianglePlateCut4", griffinStructureTrianglePlateCut3, cutSide, rotateCut, moveCut);
-
-   return griffinStructureTrianglePlateCut4;
+   return new G4SubtractionSolid("griffinStructureTrianglePlateCut4", griffinStructureTrianglePlateCut3, cutSide, rotateCut, moveCut);
 }
 
-G4Tubs* ApparatusGriffinStructure::LargeRingFrame()
+G4Tubs* ApparatusGriffinStructure::LargeRingFrame() const
 {
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 360.0 * deg;
@@ -685,12 +664,10 @@ G4Tubs* ApparatusGriffinStructure::LargeRingFrame()
    G4double outerRadius = fLargeRingFrameOuterRadius;
    G4double halfLengthZ = fLargeRingFrameThickness / 2.0;
 
-   G4Tubs* ringCylinder = new G4Tubs("ringCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return ringCylinder;
+   return new G4Tubs("ringCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }
 
-G4Tubs* ApparatusGriffinStructure::RodPiece()
+G4Tubs* ApparatusGriffinStructure::RodPiece() const
 {
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 360.0 * deg;
@@ -699,21 +676,16 @@ G4Tubs* ApparatusGriffinStructure::RodPiece()
    G4double outerRadius = fSquareRodHoleRadius;
    G4double halfLengthZ = fSquareRodTotalLength / 2.0;
 
-   G4Tubs* rod = new G4Tubs("rod", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return rod;
+   return new G4Tubs("rod", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }
 
-G4SubtractionSolid* ApparatusGriffinStructure::SquareWithRoundedCorners()
+G4SubtractionSolid* ApparatusGriffinStructure::SquareWithRoundedCorners() const
 {
    G4double halfLengthX = fSquareHoleLength / 2.0;
    G4double halfLengthY = fSquareHoleLength / 2.0;
    G4double halfLengthZ = fSquareAndTriangleFaceThickness;
 
-   G4ThreeVector     move = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   G4RotationMatrix* rotate;
-
-   G4Box* griffinStructureSquarePlate1 = new G4Box("griffinStructureSquarePlate1", halfLengthX, halfLengthY, halfLengthX);
+   auto* griffinStructureSquarePlate1 = new G4Box("griffinStructureSquarePlate1", halfLengthX, halfLengthY, halfLengthX);
 
    // cut rounded corners
    G4double startPhi = 0.0 * deg;
@@ -722,39 +694,37 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquareWithRoundedCorners()
    G4double innerRadius = fSquareHoleRoundedEdgeRadius;
    G4double outerRadius = fSquareHoleRoundedEdgeRadius + 2.0 * halfLengthX;
 
-   G4Tubs* roundedCorner = new G4Tubs("roundedCorner", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* roundedCorner = new G4Tubs("roundedCorner", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // 1st corner
-   move   = G4ThreeVector(1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 0.0 * mm);
-   rotate = new G4RotationMatrix;
+   G4ThreeVector move   = G4ThreeVector(1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 0.0 * mm);
+   auto*         rotate = new G4RotationMatrix;
 
-   G4SubtractionSolid* griffinStructureSquarePlate2 = new G4SubtractionSolid("griffinStructureSquarePlate2", griffinStructureSquarePlate1, roundedCorner, rotate, move);
+   auto* griffinStructureSquarePlate2 = new G4SubtractionSolid("griffinStructureSquarePlate2", griffinStructureSquarePlate1, roundedCorner, rotate, move);
 
    // next corner
    move   = G4ThreeVector(1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), -1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 0.0 * mm);
    rotate = new G4RotationMatrix;
    rotate->rotateZ(90.0 * deg);
 
-   G4SubtractionSolid* griffinStructureSquarePlate3 = new G4SubtractionSolid("griffinStructureSquarePlate3", griffinStructureSquarePlate2, roundedCorner, rotate, move);
+   auto* griffinStructureSquarePlate3 = new G4SubtractionSolid("griffinStructureSquarePlate3", griffinStructureSquarePlate2, roundedCorner, rotate, move);
 
    // next corner
    move   = G4ThreeVector(-1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), -1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 0.0 * mm);
    rotate = new G4RotationMatrix;
    rotate->rotateZ(180.0 * deg);
 
-   G4SubtractionSolid* griffinStructureSquarePlate4 = new G4SubtractionSolid("griffinStructureSquarePlate4", griffinStructureSquarePlate3, roundedCorner, rotate, move);
+   auto* griffinStructureSquarePlate4 = new G4SubtractionSolid("griffinStructureSquarePlate4", griffinStructureSquarePlate3, roundedCorner, rotate, move);
 
    // last corner
    move   = G4ThreeVector(-1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 1.0 * (halfLengthX - fSquareHoleRoundedEdgeRadius), 0.0 * mm);
    rotate = new G4RotationMatrix;
    rotate->rotateZ(270.0 * deg);
 
-   G4SubtractionSolid* griffinStructureSquarePlate5 = new G4SubtractionSolid("griffinStructureSquarePlate5", griffinStructureSquarePlate4, roundedCorner, rotate, move);
-
-   return griffinStructureSquarePlate5;
+   return new G4SubtractionSolid("griffinStructureSquarePlate5", griffinStructureSquarePlate4, roundedCorner, rotate, move);
 }
 
-G4SubtractionSolid* ApparatusGriffinStructure::TruncatedThreeSidedCylinder()
+G4SubtractionSolid* ApparatusGriffinStructure::TruncatedThreeSidedCylinder() const
 {
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 360.0 * deg;
@@ -763,29 +733,25 @@ G4SubtractionSolid* ApparatusGriffinStructure::TruncatedThreeSidedCylinder()
    G4double outerRadius = fTriangleOuterHoleRadius;
    G4double halfLengthZ = fSquareAndTriangleFaceThickness;
 
-   G4double          phi;
-   G4ThreeVector     move, moveCut;
-   G4RotationMatrix* rotateCut;
-
-   G4Tubs* holeCylinder = new G4Tubs("holeCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* holeCylinder = new G4Tubs("holeCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // cut flat sides
    G4double cutHalfLengthX = 2.0 * outerRadius;
    G4double cutHalfLengthY = 2.0 * outerRadius;
    G4double cutHalfLengthZ = 2.0 * halfLengthZ;
 
-   G4Box* cutEdge = new G4Box("cutEdge", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutEdge = new G4Box("cutEdge", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
-   move = G4ThreeVector(fTriangleInnerHoleRadius + cutHalfLengthX, 0.0 * mm, 0.0 * mm);
+   G4ThreeVector move = G4ThreeVector(fTriangleInnerHoleRadius + cutHalfLengthX, 0.0 * mm, 0.0 * mm);
 
    // 1st cut
-   phi       = 0.0 * deg;
-   rotateCut = new G4RotationMatrix;
+   G4double phi       = 0.0 * deg;
+   auto*    rotateCut = new G4RotationMatrix;
    rotateCut->rotateZ(-1.0 * phi);
 
-   moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
+   G4ThreeVector moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
 
-   G4SubtractionSolid* holeCylinder1 = new G4SubtractionSolid("holeCylinder1", holeCylinder, cutEdge, rotateCut, moveCut);
+   auto* holeCylinder1 = new G4SubtractionSolid("holeCylinder1", holeCylinder, cutEdge, rotateCut, moveCut);
 
    // 2nd cut
    phi       = 120.0 * deg;
@@ -794,7 +760,7 @@ G4SubtractionSolid* ApparatusGriffinStructure::TruncatedThreeSidedCylinder()
 
    moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
 
-   G4SubtractionSolid* holeCylinder2 = new G4SubtractionSolid("holeCylinder2", holeCylinder1, cutEdge, rotateCut, moveCut);
+   auto* holeCylinder2 = new G4SubtractionSolid("holeCylinder2", holeCylinder1, cutEdge, rotateCut, moveCut);
 
    // 3rd cut
    phi       = 240.0 * deg;
@@ -803,7 +769,5 @@ G4SubtractionSolid* ApparatusGriffinStructure::TruncatedThreeSidedCylinder()
 
    moveCut = G4ThreeVector(move.x() * cos(phi), move.x() * sin(phi), move.z());
 
-   G4SubtractionSolid* holeCylinder3 = new G4SubtractionSolid("holeCylinder3", holeCylinder2, cutEdge, rotateCut, moveCut);
-
-   return holeCylinder3;
+   return new G4SubtractionSolid("holeCylinder3", holeCylinder2, cutEdge, rotateCut, moveCut);
 }

@@ -36,7 +36,9 @@
 #define DETECTIONSYSTEMANCILLARYBGO_HH
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
+#include "G4SubtractionSolid.hh"
 #include "G4IntersectionSolid.hh"
+#include "G4Tubs.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
@@ -52,16 +54,16 @@ public:
 
 private:
    // Logical volumes
-   G4LogicalVolume* fDetectorVolumeLog;
-   G4LogicalVolume* fBgoBlockLog;
-   G4LogicalVolume* fVacuumBlockLog;
-   G4LogicalVolume* fCanCylinderLog;
-   G4LogicalVolume* fCanCylinderBackCoverLog;
-   G4LogicalVolume* fHevimetBlockLog;
+   G4LogicalVolume* fDetectorVolumeLog{nullptr};
+   G4LogicalVolume* fBgoBlockLog{nullptr};
+   G4LogicalVolume* fVacuumBlockLog{nullptr};
+   G4LogicalVolume* fCanCylinderLog{nullptr};
+   G4LogicalVolume* fCanCylinderBackCoverLog{nullptr};
+   G4LogicalVolume* fHevimetBlockLog{nullptr};
 
    // Assembly volumes
-   G4AssemblyVolume* fAssembly;
-   G4AssemblyVolume* fAssemblyHevimet;
+   G4AssemblyVolume* fAssembly{nullptr};
+   G4AssemblyVolume* fAssemblyHevimet{nullptr};
 
    G4double fCanLength;
    G4double fCanThickness;
@@ -85,10 +87,11 @@ private:
    G4double fHevimetThickness;
    G4String fHevimetMaterial;
 
-   G4double fDetectorAngles[8][5];
+   std::array<std::array<G4double, 5>, 8> fDetectorAngles;
 
-   G4SubtractionSolid* BGOPiece();
-   G4SubtractionSolid* VacuumPiece();
+   // private functions
+   G4SubtractionSolid* BGOPiece() const;
+   G4SubtractionSolid* VacuumPiece() const;
    G4SubtractionSolid* AluminumCanPiece();
    G4Tubs*             AluminumCanBackCover();
    G4SubtractionSolid* HevimetPiece();

@@ -16,10 +16,10 @@ class G4UIcmdWithAString;
 
 class HistoMessenger : public G4UImessenger {
 public:
-   HistoMessenger(HistoManager*);
+   explicit HistoMessenger(HistoManager*);
    ~HistoMessenger();
 
-   void SetNewValue(G4UIcommand*, G4String);
+   void SetNewValue(G4UIcommand*, G4String) override;
 
 private:
    HistoManager* fHist;

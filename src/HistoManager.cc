@@ -39,24 +39,13 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 HistoManager::HistoManager(DetectorConstruction* detectorConstruction)
+   : fDetectorConstruction(detectorConstruction), fMessenger(new HistoMessenger(this))
 {
-   fFileName  = "g4out";
-   fFactoryOn = false;
-
-   // Only fill one NTuple at a time. If fStepTrackerBool is true, then fHitTrackerBool should be false, or vise-versa.
-   // There is no need to have the hit NTuple and the step NTuple.
-   fHitTrackerBool  = true;
-   fStepTrackerBool = false;
-   // ntuple
    for(G4int k = 0; k < MAXNTCOL; k++) {
       //        fNtColId[k] = 0;
       fNtColIdHit[k]  = 0;
       fNtColIdStep[k] = 0;
    }
-
-   fDetectorConstruction = detectorConstruction;
-   fMessenger            = new HistoMessenger(this);
-   fFirstRecordingId     = 0;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -73,7 +62,7 @@ void HistoManager::Book()
    // Create or get analysis manager
    // The choice of analysis technology is done via selection of a namespace
    // in HistoManager.hh
-   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+   G4RootAnalysisManager* analysisManager = G4RootAnalysisManager::Instance();
    // this merges the root files at the end, but puts all branches inside a branch called ntuple ...
    //analysisManager->SetNtupleMerging(true);
    //analysisManager->SetVerboseLevel(4);
@@ -108,14 +97,14 @@ void HistoManager::Book()
       fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("time");
       fNtColIdHit[colId++] = analysisManager->CreateNtupleIColumn("targetZ");   // 14 here
       if(fDetectorConstruction->Descant() || fDetectorConstruction->Testcan()) {
-         if(G4Threading::G4GetThreadId() <= 0) G4cout << "Filling descant settings after " << colId << G4endl;
+         G4cout << "Filling descant settings after " << colId << G4endl;
          fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("eDepVector", fEdepVector);
          fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("eKinVector", fEkinVector);
          fNtColIdHit[colId++] = analysisManager->CreateNtupleIColumn("particleTypeVector", fParticleTypeVector);   // 17 here
       }
       if(fRecordGun) {
          fFirstRecordingId = colId;   // this is actually one less than the first recording ID!
-         if(G4Threading::G4GetThreadId() <= 0) G4cout << "Creating gun settings after column ID " << fFirstRecordingId << G4endl;
+         G4cout << "Creating gun settings after " << fFirstRecordingId << G4endl;
          fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("primaryE");
          fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("primaryTheta");
          fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("primaryPhi");
@@ -154,11 +143,11 @@ void HistoManager::Book()
 void HistoManager::Save()
 {
    if(fFactoryOn) {
-      G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+      G4RootAnalysisManager* analysisManager = G4RootAnalysisManager::Instance();
       analysisManager->Write();
       analysisManager->CloseFile();
 
-      delete G4AnalysisManager::Instance();
+      // geant4.11 now deletes the G4RootAnalysisManager automatically
       fFactoryOn = false;
    }
 }
@@ -171,7 +160,7 @@ void HistoManager::FillHitNtuple(G4int eventNumber)
 void HistoManager::FillHitNtuple(G4int eventNumber, G4int trackID, G4int parentID, G4int stepNumber, G4int particleType, G4int processType, G4int systemID, G4int cryNumber, G4int detNumber, G4double depEnergy, G4double posx, G4double posy, G4double posz, G4double time, G4int targetZ)
 {
    if(fHitTrackerBool) {
-      G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+      G4RootAnalysisManager* analysisManager = G4RootAnalysisManager::Instance();
       analysisManager->FillNtupleIColumn(fNtColIdHit[0], eventNumber);
       analysisManager->FillNtupleIColumn(fNtColIdHit[1], trackID);
       analysisManager->FillNtupleIColumn(fNtColIdHit[2], parentID);
@@ -209,7 +198,7 @@ void HistoManager::FillStepNtuple(G4int eventNumber)
 void HistoManager::FillStepNtuple(G4int eventNumber, G4int trackID, G4int parentID, G4int stepNumber, G4int particleType, G4int processType, G4int systemID, G4int cryNumber, G4int detNumber, G4double depEnergy, G4double posx, G4double posy, G4double posz, G4double time, G4int targetZ)
 {
    if(fStepTrackerBool) {
-      G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+      G4RootAnalysisManager* analysisManager = G4RootAnalysisManager::Instance();
       analysisManager->FillNtupleIColumn(fNtColIdStep[0], eventNumber);
       analysisManager->FillNtupleIColumn(fNtColIdStep[1], trackID);
       analysisManager->FillNtupleIColumn(fNtColIdStep[2], parentID);
@@ -247,7 +236,7 @@ G4String HistoManager::G4intToG4String(G4int value)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void HistoManager::MakeHistogram(G4AnalysisManager* analysisManager, G4String name, G4String title, G4double xmin, G4double xmax, G4int nbins)
+void HistoManager::MakeHistogram(G4RootAnalysisManager* analysisManager, const G4String& name, const G4String& title, G4double xmin, G4double xmax, G4int nbins)
 {
    fMakeHistogramIndex++;
    if(fMakeHistogramIndex >= MAXHISTO) {
@@ -259,7 +248,7 @@ void HistoManager::MakeHistogram(G4AnalysisManager* analysisManager, G4String na
    fHistPt[fMakeHistogramIndex] = analysisManager->GetH1(fHistId[fMakeHistogramIndex]);
 }
 
-void HistoManager::Make2DHistogram(G4AnalysisManager* analysisManager, const G4String& name, const G4String& title,
+void HistoManager::Make2DHistogram(G4RootAnalysisManager* analysisManager, const G4String& name, const G4String& title,
                                    G4int nxbins, G4double xmin, G4double xmax,
                                    G4int nybins, G4double ymin, G4double ymax)
 {
@@ -280,7 +269,7 @@ void HistoManager::FillHistogram(G4int ih, G4double xbin, G4double weight)
              << "does not exist; xbin= " << xbin << " weight= " << weight << G4endl;
       return;
    }
-   if(fHistPt[ih]) fHistPt[ih]->fill(xbin, weight);
+   if(fHistPt[ih] != nullptr) { fHistPt[ih]->fill(xbin, weight); }
 }
 
 void HistoManager::Fill2DHistogram(G4int ih, G4double xbin, G4double ybin, G4double weight)
@@ -290,7 +279,7 @@ void HistoManager::Fill2DHistogram(G4int ih, G4double xbin, G4double ybin, G4dou
              << "does not exist; xbin= " << xbin << " ybin= " << ybin << " weight= " << weight << G4endl;
       return;
    }
-   if(fHistPt2[ih]) fHistPt2[ih]->fill(xbin, ybin, weight);
+   if(fHistPt2[ih] != nullptr) { fHistPt2[ih]->fill(xbin, ybin, weight); }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

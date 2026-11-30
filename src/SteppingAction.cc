@@ -45,16 +45,10 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::SteppingAction(DetectorConstruction* detcon,
-                               EventAction*          evt)
-   : G4UserSteppingAction(),
-     fDetector(detcon), fEventAction(evt)
+SteppingAction::SteppingAction(DetectorConstruction* detcon, EventAction* evt)
+   : fDetector(detcon), fEventAction(evt)
 {
 }
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-SteppingAction::~SteppingAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -76,14 +70,14 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
    G4int    stepNumber = theTrack->GetCurrentStepNumber();
 
    // Track particle type in EVERY step
-   G4int particleType = aStep->GetTrack()->GetParticleDefinition()->GetPDGEncoding();
+   G4int particleType = theTrack->GetParticleDefinition()->GetPDGEncoding();
 
    const G4VProcess* process = aStep->GetPostStepPoint()->GetProcessDefinedStep();
    G4int             targetZ = -1;
    if(process != nullptr && process->GetProcessType() == fHadronic) {
-      G4HadronicProcess* hadrProcess = (G4HadronicProcess*)process;
+      auto*            hadrProcess = const_cast<G4HadronicProcess*>(static_cast<const G4HadronicProcess*>(process));   // NOLINT(cppcoreguidelines-pro-type-const-cast)
       const G4Isotope*   target      = nullptr;
-      target                         = hadrProcess->GetTargetIsotope();
+      target                       = hadrProcess->GetTargetIsotope();   // for some reason this is not const (underlying G4Nucleus::GetIsotope() is though).
       if(target != nullptr) {
          targetZ = target->GetZ();
       }
@@ -92,12 +86,19 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
    // this can be modified to add more processes
    if(theTrack->GetCreatorProcess() != nullptr) {
       G4String processName = theTrack->GetCreatorProcess()->GetProcessName();
-      if(processName == "RadioactiveDecay") processType = 1;
-      else if(processName == "eIoni") processType = 2;
-      else if(processName == "msc") processType = 3;
-      else if(processName == "Scintillation") processType = 4;
-      else if(processName == "Cerenkov") processType = 5;
-      else processType = 0;
+      if(processName == "RadioactiveDecay") {
+         processType = 1;
+      } else if(processName == "eIoni") {
+         processType = 2;
+      } else if(processName == "msc") {
+         processType = 3;
+      } else if(processName == "Scintillation") {
+         processType = 4;
+      } else if(processName == "Cerenkov") {
+         processType = 5;
+      } else {
+         processType = 0;
+      }
    }
 
    evntNb = fEventAction->GetEventNumber();
@@ -126,7 +127,7 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
       }
 
       // check edep again in case we use the grid cell but haven't hit it
-      if(edep <= 0) return;
+      if(edep <= 0) { return; }
 
       fEventAction->AddHitTracker(prop, evntNb, trackID, parentID, stepNumber, particleType, processType, edep, postPos, postTime, targetZ, ekin);
 

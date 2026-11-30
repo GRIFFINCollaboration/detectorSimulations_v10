@@ -54,42 +54,23 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 PrimaryGeneratorAction::PrimaryGeneratorAction(HistoManager* histoManager)
-   : G4VUserPrimaryGeneratorAction(),
-     fParticleGun(nullptr),
+   : fParticleGun(new G4ParticleGun(1)),
      fDetector(histoManager->GetDetectorConstruction()),
-     fHistoManager(histoManager)
+     fHistoManager(histoManager),
+     //create a messenger for this class
+     fGunMessenger(new PrimaryGeneratorMessenger(this)),
+     //defaults for gun properties
+     fNumberOfDecayingLaBrDetectors(0), fEffEnergy(0.0), fEffDirection{0.0 * mm, 0.0 * mm, 0.0 * mm},
+     fEffDirectionBool(false), fEffPositionBool(false), fEffParticleBool(false), fEffPolarization(false),
+     fBeamSpotSigma(0. * mm), fTargetDistro(false), fNeedFileDistro(false), fMinimumPhi(0. * deg),
+     fMaximumPhi(360. * deg), fMinimumTheta(0. * deg), fMaximumTheta(180. * deg)
 {
-   G4int nParticle = 1;
-   fParticleGun    = new G4ParticleGun(nParticle);   //In our code, the gun is called fParticleGun
-   //create a messenger for this class
-   fGunMessenger = new PrimaryGeneratorMessenger(this);
-
    //these 3 lines initialise the Gun, basic values
    fParticleGun->SetParticleEnergy(0 * eV);
    fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., 0.));
    fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0., 0., 1.));
 
-   //defaults for gun properties
-   fNumberOfDecayingLaBrDetectors = 0;
-   fEffEnergy                     = 0.0;
-   fEffDirection                  = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   fEffDirectionBool              = false;   //initialises bools, if command entered will go to true and loops below entered
-   fEffPositionBool               = false;
-   fEffParticleBool               = false;
-   fEffPolarization               = false;
    LaBrinit();   //sets up default variables - messy having them all declared here
-
-   fBeamSpotSigma = 0. * mm;
-
-   fTargetDistro   = false;
-   fNeedFileDistro = false;
-
-   fMinimumPhi   = 0. * deg;
-   fMaximumPhi   = 360. * deg;
-   fMinimumTheta = 0. * deg;
-   fMaximumTheta = 180. * deg;
-
-   fKentucky = nullptr;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -126,13 +107,12 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       // We need to figure out how atoms of La are in our simulation.
       // Of the total number of La atoms, 0.08881(71)% are 139La and are radioative.
       // Calculated activity = 146.82908820569 Bq
-      G4double prob, sumProb;
       G4int    detnumber = 0;
 
       // Choose random detector
       // this is done in a weird way, why not just use numberOfDecayingLaBrDetectors*G4UniformRand() and cast it to a integer?
-      prob               = 1.0 / ((G4double)(fNumberOfDecayingLaBrDetectors));
-      sumProb            = 0.0;
+      G4double prob      = 1.0 / fNumberOfDecayingLaBrDetectors;
+      G4double sumProb   = 0.0;
       G4double randomDet = G4UniformRand();
       for(G4int j = 0; j < fNumberOfDecayingLaBrDetectors; j++) {   // get the number of particles in decay and loop over them
          sumProb = sumProb + prob;
@@ -146,7 +126,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       // 33.6% Beta Decay 788.742 keV Gamma-ray and 66.4% EC Decay 1435.795 keV Gamma-Ray
       prob    = 0.336;
       sumProb = 0;
-      G4double thisEnergy;
+      G4double thisEnergy   = 0.;
       G4double randomEnergy = G4UniformRand();
 
       if(randomEnergy <= prob) {
@@ -161,10 +141,10 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
       G4double randomZ   = crystalLength * G4UniformRand() + detRadialPos;
       G4double randomPhi = 2.0 * (360. * deg) * G4UniformRand();
-      G4double randomR   = crystalRadius * std::pow(G4UniformRand(), 0.5);
+      G4double randomR   = crystalRadius * pow(G4UniformRand(), 0.5);
 
-      G4double x2 = randomR * std::sin(randomPhi);
-      G4double y2 = randomR * std::cos(randomPhi);
+      G4double x2 = randomR * sin(randomPhi);
+      G4double y2 = randomR * cos(randomPhi);
       G4double z2 = randomZ;
 
       G4ThreeVector pos2 = G4ThreeVector(x2, y2, z2);
@@ -185,7 +165,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       G4double      randcostheta  = 2. * G4UniformRand() - 1.0;
       G4double      randsintheta  = sqrt(1. - randcostheta * randcostheta);
       G4double      randphi       = (360. * deg) * G4UniformRand();
-      G4ThreeVector thisDirection = G4ThreeVector(randsintheta * std::cos(randphi), randsintheta * std::sin(randphi), randcostheta);
+      G4ThreeVector thisDirection = G4ThreeVector(randsintheta * cos(randphi), randsintheta * sin(randphi), randcostheta);
 
       fParticleGun->SetParticleDefinition(agamma);
       fParticleGun->SetParticlePosition(thisPosition);
@@ -195,7 +175,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       // Changed so that most grsi "/DetSys/gun/" commands still effect gun when using
       // Underlying geant4 commands such as '/gun/particle ion" & "/gun/ion"
       if(fEffParticleBool) {
-         G4ParticleDefinition* effPart;
+         G4ParticleDefinition* effPart = nullptr;
          if(fEffParticle == "electron" || fEffParticle == "e-") {
             effPart = G4ParticleTable::GetParticleTable()->FindParticle("e-");
          } else if(fEffParticle == "positron" || fEffParticle == "e+") {
@@ -238,18 +218,23 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       //////////
       //DIRECTION CONTROLS (directly forced, beam, or cone)
       //////////
-      G4double      effRandCosTheta, effRandSinTheta, effRandPhi;
+      G4double      effRandCosTheta = 0.;
+      G4double      effRandSinTheta = 0.;
+      G4double      effRandPhi      = 0.;
       G4ThreeVector effdirection;
       if(fEffDirectionBool) {
          effdirection = fEffDirection;
 
          if(fConeAngleBool) {
             //min max input order doesnt actually matter
-            G4double cmin     = std::cos(fAngleMinInit);
-            G4double cmax     = std::cos(fAngleInit);
+            G4double cmin     = cos(fAngleMinInit);
+            G4double cmax     = cos(fAngleInit);
             G4double CosTheta = G4UniformRand() * abs(cmax - cmin);
-            if(cmin < cmax) CosTheta += cmin;
-            else CosTheta += cmax;
+            if(cmin < cmax) {
+               CosTheta += cmin;
+            } else {
+               CosTheta += cmax;
+            }
 
             // 	      G4cout<<asin(SinTheta)<<G4endl;
             G4double SinTheta = sqrt(1. - std::pow(CosTheta, 2.0));
@@ -291,15 +276,15 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
    fParticleGun->GeneratePrimaryVertex(anEvent);
 }
 
-void PrimaryGeneratorAction::PassEfficiencyPosition(G4ThreeVector num)
+void PrimaryGeneratorAction::PassEfficiencyPosition(const G4ThreeVector& num)
 {
    fDetector->PassEfficiencyPosition(num);
 }
 
-void PrimaryGeneratorAction::PrepareBeamFile(G4String filename)
+void PrimaryGeneratorAction::PrepareBeamFile(const G4String& filename)
 {
    fBeamDistribution = new BeamDistribution(filename);
-   if(fBeamDistribution->Good()) fNeedFileDistro = true;
+   if(fBeamDistribution->Good()) { fNeedFileDistro = true; }
 }
 
 void PrimaryGeneratorAction::SetLayeredTargetBeamDistro(G4int layer)
@@ -364,7 +349,7 @@ void PrimaryGeneratorAction::LaBrinit()
 void PrimaryGeneratorAction::SetKentuckyEnergy(G4double val)
 {
    if(fVerbosityLevel > 0) {
-      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;
+      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
    if(fKentucky == nullptr) {
       fKentucky = new Kentucky(fMinimumPhi, fMaximumPhi, fMinimumTheta, fMaximumTheta);
@@ -372,19 +357,19 @@ void PrimaryGeneratorAction::SetKentuckyEnergy(G4double val)
    fKentucky->Energy(val);
    fKentucky->VerbosityLevel(fVerbosityLevel);
    if(fVerbosityLevel > 0) {
-      G4cout << __PRETTY_FUNCTION__ << ": set energy to " << val << ", verbosity to " << fVerbosityLevel << ", fKentucky is now " << fKentucky << G4endl;
+      G4cout << __PRETTY_FUNCTION__ << ": set energy to " << val << ", verbosity to " << fVerbosityLevel << ", fKentucky is now " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
 }
 
 void PrimaryGeneratorAction::SetKentuckyReaction(G4String reaction)
 {
    if(fVerbosityLevel > 0) {
-      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;
+      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
    if(fKentucky == nullptr) {
       fKentucky = new Kentucky(fMinimumPhi, fMaximumPhi, fMinimumTheta, fMaximumTheta);
    }
-   fKentucky->Reaction(reaction);
+   fKentucky->Reaction(std::move(reaction));
    fKentucky->VerbosityLevel(fVerbosityLevel);
 }
 
@@ -427,7 +412,7 @@ void PrimaryGeneratorAction::SetMaximumTheta(G4double val)
 void PrimaryGeneratorAction::GenerateKentuckyPrimaries(G4Event* anEvent)
 {
    if(fVerbosityLevel > 1) {
-      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;
+      G4cout << __PRETTY_FUNCTION__ << ": fKentucky " << fKentucky << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
    }
    // we always use neutrons
    fParticleGun->SetParticleDefinition(G4ParticleTable::GetParticleTable()->FindParticle("neutron"));
@@ -450,7 +435,7 @@ void PrimaryGeneratorAction::GenerateKentuckyPrimaries(G4Event* anEvent)
 
    if(fHistoManager->RecordGun()) {
       if(fVerbosityLevel > 0) {
-         G4cout << __PRETTY_FUNCTION__ << ": setting beam parameters " << fParticleGun->GetParticleEnergy() << ", " << fParticleGun->GetParticleMomentumDirection().theta() << ", " << fParticleGun->GetParticleMomentumDirection().phi() << ", " << position.x() << ", " << position.y() << ", " << position.z() << ", from " << rho << ", " << theta << G4endl;
+         G4cout << __PRETTY_FUNCTION__ << ": setting beam parameters " << fParticleGun->GetParticleEnergy() << ", " << fParticleGun->GetParticleMomentumDirection().theta() << ", " << fParticleGun->GetParticleMomentumDirection().phi() << ", " << position.x() << ", " << position.y() << ", " << position.z() << ", from " << rho << ", " << theta << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       }
       fHistoManager->BeamEnergy(fParticleGun->GetParticleEnergy());
       fHistoManager->BeamTheta(fParticleGun->GetParticleMomentumDirection().theta());

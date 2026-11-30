@@ -51,18 +51,15 @@ public:
    //------------------------------------------------//
    // logical and physical volumes
    //------------------------------------------------//
-public:
    G4int BuildPlace(G4LogicalVolume* ExpHallLog);
 
 private:
-   // 	G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi);
-
-   G4LogicalVolume*              fDetectorMountLog;
-   G4LogicalVolume*              fAnnularClampLog;
+   G4LogicalVolume*              fDetectorMountLog{nullptr};
+   G4LogicalVolume*              fAnnularClampLog{nullptr};
    std::vector<G4LogicalVolume*> fSiliLog;
 
-   G4VPhysicalVolume* fDetectorMountPhys;
-   G4VPhysicalVolume* fAnnularClampPhys;
+   G4VPhysicalVolume* fDetectorMountPhys{nullptr};
+   G4VPhysicalVolume* fAnnularClampPhys{nullptr};
 
    //--------------------------------------------------------//
    // SPICE physical properties
@@ -103,25 +100,24 @@ private:
    // parameters for the annular  //
    // planar detector crystal     //
    //-----------------------------//
-   G4double fSiDetCrystalThickness;
    G4double fSiDetCrystalOuterDiameter;
    G4double fSiDetCrystalInnerDiameter;
    G4double fSiDetCrystalActiveInnerDiameter;
    G4double fSiDetCrystalActiveOuterDiameter;
    G4double fSiDetRingRadii;
+   G4double fSiDetCrystalThickness;
    G4int    fSiDetRadialSegments;
    G4int    fSiDetPhiSegments;
 
    //-------------------------------//
    // parameters for the guard ring //
    //-------------------------------//
-   G4double fSiDetGuardRingInnerDiameter;
    G4double fSiDetGuardRingOuterDiameter;
+   G4double fSiDetGuardRingInnerDiameter;
 
    //------------------------------------------------//
    // internal methods in Build()
    //------------------------------------------------//
-private:
    G4int BuildPlaceSiliconWafer(G4LogicalVolume* ExpHallLog);
    void  BuildDetectorMount();
    void  BuildAnnularClamps();

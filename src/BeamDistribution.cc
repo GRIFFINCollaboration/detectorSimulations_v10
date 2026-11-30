@@ -1,5 +1,5 @@
 #include <iostream>
-#include <stdlib.h>
+#include <cstdlib>
 #include <fstream>
 #include <vector>
 #include <cctype>   //isdigit etc
@@ -12,20 +12,12 @@
 
 #include "BeamDistribution.hh"
 
-BeamDistribution::BeamDistribution()
-{
-   fLoadGood = false;
-}
-
-BeamDistribution::~BeamDistribution() {}
-
-BeamDistribution::BeamDistribution(G4String filename)
+BeamDistribution::BeamDistribution(const G4String& filename)
 {   //Reads in the data from the file
-   fLoadGood = false;
    LoadDistribution(filename);
 }
 
-void BeamDistribution::LoadDistribution(G4String filename)
+void BeamDistribution::LoadDistribution(const G4String& filename)
 {   //Reads in the data from the file
    fLoadGood = false;
    std::ifstream distrodata;            //create input object
@@ -35,8 +27,10 @@ void BeamDistribution::LoadDistribution(G4String filename)
       return;
    }
 
-   double              x, prob;
-   std::vector<double> xv, pv;
+   double              x    = 0.;
+   double              prob = 0.;
+   std::vector<double> xv;
+   std::vector<double> pv;
    double              probsum = 0.;
 
    while(distrodata >> x >> prob) {
@@ -64,12 +58,12 @@ void BeamDistribution::LoadDistribution(G4String filename)
 
 G4double BeamDistribution::GetRandom()
 {
-   if(!fLoadGood) return 0;
+   if(!fLoadGood) { return 0.; }
    G4double prob = G4UniformRand();
    for(unsigned int i = 0; i < fRelProbVec.size(); i++) {
       if(prob > fRelProbVec[i]) {
          return fDistVec[i] + fDistStep * G4UniformRand();
       }
    }
-   return 0;
+   return 0.;
 }

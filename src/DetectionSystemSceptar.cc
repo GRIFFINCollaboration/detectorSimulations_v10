@@ -24,73 +24,44 @@
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 
-DetectionSystemSceptar::DetectionSystemSceptar() :   // LogicalVolumes
-                                                   fSquareMylarLog(0),
-                                                   fAngledMylarLog(0),
-                                                   fSquareScintillatorLog(0),
-                                                   fAngledScintillatorLog(0),
-                                                   fDelrinShellLog(0),
-                                                   fDelrinShell2Log(0),
-                                                   fHevimetShellLog(0)
-{
-
+DetectionSystemSceptar::DetectionSystemSceptar()
    /////////////////////////////////////////////////////////////////////
    // Detector Properties
    /////////////////////////////////////////////////////////////////////
-   fSeparateHemispheres = 1.0 * mm;
-   fConvert             = 0.0254 * m;   //Needed to convert inches to meters
-
-   fSquareScintillatorLength     = 1.194 * fConvert;
-   fSquareScintillatorWidth      = 0.449 * fConvert;
-   fSquareScintillatorThickness  = fConvert / 16.0;
-   fAngledScintillatorLength     = 1.003 * fConvert;
-   fAngledScintillatorLongWidth  = 1.045 * fConvert;
-   fAngledScintillatorShortWidth = 0.690 * fConvert;
-   fAngledScintillatorThickness  = fConvert / 16.0;
-   fMylarThickness               = 0.01 * mm;
-   fScintGap                     = 0.75 * mm;
-   fScintAngle1                  = 36.0 * deg;
-   fScintAngleMove               = 18.0 * deg;
-
-   //*********This angle is the tapering along the length (10.05)
-   fScintAngle2 = atan((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength));
-
-   //*********This angle is the slight tapering of the sides (34.765))
-   fScintAngle3 = acos(cos(fScintAngle1) / cos(fScintAngle2));
-
-   //%%%%% This is the angle that defines the packed
-   //%%%%% configuration of the angledScints
-   //%%%%%
-   fScintAngle4 = asin((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength * tan(fScintAngle1)));
-
-   //%%%%% This is the radial distance from the center of the
-   //%%%%% pentagon formed by the squareDetectors to the
-   //%%%%% center of any one of the squareDetectors in that pentagon
-   //%%%%% The gap between scintillators and the mylar coating are taken into account
-   //%%%%%
-   fSquareScintRadialDistance = ((fSquareScintillatorLength + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) * tan((M_PI / 2.0) - fScintAngle1) - (fSquareScintillatorThickness + 2.0 * fMylarThickness)) / 2.0;
-
-   //%%%%% This is the radial distance from the axis of the
-   //%%%%% pentagon formed by the angledDetectors to the
-   //%%%%% center of any one of the angledDetectors in that pentagon
-   //%%%%% The gap between the scintillators and the mylar coating are taken into account
-   //%%%%%
-   fAngledScintRadialDistance = 0.5 * (((fAngledScintillatorShortWidth + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) / tan(fScintAngle1)) + (fAngledScintillatorLength + 2.0 * fMylarThickness) * sin(fScintAngle4) - (fAngledScintillatorThickness + 2.0 * fMylarThickness) * cos(fScintAngle4));
-
-   //%%%%% This is the distance from the origin, along-y that
-   //%%%%% the angledScints need to be moved to give
-   //%%%%% proper alignment with the squareScints
-   //%%%%% The mylar coating is taken into account
-   //%%%%%
-   fAngledScintMoveBack = fSquareScintillatorWidth - (fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness - 0.5 * fAngledScintillatorLongWidth / tan(fScintAngle1)) / tan(atan((fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness) / fSquareScintillatorWidth)) + 0.5 * fAngledScintillatorLength * cos(fScintAngle4);
-
-   fDelrinInnerRadius  = 3.275 * fConvert;
-   fDelrinOuterRadius  = 3.475 * fConvert;
-   fDelrin2InnerRadius = 8.90 * cm;
-   fDelrin2OuterRadius = 9.90 * cm;
-   fHevimetInnerRadius = 9.906 * cm;
-   fHevimetOuterRadius = 12.446 * cm;
-   fDelrinHoleRadius   = 1.25 * fConvert;
+   : fSeparateHemispheres(1.0 * mm), fConvert(0.0254 * m),   //Needed to convert inches to meters
+     fSquareScintillatorLength(1.194 * fConvert), fSquareScintillatorWidth(0.449 * fConvert), fSquareScintillatorThickness(fConvert / 16.0),
+     fAngledScintillatorLength(1.003 * fConvert), fAngledScintillatorLongWidth(1.045 * fConvert), fAngledScintillatorShortWidth(0.690 * fConvert),
+     fAngledScintillatorThickness(fConvert / 16.0), fMylarThickness(0.01 * mm), fScintGap(0.75 * mm),
+     fScintAngle1(36.0 * deg), fScintAngleMove(18.0 * deg),
+     //*********This angle is the tapering along the length (10.05)
+     fScintAngle2(atan((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength))),
+     //*********This angle is the slight tapering of the sides (34.765))
+     fScintAngle3(acos(cos(fScintAngle1) / cos(fScintAngle2))),
+     //%%%%% This is the angle that defines the packed
+     //%%%%% configuration of the angledScints
+     //%%%%%
+     fScintAngle4(asin((fAngledScintillatorLongWidth - fAngledScintillatorShortWidth) / (2.0 * fAngledScintillatorLength * tan(fScintAngle1)))),
+     //%%%%% This is the radial distance from the center of the
+     //%%%%% pentagon formed by the squareDetectors to the
+     //%%%%% center of any one of the squareDetectors in that pentagon
+     //%%%%% The gap between scintillators and the mylar coating are taken into account
+     //%%%%%
+     fSquareScintRadialDistance(((fSquareScintillatorLength + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) * tan((M_PI / 2.0) - fScintAngle1) - (fSquareScintillatorThickness + 2.0 * fMylarThickness)) / 2.0),
+     //%%%%% This is the radial distance from the axis of the
+     //%%%%% pentagon formed by the angledDetectors to the
+     //%%%%% center of any one of the angledDetectors in that pentagon
+     //%%%%% The gap between the scintillators and the mylar coating are taken into account
+     //%%%%%
+     fAngledScintRadialDistance(0.5 * (((fAngledScintillatorShortWidth + 2.0 * fMylarThickness + fScintGap / cos(fScintAngle1)) / tan(fScintAngle1)) + (fAngledScintillatorLength + 2.0 * fMylarThickness) * sin(fScintAngle4) - (fAngledScintillatorThickness + 2.0 * fMylarThickness) * cos(fScintAngle4))),
+     //%%%%% This is the distance from the origin, along-y that
+     //%%%%% the angledScints need to be moved to give
+     //%%%%% proper alignment with the squareScints
+     //%%%%% The mylar coating is taken into account
+     //%%%%%
+     fAngledScintMoveBack(fSquareScintillatorWidth - (fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness - 0.5 * fAngledScintillatorLongWidth / tan(fScintAngle1)) / tan(atan((fSquareScintRadialDistance - 0.5 * fSquareScintillatorThickness) / fSquareScintillatorWidth)) + 0.5 * fAngledScintillatorLength * cos(fScintAngle4)),
+     fDelrinInnerRadius(3.275 * fConvert), fDelrinOuterRadius(3.475 * fConvert), fDelrin2InnerRadius(8.90 * cm), fDelrin2OuterRadius(9.90 * cm),
+     fHevimetInnerRadius(9.906 * cm), fHevimetOuterRadius(12.446 * cm), fDelrinHoleRadius(1.25 * fConvert)
+{
 }
 
 DetectionSystemSceptar::~DetectionSystemSceptar()
@@ -130,17 +101,17 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
 
    G4double extra = 2.0 * fMylarThickness;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;
-   G4ThreeVector     move;
+   auto*         rotate = new G4RotationMatrix;
+   G4ThreeVector move;
 
-   G4RotationMatrix* rotateSquareScint1 = new G4RotationMatrix;
+   auto* rotateSquareScint1 = new G4RotationMatrix;
    rotateSquareScint1->rotateX(M_PI / 2.0);
    rotateSquareScint1->rotateZ(M_PI / 2.0);
    G4ThreeVector moveSquareScint1(-fSquareScintRadialDistance,
                                   0,
                                   -(fSquareScintillatorWidth + extra + fSeparateHemispheres) / 2.0);
 
-   G4RotationMatrix* rotateSquareScint2 = new G4RotationMatrix;
+   auto* rotateSquareScint2 = new G4RotationMatrix;
    rotateSquareScint2->rotateY(-1.0 * (2.0 * fScintAngle1));
    rotateSquareScint2->rotateX(M_PI / 2.0);
    rotateSquareScint2->rotateZ(M_PI / 2.0);
@@ -148,7 +119,7 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   fSquareScintRadialDistance * sin(2.0 * fScintAngle1),
                                   -(fSquareScintillatorWidth + extra + fSeparateHemispheres) / 2.0);
 
-   G4RotationMatrix* rotateSquareScint3 = new G4RotationMatrix;
+   auto* rotateSquareScint3 = new G4RotationMatrix;
    rotateSquareScint3->rotateY(-1.0 * (M_PI - fScintAngle1));
    rotateSquareScint3->rotateX(M_PI / 2.0);
    rotateSquareScint3->rotateZ(M_PI / 2.0);
@@ -156,7 +127,7 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   fSquareScintRadialDistance * sin(fScintAngle1),
                                   -(fSquareScintillatorWidth + extra + fSeparateHemispheres) / 2.0);
 
-   G4RotationMatrix* rotateSquareScint4 = new G4RotationMatrix;
+   auto* rotateSquareScint4 = new G4RotationMatrix;
    rotateSquareScint4->rotateY(-1.0 * (fScintAngle1 - M_PI));
    rotateSquareScint4->rotateX(M_PI / 2.0);
    rotateSquareScint4->rotateZ(M_PI / 2.0);
@@ -164,7 +135,7 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   -fSquareScintRadialDistance * sin(fScintAngle1),
                                   -(fSquareScintillatorWidth + extra + fSeparateHemispheres) / 2.0);
 
-   G4RotationMatrix* rotateSquareScint5 = new G4RotationMatrix;
+   auto* rotateSquareScint5 = new G4RotationMatrix;
    rotateSquareScint5->rotateY(-1.0 * (-2.0 * fScintAngle1));
    rotateSquareScint5->rotateX(M_PI / 2.0);
    rotateSquareScint5->rotateZ(M_PI / 2.0);
@@ -172,42 +143,42 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   -fSquareScintRadialDistance * sin(2.0 * fScintAngle1),
                                   -(fSquareScintillatorWidth + extra + fSeparateHemispheres) / 2.0);
 
-   G4RotationMatrix* rotateSquareScint6 = new G4RotationMatrix;
+   auto* rotateSquareScint6 = new G4RotationMatrix;
    rotateSquareScint6->rotateY(M_PI);
    rotateSquareScint6->rotateX(M_PI / 2.0);
    rotateSquareScint6->rotateZ(M_PI / 2.0);
    G4ThreeVector moveSquareScint6;
    moveSquareScint6 = -1.0 * moveSquareScint1;
 
-   G4RotationMatrix* rotateSquareScint7 = new G4RotationMatrix;
+   auto* rotateSquareScint7 = new G4RotationMatrix;
    rotateSquareScint7->rotateY(-1.0 * (2.0 * fScintAngle1 - M_PI));
    rotateSquareScint7->rotateX(M_PI / 2.0);
    rotateSquareScint7->rotateZ(M_PI / 2.0);
    G4ThreeVector moveSquareScint7;
    moveSquareScint7 = -1.0 * moveSquareScint2;
 
-   G4RotationMatrix* rotateSquareScint8 = new G4RotationMatrix;
+   auto* rotateSquareScint8 = new G4RotationMatrix;
    rotateSquareScint8->rotateY(-1.0 * (-fScintAngle1));
    rotateSquareScint8->rotateX(M_PI / 2.0);
    rotateSquareScint8->rotateZ(M_PI / 2.0);
    G4ThreeVector moveSquareScint8;
    moveSquareScint8 = -1.0 * moveSquareScint3;
 
-   G4RotationMatrix* rotateSquareScint9 = new G4RotationMatrix;
+   auto* rotateSquareScint9 = new G4RotationMatrix;
    rotateSquareScint9->rotateY(-1.0 * (fScintAngle1));
    rotateSquareScint9->rotateX(M_PI / 2.0);
    rotateSquareScint9->rotateZ(M_PI / 2.0);
    G4ThreeVector moveSquareScint9;
    moveSquareScint9 = -1.0 * moveSquareScint4;
 
-   G4RotationMatrix* rotateSquareScint10 = new G4RotationMatrix;
+   auto* rotateSquareScint10 = new G4RotationMatrix;
    rotateSquareScint10->rotateY(-1.0 * (-2.0 * fScintAngle1 - M_PI));
    rotateSquareScint10->rotateX(M_PI / 2.0);
    rotateSquareScint10->rotateZ(M_PI / 2.0);
    G4ThreeVector moveSquareScint10;
    moveSquareScint10 = -1.0 * moveSquareScint5;
 
-   G4RotationMatrix* rotateAngledScint1 = new G4RotationMatrix;
+   auto* rotateAngledScint1 = new G4RotationMatrix;
    rotateAngledScint1->rotateX(-1.0 * (fScintAngle4 - M_PI / 2.0));
    rotateAngledScint1->rotateX(M_PI / 2.0);
    rotateAngledScint1->rotateZ(M_PI / 2.0);
@@ -215,7 +186,7 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   0,
                                   -fAngledScintMoveBack);
 
-   G4RotationMatrix* rotateAngledScint2 = new G4RotationMatrix;
+   auto* rotateAngledScint2 = new G4RotationMatrix;
    rotateAngledScint2->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint2->rotateZ(-1.0 * (-2.0 * fScintAngle1));
    rotateAngledScint2->rotateX(M_PI);
@@ -224,7 +195,7 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   fAngledScintRadialDistance * sin(2.0 * fScintAngle1),
                                   -fAngledScintMoveBack);
 
-   G4RotationMatrix* rotateAngledScint3 = new G4RotationMatrix;
+   auto* rotateAngledScint3 = new G4RotationMatrix;
    rotateAngledScint3->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint3->rotateZ(-1.0 * (fScintAngle1 - M_PI));
    rotateAngledScint3->rotateX(M_PI);
@@ -233,7 +204,7 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   fAngledScintRadialDistance * sin(fScintAngle1),
                                   -fAngledScintMoveBack);
 
-   G4RotationMatrix* rotateAngledScint4 = new G4RotationMatrix;
+   auto* rotateAngledScint4 = new G4RotationMatrix;
    rotateAngledScint4->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint4->rotateZ(-1.0 * (M_PI - fScintAngle1));
    rotateAngledScint4->rotateX(M_PI);
@@ -242,7 +213,7 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   -fAngledScintRadialDistance * sin(fScintAngle1),
                                   -fAngledScintMoveBack);
 
-   G4RotationMatrix* rotateAngledScint5 = new G4RotationMatrix;
+   auto* rotateAngledScint5 = new G4RotationMatrix;
    rotateAngledScint5->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint5->rotateZ(-1.0 * (2.0 * fScintAngle1));
    rotateAngledScint5->rotateX(M_PI);
@@ -251,35 +222,35 @@ G4int DetectionSystemSceptar::PlaceDetector(G4LogicalVolume* expHallLog, G4int d
                                   -fAngledScintRadialDistance * sin(2.0 * fScintAngle1),
                                   -fAngledScintMoveBack);
 
-   G4RotationMatrix* rotateAngledScint6 = new G4RotationMatrix;
+   auto* rotateAngledScint6 = new G4RotationMatrix;
    rotateAngledScint6->rotateX(-1.0 * (fScintAngle4 + M_PI / 2.0));
    rotateAngledScint6->rotateX(M_PI / 2.0);
    rotateAngledScint6->rotateZ(M_PI / 2.0);
    G4ThreeVector moveAngledScint6;
    moveAngledScint6 = -1.0 * moveAngledScint1;
 
-   G4RotationMatrix* rotateAngledScint7 = new G4RotationMatrix;
+   auto* rotateAngledScint7 = new G4RotationMatrix;
    rotateAngledScint7->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint7->rotateZ(-1.0 * (2.0 * fScintAngle1));
    rotateAngledScint7->rotateZ(M_PI / 2.0);
    G4ThreeVector moveAngledScint7;
    moveAngledScint7 = -1.0 * moveAngledScint2;
 
-   G4RotationMatrix* rotateAngledScint8 = new G4RotationMatrix;
+   auto* rotateAngledScint8 = new G4RotationMatrix;
    rotateAngledScint8->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint8->rotateZ(-1.0 * (M_PI - fScintAngle1));
    rotateAngledScint8->rotateZ(M_PI / 2.0);
    G4ThreeVector moveAngledScint8;
    moveAngledScint8 = -1.0 * moveAngledScint3;
 
-   G4RotationMatrix* rotateAngledScint9 = new G4RotationMatrix;
+   auto* rotateAngledScint9 = new G4RotationMatrix;
    rotateAngledScint9->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint9->rotateZ(-1.0 * (fScintAngle1 - M_PI));
    rotateAngledScint9->rotateZ(M_PI / 2.0);
    G4ThreeVector moveAngledScint9;
    moveAngledScint9 = -1.0 * moveAngledScint4;
 
-   G4RotationMatrix* rotateAngledScint10 = new G4RotationMatrix;
+   auto* rotateAngledScint10 = new G4RotationMatrix;
    rotateAngledScint10->rotateX(-1.0 * (fScintAngle4));
    rotateAngledScint10->rotateZ(-1.0 * (-2.0 * fScintAngle1));
    rotateAngledScint10->rotateZ(M_PI / 2.0);
@@ -406,21 +377,21 @@ G4int DetectionSystemSceptar::ConstructScintillator()
 {
    G4Material* materialMylar = G4Material::GetMaterial("Mylar");
    if(materialMylar == nullptr) {
-      G4cout << " ----> Material " << "Mylar" << " not found, cannot build the scintillator! " << G4endl;
+      G4cout << " ----> Material \"Mylar\" not found, cannot build the scintillator! " << G4endl;
       return 0;
    }
    G4Material* materialBc404 = G4Material::GetMaterial("BC404");
    if(materialBc404 == nullptr) {
-      G4cout << " ----> Material " << "BC404" << " not found, cannot build the scintillator! " << G4endl;
+      G4cout << " ----> Material \"BC404\" not found, cannot build the scintillator! " << G4endl;
       return 0;
    }
 
    G4ThreeVector moveNew;
 
    // Set visualization attributes
-   G4VisAttributes* scintillatorVisAtt = new G4VisAttributes(G4Colour(0.0, 0.3, 0.7));
+   auto* scintillatorVisAtt = new G4VisAttributes(G4Colour(0.0, 0.3, 0.7));
    scintillatorVisAtt->SetVisibility(true);
-   G4VisAttributes* mylarVisAtt = new G4VisAttributes(G4Colour(0.6, 0.6, 0.6));
+   auto* mylarVisAtt = new G4VisAttributes(G4Colour(0.6, 0.6, 0.6));
    mylarVisAtt->SetVisibility(true);
 
    //G4double extra = 2.0*fMylarThickness;
@@ -438,18 +409,18 @@ G4int DetectionSystemSceptar::ConstructScintillator()
 
    G4SubtractionSolid* squareMylar = SquareMylarWithCut();
 
-   fSquareMylarLog = new G4LogicalVolume(squareMylar, materialMylar, "squareScintillatorLog", 0, 0, 0);
+   fSquareMylarLog = new G4LogicalVolume(squareMylar, materialMylar, "squareScintillatorLog", nullptr, nullptr, nullptr);
    fSquareMylarLog->SetVisAttributes(mylarVisAtt);
 
    //******* Making the square scint and putting it in the Mylar
 
    G4Trd* squareScintillator = SquareScintillator();
 
-   fSquareScintillatorLog = new G4LogicalVolume(squareScintillator, materialBc404, "sceptarSquareScintillatorLog", 0, 0, 0);
+   fSquareScintillatorLog = new G4LogicalVolume(squareScintillator, materialBc404, "sceptarSquareScintillatorLog", nullptr, nullptr, nullptr);
    fSquareScintillatorLog->SetVisAttributes(scintillatorVisAtt);
 
-   G4RotationMatrix* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssemblySquare->AddPlacedVolume(fSquareMylarLog, moveNull, rotateNull);
    fAssemblySquareSD->AddPlacedVolume(fSquareScintillatorLog, moveNull, rotateNull);
@@ -457,14 +428,14 @@ G4int DetectionSystemSceptar::ConstructScintillator()
 
    G4SubtractionSolid* angledMylar = AngledMylarWithCut();
 
-   fAngledMylarLog = new G4LogicalVolume(angledMylar, materialMylar, "angledMylarLog", 0, 0, 0);
+   fAngledMylarLog = new G4LogicalVolume(angledMylar, materialMylar, "angledMylarLog", nullptr, nullptr, nullptr);
    fAngledMylarLog->SetVisAttributes(mylarVisAtt);
 
    //******* Making the angled scint and putting it in the Mylar
 
    G4SubtractionSolid* angledScintillator = AngledScintillator();
 
-   fAngledScintillatorLog = new G4LogicalVolume(angledScintillator, materialBc404, "sceptarAngledScintillatorLog", 0, 0, 0);
+   fAngledScintillatorLog = new G4LogicalVolume(angledScintillator, materialBc404, "sceptarAngledScintillatorLog", nullptr, nullptr, nullptr);
    fAngledScintillatorLog->SetVisAttributes(scintillatorVisAtt);
 
    fAssemblyAngled->AddPlacedVolume(fAngledMylarLog, moveNull, rotateNull);
@@ -482,20 +453,20 @@ G4int DetectionSystemSceptar::ConstructDelrinShell()
 {
    G4Material* materialDelrin = G4Material::GetMaterial("Delrin");
    if(materialDelrin == nullptr) {
-      G4cout << " ----> Material " << "Delrin" << " not found, cannot build the delrin shell! " << G4endl;
+      G4cout << " ----> Material Delrin not found, cannot build the delrin shell! " << G4endl;
       return 0;
    }
 
-   G4VisAttributes* DelrinVisAtt = new G4VisAttributes(G4Colour(0.1, 0.1, 0.1));
+   auto* DelrinVisAtt = new G4VisAttributes(G4Colour(0.1, 0.1, 0.1));
    DelrinVisAtt->SetVisibility(true);
 
    G4SubtractionSolid* shell = DelrinShell();
 
-   fDelrinShellLog = new G4LogicalVolume(shell, materialDelrin, "DelrinShellLog", 0, 0, 0);
+   fDelrinShellLog = new G4LogicalVolume(shell, materialDelrin, "DelrinShellLog", nullptr, nullptr, nullptr);
    fDelrinShellLog->SetVisAttributes(DelrinVisAtt);
 
-   G4RotationMatrix* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssembly->AddPlacedVolume(fDelrinShellLog, moveNull, rotateNull);
 
@@ -512,20 +483,20 @@ G4int DetectionSystemSceptar::Construct2ndDelrinShell()
 {
    G4Material* materialDelrin = G4Material::GetMaterial("Delrin");
    if(materialDelrin == nullptr) {
-      G4cout << " ----> Material " << "Delrin" << " not found, cannot build the 2nd delrin shell! " << G4endl;
+      G4cout << " ----> Material Delrin not found, cannot build the 2nd delrin shell! " << G4endl;
       return 0;
    }
 
-   G4VisAttributes* Delrin2VisAtt = new G4VisAttributes(G4Colour(1, 1, 1));
+   auto* Delrin2VisAtt = new G4VisAttributes(G4Colour(1, 1, 1));
    Delrin2VisAtt->SetVisibility(true);
 
    G4SubtractionSolid* shell2 = DelrinShell2();
 
-   fDelrinShell2Log = new G4LogicalVolume(shell2, materialDelrin, "DelrinShell2Log", 0, 0, 0);
+   fDelrinShell2Log = new G4LogicalVolume(shell2, materialDelrin, "DelrinShell2Log", nullptr, nullptr, nullptr);
    fDelrinShell2Log->SetVisAttributes(Delrin2VisAtt);
 
-   G4RotationMatrix* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssembly->AddPlacedVolume(fDelrinShell2Log, moveNull, rotateNull);
 
@@ -543,20 +514,20 @@ G4int DetectionSystemSceptar::ConstructHevimetShell()
 {
    G4Material* materialHevimet = G4Material::GetMaterial("Hevimet");
    if(materialHevimet == nullptr) {
-      G4cout << " ----> Material " << "Hevimet" << " not found, cannot build the hevimet shell! " << G4endl;
+      G4cout << " ----> Material Hevimet not found, cannot build the hevimet shell! " << G4endl;
       return 0;
    }
 
-   G4VisAttributes* HevimetVisAtt = new G4VisAttributes(G4Colour(0.3, 0.3, 0.3));
+   auto* HevimetVisAtt = new G4VisAttributes(G4Colour(0.3, 0.3, 0.3));
    HevimetVisAtt->SetVisibility(true);
 
    G4SubtractionSolid* shell3 = HevimetShell();
 
-   fHevimetShellLog = new G4LogicalVolume(shell3, materialHevimet, "HevimetShellLog", 0, 0, 0);
+   fHevimetShellLog = new G4LogicalVolume(shell3, materialHevimet, "HevimetShellLog", nullptr, nullptr, nullptr);
    fHevimetShellLog->SetVisAttributes(HevimetVisAtt);
 
-   G4RotationMatrix* rotateNull = new G4RotationMatrix;
-   G4ThreeVector     moveNull(0.0, 0.0, 0.0);
+   auto*         rotateNull = new G4RotationMatrix;
+   G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
    fAssembly->AddPlacedVolume(fHevimetShellLog, moveNull, rotateNull);
 
@@ -567,7 +538,7 @@ G4int DetectionSystemSceptar::ConstructHevimetShell()
 ///////////////////////////////////////////////////////////////////////
 // Methods used to build shapes
 ///////////////////////////////////////////////////////////////////////
-G4Trd* DetectionSystemSceptar::SquareMylar()
+G4Trd* DetectionSystemSceptar::SquareMylar() const
 {
    G4double extra = 2.0 * fMylarThickness;
 
@@ -576,12 +547,10 @@ G4Trd* DetectionSystemSceptar::SquareMylar()
    G4double halfLengthY        = (fSquareScintillatorWidth + extra) / 2.0;
    G4double halfLengthZ        = (fSquareScintillatorThickness + extra) / 2.0;
 
-   G4Trd* squareMylar = new G4Trd("squareMylar", halfLengthLongerX, halfLengthShorterX, halfLengthY, halfLengthY, halfLengthZ);
-
-   return squareMylar;
+   return new G4Trd("squareMylar", halfLengthLongerX, halfLengthShorterX, halfLengthY, halfLengthY, halfLengthZ);
 }   //end ::squareMylar
 
-G4SubtractionSolid* DetectionSystemSceptar::SquareMylarWithCut()
+G4SubtractionSolid* DetectionSystemSceptar::SquareMylarWithCut() const
 {
    G4double extra = 2.0 * fMylarThickness;
 
@@ -590,19 +559,17 @@ G4SubtractionSolid* DetectionSystemSceptar::SquareMylarWithCut()
    G4double halfLengthY        = (fSquareScintillatorWidth + extra) / 2.0;
    G4double halfLengthZ        = (fSquareScintillatorThickness + extra) / 2.0;
 
-   G4Trd* squareMylar = new G4Trd("squareMylar", halfLengthLongerX, halfLengthShorterX, halfLengthY, halfLengthY, halfLengthZ);
+   auto* squareMylar = new G4Trd("squareMylar", halfLengthLongerX, halfLengthShorterX, halfLengthY, halfLengthY, halfLengthZ);
 
    G4Trd* scintCut = SquareScintillator();
 
-   G4RotationMatrix* rotateCut = new G4RotationMatrix;
-   G4ThreeVector     moveCut(0, 0, 0);
+   auto*         rotateCut = new G4RotationMatrix;
+   G4ThreeVector moveCut(0, 0, 0);
 
-   G4SubtractionSolid* squareMylarWithCut = new G4SubtractionSolid("squareMylarWithCut", squareMylar, scintCut, rotateCut, moveCut);
-
-   return squareMylarWithCut;
+   return new G4SubtractionSolid("squareMylarWithCut", squareMylar, scintCut, rotateCut, moveCut);
 }   //end ::squareMylar
 
-G4SubtractionSolid* DetectionSystemSceptar::AngledMylar()
+G4SubtractionSolid* DetectionSystemSceptar::AngledMylar() const
 {
    G4double extra = 2.0 * fMylarThickness;
 
@@ -611,34 +578,31 @@ G4SubtractionSolid* DetectionSystemSceptar::AngledMylar()
    G4double halfLengthZ    = (fAngledScintillatorLength + extra) / 2.0;
    G4double halfLengthY    = (fAngledScintillatorThickness + extra) / 2.0;
 
-   G4Trd* mylar = new G4Trd("mylar", halfLengthNegX, halfLengthPosX, halfLengthY, halfLengthY, halfLengthZ);
+   auto* mylar = new G4Trd("mylar", halfLengthNegX, halfLengthPosX, halfLengthY, halfLengthY, halfLengthZ);
 
    G4double halfThickness = (fAngledScintillatorThickness + extra) / (2.0 * cos(fScintAngle3));
    G4double halfLength    = fAngledScintillatorLength + extra;
 
-   G4Box* box = new G4Box("box", halfThickness, halfThickness, halfLength);
+   auto* box = new G4Box("box", halfThickness, halfThickness, halfLength);
 
-   G4RotationMatrix* rotateBox1 = new G4RotationMatrix;
+   auto* rotateBox1 = new G4RotationMatrix;
    rotateBox1->rotateY(fScintAngle2);
    rotateBox1->rotateZ(-fScintAngle3);
 
    G4ThreeVector moveBox1((fAngledScintillatorShortWidth + extra + tan(fScintAngle2) * (fAngledScintillatorLength + extra) - tan(fScintAngle3) * (fAngledScintillatorThickness + extra) / cos(fScintAngle2)) / 2.0 + cos(fScintAngle3) * halfThickness / cos(fScintAngle2), halfThickness * sin(fScintAngle3), 0);
 
-   G4SubtractionSolid* angledMylar1 = new G4SubtractionSolid("angledMylar1", mylar, box, rotateBox1, moveBox1);
+   auto* angledMylar1 = new G4SubtractionSolid("angledMylar1", mylar, box, rotateBox1, moveBox1);
 
-   G4RotationMatrix* rotateBox2 = new G4RotationMatrix;
+   auto* rotateBox2 = new G4RotationMatrix;
    rotateBox2->rotateY(-fScintAngle2);
    rotateBox2->rotateZ(fScintAngle3);
 
    G4ThreeVector moveBox2(-(fAngledScintillatorShortWidth + extra + tan(fScintAngle2) * (fAngledScintillatorLength + extra) - tan(fScintAngle3) * (fAngledScintillatorThickness + extra) / cos(fScintAngle2)) / 2.0 - cos(fScintAngle3) * halfThickness / cos(fScintAngle2), halfThickness * sin(fScintAngle3), 0);
 
-   G4SubtractionSolid* angledMylar = new G4SubtractionSolid("angledMylar", angledMylar1, box, rotateBox2, moveBox2);
-
-   return angledMylar;
-
+   return new G4SubtractionSolid("angledMylar", angledMylar1, box, rotateBox2, moveBox2);
 }   //end ::angledMylar
 
-G4SubtractionSolid* DetectionSystemSceptar::AngledMylarWithCut()
+G4SubtractionSolid* DetectionSystemSceptar::AngledMylarWithCut() const
 {
    G4double extra = 2.0 * fMylarThickness;
 
@@ -647,130 +611,116 @@ G4SubtractionSolid* DetectionSystemSceptar::AngledMylarWithCut()
    G4double halfLengthZ    = (fAngledScintillatorLength + extra) / 2.0;
    G4double halfLengthY    = (fAngledScintillatorThickness + extra) / 2.0;
 
-   G4Trd* mylar = new G4Trd("mylar", halfLengthNegX, halfLengthPosX, halfLengthY, halfLengthY, halfLengthZ);
+   auto* mylar = new G4Trd("mylar", halfLengthNegX, halfLengthPosX, halfLengthY, halfLengthY, halfLengthZ);
 
    G4double halfThickness = (fAngledScintillatorThickness + extra) / (2.0 * cos(fScintAngle3));
    G4double halfLength    = fAngledScintillatorLength + extra;
 
-   G4Box* box = new G4Box("box", halfThickness, halfThickness, halfLength);
+   auto* box = new G4Box("box", halfThickness, halfThickness, halfLength);
 
-   G4RotationMatrix* rotateBox1 = new G4RotationMatrix;
+   auto* rotateBox1 = new G4RotationMatrix;
    rotateBox1->rotateY(fScintAngle2);
    rotateBox1->rotateZ(-fScintAngle3);
 
    G4ThreeVector moveBox1((fAngledScintillatorShortWidth + extra + tan(fScintAngle2) * (fAngledScintillatorLength + extra) - tan(fScintAngle3) * (fAngledScintillatorThickness + extra) / cos(fScintAngle2)) / 2.0 + cos(fScintAngle3) * halfThickness / cos(fScintAngle2), halfThickness * sin(fScintAngle3), 0);
 
-   G4SubtractionSolid* angledMylar1 = new G4SubtractionSolid("angledMylar1", mylar, box, rotateBox1, moveBox1);
+   auto* angledMylar1 = new G4SubtractionSolid("angledMylar1", mylar, box, rotateBox1, moveBox1);
 
-   G4RotationMatrix* rotateBox2 = new G4RotationMatrix;
+   auto* rotateBox2 = new G4RotationMatrix;
    rotateBox2->rotateY(-fScintAngle2);
    rotateBox2->rotateZ(fScintAngle3);
 
    G4ThreeVector moveBox2(-(fAngledScintillatorShortWidth + extra + tan(fScintAngle2) * (fAngledScintillatorLength + extra) - tan(fScintAngle3) * (fAngledScintillatorThickness + extra) / cos(fScintAngle2)) / 2.0 - cos(fScintAngle3) * halfThickness / cos(fScintAngle2), halfThickness * sin(fScintAngle3), 0);
 
-   G4SubtractionSolid* angledMylar = new G4SubtractionSolid("angledMylar", angledMylar1, box, rotateBox2, moveBox2);
+   auto* angledMylar = new G4SubtractionSolid("angledMylar", angledMylar1, box, rotateBox2, moveBox2);
 
    G4SubtractionSolid* scintCut = AngledScintillator();
 
-   G4RotationMatrix* rotateCut = new G4RotationMatrix;
-   G4ThreeVector     moveCut(0, 0, 0);
+   auto*         rotateCut = new G4RotationMatrix;
+   G4ThreeVector moveCut(0, 0, 0);
 
-   G4SubtractionSolid* angledMylarWithCut = new G4SubtractionSolid("angledMylarWithCut", angledMylar, scintCut, rotateCut, moveCut);
-
-   return angledMylarWithCut;
-
+   return new G4SubtractionSolid("angledMylarWithCut", angledMylar, scintCut, rotateCut, moveCut);
 }   //end ::angledMylar
 
-G4Trd* DetectionSystemSceptar::SquareScintillator()
+G4Trd* DetectionSystemSceptar::SquareScintillator() const
 {
    G4double halfLengthLongerX  = fSquareScintillatorLength / 2.0;
    G4double halfLengthShorterX = halfLengthLongerX - tan(fScintAngle1) * fSquareScintillatorThickness;
    G4double halfLengthY        = fSquareScintillatorWidth / 2.0;
    G4double halfLengthZ        = fSquareScintillatorThickness / 2.0;
 
-   G4Trd* squareScintillator = new G4Trd("squareScintillator", halfLengthLongerX, halfLengthShorterX, halfLengthY, halfLengthY, halfLengthZ);
-
-   return squareScintillator;
+   return new G4Trd("squareScintillator", halfLengthLongerX, halfLengthShorterX, halfLengthY, halfLengthY, halfLengthZ);
 }   //end ::squareScintillator
 
-G4SubtractionSolid* DetectionSystemSceptar::AngledScintillator()
+G4SubtractionSolid* DetectionSystemSceptar::AngledScintillator() const
 {
    G4double halfLengthNegX = fAngledScintillatorLongWidth / 2.0;
    G4double halfLengthPosX = fAngledScintillatorShortWidth / 2.0;
    G4double halfLengthZ    = fAngledScintillatorLength / 2.0;
    G4double halfLengthY    = fAngledScintillatorThickness / 2.0;
 
-   G4Trd* scint = new G4Trd("scint", halfLengthNegX, halfLengthPosX, halfLengthY, halfLengthY, halfLengthZ);
+   auto* scint = new G4Trd("scint", halfLengthNegX, halfLengthPosX, halfLengthY, halfLengthY, halfLengthZ);
 
    G4double halfThickness = fAngledScintillatorThickness / (2.0 * cos(fScintAngle3));
    G4double halfLength    = fAngledScintillatorLength;
 
-   G4Box* box = new G4Box("box", halfThickness, halfThickness, halfLength);
+   auto* box = new G4Box("box", halfThickness, halfThickness, halfLength);
 
-   G4RotationMatrix* rotateBox1 = new G4RotationMatrix;
+   auto* rotateBox1 = new G4RotationMatrix;
    rotateBox1->rotateY(fScintAngle2);
    rotateBox1->rotateZ(-fScintAngle3);
 
    G4ThreeVector moveBox1((fAngledScintillatorShortWidth + tan(fScintAngle2) * fAngledScintillatorLength - tan(fScintAngle3) * fAngledScintillatorThickness / cos(fScintAngle2)) / 2.0 + cos(fScintAngle3) * halfThickness / cos(fScintAngle2), halfThickness * sin(fScintAngle3), 0);
 
-   G4SubtractionSolid* angledScint1 = new G4SubtractionSolid("angledScint1", scint, box, rotateBox1, moveBox1);
+   auto* angledScint1 = new G4SubtractionSolid("angledScint1", scint, box, rotateBox1, moveBox1);
 
-   G4RotationMatrix* rotateBox2 = new G4RotationMatrix;
+   auto* rotateBox2 = new G4RotationMatrix;
    rotateBox2->rotateY(-fScintAngle2);
    rotateBox2->rotateZ(fScintAngle3);
 
    G4ThreeVector moveBox2(-(fAngledScintillatorShortWidth + tan(fScintAngle2) * fAngledScintillatorLength - tan(fScintAngle3) * fAngledScintillatorThickness / cos(fScintAngle2)) / 2.0 - cos(fScintAngle3) * halfThickness / cos(fScintAngle2), halfThickness * sin(fScintAngle3), 0);
 
-   G4SubtractionSolid* angledScint = new G4SubtractionSolid("angledScint", angledScint1, box, rotateBox2, moveBox2);
-
-   return angledScint;
-
+   return new G4SubtractionSolid("angledScint", angledScint1, box, rotateBox2, moveBox2);
 }   //end ::angledScintillator
 
-G4SubtractionSolid* DetectionSystemSceptar::DelrinShell()
+G4SubtractionSolid* DetectionSystemSceptar::DelrinShell() const
 {
-   G4Sphere* sphere = new G4Sphere("sphere", fDelrinInnerRadius, fDelrinOuterRadius, 0, 2.0 * M_PI, 0, M_PI);
+   auto* sphere = new G4Sphere("sphere", fDelrinInnerRadius, fDelrinOuterRadius, 0, 2.0 * M_PI, 0, M_PI);
 
-   G4Tubs* chopTub = new G4Tubs("chopTub", 0, fDelrinHoleRadius, fDelrinOuterRadius + 1.0, 0, 2.0 * M_PI);
+   auto* chopTub = new G4Tubs("chopTub", 0, fDelrinHoleRadius, fDelrinOuterRadius + 1.0, 0, 2.0 * M_PI);
 
-   G4RotationMatrix* rotateChopTub = new G4RotationMatrix;
+   auto* rotateChopTub = new G4RotationMatrix;
    rotateChopTub->rotateX(-M_PI / 2.0);
 
    G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
-   G4SubtractionSolid* delrinShell = new G4SubtractionSolid("DelrinShell", sphere, chopTub, rotateChopTub, moveNull);
-
-   return delrinShell;
+   return new G4SubtractionSolid("DelrinShell", sphere, chopTub, rotateChopTub, moveNull);
 }   //end ::DelrinShell
 
-G4SubtractionSolid* DetectionSystemSceptar::DelrinShell2()
+G4SubtractionSolid* DetectionSystemSceptar::DelrinShell2() const
 {
-   G4Sphere* sphere = new G4Sphere("sphere", fDelrin2InnerRadius, fDelrin2OuterRadius, 0, 2.0 * M_PI, 0, M_PI);
+   auto* sphere = new G4Sphere("sphere", fDelrin2InnerRadius, fDelrin2OuterRadius, 0, 2.0 * M_PI, 0, M_PI);
 
-   G4Tubs* chopTub = new G4Tubs("chopTub", 0, fDelrinHoleRadius, fDelrin2OuterRadius + 1.0, 0, 2.0 * M_PI);
+   auto* chopTub = new G4Tubs("chopTub", 0, fDelrinHoleRadius, fDelrin2OuterRadius + 1.0, 0, 2.0 * M_PI);
 
-   G4RotationMatrix* rotateChopTub = new G4RotationMatrix;
+   auto* rotateChopTub = new G4RotationMatrix;
    rotateChopTub->rotateX(-M_PI / 2.0);
 
    G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
-   G4SubtractionSolid* delrinShell2 = new G4SubtractionSolid("DelrinShell2", sphere, chopTub, rotateChopTub, moveNull);
-
-   return delrinShell2;
+   return new G4SubtractionSolid("DelrinShell2", sphere, chopTub, rotateChopTub, moveNull);
 }   //end ::DelrinShell2
 
-G4SubtractionSolid* DetectionSystemSceptar::HevimetShell()
+G4SubtractionSolid* DetectionSystemSceptar::HevimetShell() const
 {
-   G4Sphere* sphere = new G4Sphere("sphere", fHevimetInnerRadius, fHevimetOuterRadius, 0, 2.0 * M_PI, 0, M_PI);
+   auto* sphere = new G4Sphere("sphere", fHevimetInnerRadius, fHevimetOuterRadius, 0, 2.0 * M_PI, 0, M_PI);
 
-   G4Tubs* chopTub = new G4Tubs("chopTub", 0, fDelrinHoleRadius, fHevimetOuterRadius + 1.0, 0, 2.0 * M_PI);
+   auto* chopTub = new G4Tubs("chopTub", 0, fDelrinHoleRadius, fHevimetOuterRadius + 1.0, 0, 2.0 * M_PI);
 
-   G4RotationMatrix* rotateChopTub = new G4RotationMatrix;
+   auto* rotateChopTub = new G4RotationMatrix;
    rotateChopTub->rotateX(-M_PI / 2.0);
 
    G4ThreeVector moveNull(0.0, 0.0, 0.0);
 
-   G4SubtractionSolid* hevimetShell = new G4SubtractionSolid("HevimetShell", sphere, chopTub, rotateChopTub, moveNull);
-
-   return hevimetShell;
+   return new G4SubtractionSolid("HevimetShell", sphere, chopTub, rotateChopTub, moveNull);
 }   //end ::DelrinShell2

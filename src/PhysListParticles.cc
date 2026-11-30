@@ -66,14 +66,8 @@ PhysListParticles::PhysListParticles(const G4String& name)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysListParticles::~PhysListParticles()
-{}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
 void PhysListParticles::ConstructParticle()
 {
-
    // pseudo-particles
    G4Geantino::GeantinoDefinition();
    G4ChargedGeantino::ChargedGeantinoDefinition();
@@ -96,20 +90,16 @@ void PhysListParticles::ConstructParticle()
    G4AntiNeutrinoMu::AntiNeutrinoMuDefinition();
 
    // mesons
-   G4MesonConstructor mConstructor;
-   mConstructor.ConstructParticle();
+   G4MesonConstructor::ConstructParticle();
 
    // barions
-   G4BaryonConstructor bConstructor;
-   bConstructor.ConstructParticle();
+   G4BaryonConstructor::ConstructParticle();
 
    // ions
-   G4IonConstructor iConstructor;
-   iConstructor.ConstructParticle();
+   G4IonConstructor::ConstructParticle();
 
    //  Construct  resonaces and quarks
-   G4ShortLivedConstructor pShortLivedConstructor;
-   pShortLivedConstructor.ConstructParticle();
+   G4ShortLivedConstructor::ConstructParticle();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

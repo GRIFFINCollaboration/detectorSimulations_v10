@@ -41,16 +41,15 @@
 
 class PhysListParticles : public G4VPhysicsConstructor {
 public:
-   PhysListParticles(const G4String& name = "particles");
-   virtual ~PhysListParticles();
+   explicit PhysListParticles(const G4String& name = "particles");
+   ~PhysListParticles() = default;
 
-public:
    // This method will be invoked in the Construct() method.
    // each particle type will be instantiated
-   virtual void ConstructParticle();
+   void ConstructParticle() override;
 
    // This method is dummy.
-   virtual void ConstructProcess() {};
+   void ConstructProcess() override {}
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

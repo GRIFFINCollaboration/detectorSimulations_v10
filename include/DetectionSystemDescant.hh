@@ -39,75 +39,74 @@
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 #include "G4SubtractionSolid.hh"
+#include "G4Colour.hh"
 
 class G4AssemblyVolume;
 
 class DetectionSystemDescant {
 public:
-   DetectionSystemDescant(G4bool leadShield);
+   explicit DetectionSystemDescant(G4bool leadShield);
    ~DetectionSystemDescant();
 
    G4int Build();
    G4int PlaceDetector(G4LogicalVolume* expHallLog, G4int detectorNumber);
    G4int PlaceDetectorAuxPorts(G4LogicalVolume* expHallLog, G4int detectorNumber, G4double radialpos);
 
-   G4int PlaceDetector(G4LogicalVolume* expHallLog, G4String color, G4ThreeVector pos, G4ThreeVector rot);
+   G4int PlaceDetector(G4LogicalVolume* expHallLog, const G4String& color, G4ThreeVector pos, const G4ThreeVector& rot);
 
 private:
    // Logical volumes
-   G4LogicalVolume* fBlueVolumeLog;
-   G4LogicalVolume* fGreenVolumeLog;
-   G4LogicalVolume* fRedVolumeLog;
-   G4LogicalVolume* fWhiteVolumeLog;
-   G4LogicalVolume* fYellowVolumeLog;
+   G4LogicalVolume* fBlueVolumeLog{nullptr};
+   G4LogicalVolume* fGreenVolumeLog{nullptr};
+   G4LogicalVolume* fRedVolumeLog{nullptr};
+   G4LogicalVolume* fWhiteVolumeLog{nullptr};
+   G4LogicalVolume* fYellowVolumeLog{nullptr};
 
-   G4LogicalVolume* fBlueScintillatorVolumeLog;
-   G4LogicalVolume* fGreenScintillatorVolumeLog;
-   G4LogicalVolume* fRedScintillatorVolumeLog;
-   G4LogicalVolume* fWhiteScintillatorVolumeLog;
-   G4LogicalVolume* fYellowScintillatorVolumeLog;
+   G4LogicalVolume* fBlueScintillatorVolumeLog{nullptr};
+   G4LogicalVolume* fGreenScintillatorVolumeLog{nullptr};
+   G4LogicalVolume* fRedScintillatorVolumeLog{nullptr};
+   G4LogicalVolume* fWhiteScintillatorVolumeLog{nullptr};
+   G4LogicalVolume* fYellowScintillatorVolumeLog{nullptr};
 
-   G4LogicalVolume* fBlueLeadVolumeLog;
-   G4LogicalVolume* fGreenLeadVolumeLog;
-   G4LogicalVolume* fRedLeadVolumeLog;
-   G4LogicalVolume* fWhiteLeadVolumeLog;
-   G4LogicalVolume* fYellowLeadVolumeLog;
+   G4LogicalVolume* fBlueLeadVolumeLog{nullptr};
+   G4LogicalVolume* fGreenLeadVolumeLog{nullptr};
+   G4LogicalVolume* fRedLeadVolumeLog{nullptr};
+   G4LogicalVolume* fWhiteLeadVolumeLog{nullptr};
+   G4LogicalVolume* fYellowLeadVolumeLog{nullptr};
 
-   G4LogicalVolume* fQuartzWindow5inchLog;
-   G4LogicalVolume* fQuartzWindow3inchLog;
+   G4LogicalVolume* fQuartzWindow5inchLog{nullptr};
+   G4LogicalVolume* fQuartzWindow3inchLog{nullptr};
 
    // Assembly volumes
-   G4AssemblyVolume* fAssemblyBlue;               // Contains all non-sensitive materials
-   G4AssemblyVolume* fAssemblyBlueScintillator;   // Contains all only sensitive materials, eg. the scintillation material
-   G4AssemblyVolume* fAssemblyGreen;
-   G4AssemblyVolume* fAssemblyGreenScintillator;
-   G4AssemblyVolume* fAssemblyRed;
-   G4AssemblyVolume* fAssemblyRedScintillator;
-   G4AssemblyVolume* fAssemblyWhite;
-   G4AssemblyVolume* fAssemblyWhiteScintillator;
-   G4AssemblyVolume* fAssemblyYellow;
-   G4AssemblyVolume* fAssemblyYellowScintillator;
+   G4AssemblyVolume* fAssemblyBlue{nullptr};               // Contains all non-sensitive materials
+   G4AssemblyVolume* fAssemblyBlueScintillator{nullptr};   // Contains all only sensitive materials, eg. the scintillation material
+   G4AssemblyVolume* fAssemblyGreen{nullptr};
+   G4AssemblyVolume* fAssemblyGreenScintillator{nullptr};
+   G4AssemblyVolume* fAssemblyRed{nullptr};
+   G4AssemblyVolume* fAssemblyRedScintillator{nullptr};
+   G4AssemblyVolume* fAssemblyWhite{nullptr};
+   G4AssemblyVolume* fAssemblyWhiteScintillator{nullptr};
+   G4AssemblyVolume* fAssemblyYellow{nullptr};
+   G4AssemblyVolume* fAssemblyYellowScintillator{nullptr};
 
    G4double fCanLength;
    G4double fCanThickness;
-   G4double fCanThicknessFront;
-   G4double fCanInnerRadius;
-   G4double fLeadShieldThickness;
-   G4double fRadialDistance;
    G4String fCanMaterial;
    G4String fLiquidMaterial;
    G4String fLeadMaterial;
+   G4double fLeadShieldThickness;
+   G4double fCanBackThickness;
+   G4double fCanThicknessFront;
+   G4double fCanInnerRadius;
    G4bool   fIncludeLead;
 
-   G4double fCanBackThickness;
-
    // for making PMT cuts
-   G4double fStartPhi;
-   G4double fEndPhi;
    G4double fInnerRadiusWindow;
    G4double fOuterRadiusWindow5inch;
    G4double fOuterRadiusWindow3inch;
    G4double fHalfLengthZWindowCut;
+   G4double fStartPhi;
+   G4double fEndPhi;
    G4double fWhitePMTOffsetY;
    G4double fBluePMTOffsetX;
    G4double fRedPMTOffsetX;
@@ -116,37 +115,41 @@ private:
    G4String fQuartzMaterial;
    G4double fOpticalWindowHalfThickness;
 
+   G4double fRadialDistance;
+
+   G4bool fSurfCheck;
+
    // Saint Gobain data files, 6 points around the front face of the can, and 6 on the back
    // from Dan Brennan
-   G4double fBlueDetector[12][3];
-   G4double fGreenDetector[12][3];
-   G4double fRedDetector[12][3];
-   G4double fWhiteDetector[12][3];
-   G4double fYellowDetector[12][3];
+   std::array<std::array<G4double, 3>, 12> fBlueDetector;
+   std::array<std::array<G4double, 3>, 12> fGreenDetector;
+   std::array<std::array<G4double, 3>, 12> fRedDetector;
+   std::array<std::array<G4double, 3>, 12> fWhiteDetector;
+   std::array<std::array<G4double, 3>, 12> fYellowDetector;
 
    G4double fTrimGreenY;
    G4double fTrimYellowY;
    G4double fTrimBlueX;
 
    // These are the angles of the cuts for each of the 6 sides of the detectors
-   G4double fBluePhi[6];
-   G4double fGreenPhi[6];
-   G4double fRedPhi[6];
-   G4double fWhitePhi[6];
-   G4double fYellowPhi[6];
+   std::array<G4double, 6> fBluePhi;
+   std::array<G4double, 6> fGreenPhi;
+   std::array<G4double, 6> fRedPhi;
+   std::array<G4double, 6> fWhitePhi;
+   std::array<G4double, 6> fYellowPhi;
 
    // The Euler angles from James' MSc thesis which gives us the detector positions
    // Some of the angles for the green and yellow detectors are wrong in James' thesis,
    // note the +180 on a few angles.
-   G4double fBlueAlphaBetaGamma[15][3];
-   G4double fGreenAlphaBetaGamma[10][3];
-   G4double fRedAlphaBetaGamma[15][3];
-   G4double fWhiteAlphaBetaGamma[20][3];
-   G4double fYellowAlphaBetaGamma[10][3];
+   std::array<std::array<G4double, 3>, 15> fBlueAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 10> fGreenAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 15> fRedAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 20> fWhiteAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 10> fYellowAlphaBetaGamma;
 
    // for LaBr3 detector locations
-   G4double fDetectorAngles[8][5];
-   G4double fSetRadialPos;
+   std::array<std::array<G4double, 5>, 8> fDetectorAngles;
+   G4double                               fSetRadialPos;
 
    // The colours of the detectors
    G4Colour fBlueColour;
@@ -159,19 +162,17 @@ private:
    G4Colour fMagentaColour;   // optical window colour
    G4Colour fBlackColour;
 
-   G4bool fSurfCheck;
-
    G4int BuildCanVolume();
    G4int BuildDetectorVolume();
 
-   G4SubtractionSolid* CanVolume(G4bool insideVol, G4double volumeLength, G4double detector[12][3], G4double detectorPhi[6]);
-   G4SubtractionSolid* CutVolumeOnFourPoints(G4int idx, G4bool insideVol, G4double volumeLength, G4double detectorPhi[6], G4SubtractionSolid* volume, G4ThreeVector frontP1, G4ThreeVector frontP2);
+   G4SubtractionSolid* CanVolume(G4bool insideVol, G4double volumeLength, std::array<std::array<G4double, 3>, 12> detector, std::array<G4double, 6> detectorPhi);
+   G4SubtractionSolid* CutVolumeOnFourPoints(G4int idx, G4bool insideVol, G4double volumeLength, std::array<G4double, 6> detectorPhi, G4SubtractionSolid* volume, const G4ThreeVector& frontP1, const G4ThreeVector& frontP2);
 
    G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi);
 
-   G4ThreeVector SolveLineEquationX(G4ThreeVector p1, G4ThreeVector p2, G4double x);
-   G4ThreeVector SolveLineEquationY(G4ThreeVector p1, G4ThreeVector p2, G4double y);
-   G4ThreeVector SolveLineEquationZ(G4ThreeVector p1, G4ThreeVector p2, G4double z);
+   G4ThreeVector SolveLineEquationX(const G4ThreeVector& p1, const G4ThreeVector& p2, G4double x);
+   G4ThreeVector SolveLineEquationY(const G4ThreeVector& p1, const G4ThreeVector& p2, G4double y);
+   G4ThreeVector SolveLineEquationZ(const G4ThreeVector& p1, const G4ThreeVector& p2, G4double z);
 };
 
 #endif

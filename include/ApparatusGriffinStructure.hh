@@ -39,6 +39,8 @@
 #include "G4IntersectionSolid.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
+#include "G4SubtractionSolid.hh"
+#include "G4Tubs.hh"
 
 class G4AssemblyVolume;
 
@@ -54,17 +56,16 @@ public:
    G4int Place(G4LogicalVolume* expHallLog, G4int selector);
 
 private:
-   G4LogicalVolume* fSquarePieceLog;
-   G4LogicalVolume* fTrianglePieceLog;
-   G4LogicalVolume* fRingPieceLog;
-   G4LogicalVolume* fRodPieceLog;
+   G4LogicalVolume* fSquarePieceLog{nullptr};
+   G4LogicalVolume* fTrianglePieceLog{nullptr};
+   G4LogicalVolume* fRingPieceLog{nullptr};
+   G4LogicalVolume* fRodPieceLog{nullptr};
 
-   G4AssemblyVolume* fAssemblySquare;
-   G4AssemblyVolume* fAssemblyTriangle;
-   G4AssemblyVolume* fAssemblyRing;
-   G4AssemblyVolume* fAssemblyRod;
+   G4AssemblyVolume* fAssemblySquare{nullptr};
+   G4AssemblyVolume* fAssemblyTriangle{nullptr};
+   G4AssemblyVolume* fAssemblyRing{nullptr};
+   G4AssemblyVolume* fAssemblyRod{nullptr};
 
-private:
    // Materials
    G4String fStructureMaterial;
    G4String fRodMaterial;
@@ -91,8 +92,8 @@ private:
 
    G4double fTriangleThetaAngle;
 
-   G4double fGriffinCoords[16][5];
-   G4double fAncillaryCoords[8][5];
+   std::array<std::array<G4double, 5>, 16> fGriffinCoords;
+   std::array<std::array<G4double, 5>, 8>  fAncillaryCoords;
 
    G4bool fSurfCheck;
 
@@ -103,14 +104,14 @@ private:
    G4int BuildRodPiece();
 
    // Shapes
-   G4SubtractionSolid* SquarePiece();
-   G4SubtractionSolid* TrianglePiece();
-   G4Tubs*             LargeRingFrame();
-   G4Tubs*             RodPiece();
+   G4SubtractionSolid* SquarePiece() const;
+   G4SubtractionSolid* TrianglePiece() const;
+   G4Tubs*             LargeRingFrame() const;
+   G4Tubs*             RodPiece() const;
 
    // Hole Shapes
-   G4SubtractionSolid* SquareWithRoundedCorners();
-   G4SubtractionSolid* TruncatedThreeSidedCylinder();
+   G4SubtractionSolid* SquareWithRoundedCorners() const;
+   G4SubtractionSolid* TruncatedThreeSidedCylinder() const;
 };
 
 #endif

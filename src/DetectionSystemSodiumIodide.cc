@@ -22,21 +22,9 @@
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 
-DetectionSystemSodiumIodide::DetectionSystemSodiumIodide() :   // LogicalVolumes
-                                                             fDetectorVolumeLog(0),
-                                                             fCrystalBlockLog(0),
-                                                             fCanCylinderLog(0),
-                                                             fCanFrontLidLog(0),
-                                                             fCanBackLidLog(0),
-                                                             fSealFrontLidLog(0),
-                                                             fDiscFrontLidLog(0),
-                                                             fPackingCylinderLog(0),
-                                                             fPackingFrontLidLog(0)
-{
-
+DetectionSystemSodiumIodide::DetectionSystemSodiumIodide()
    // NaI Crystal and Can Physical Properties
    // From: Scintillation Spectrometry gamma-ray catalogue - R. L. Heath, 1964
-
    /////////////////////////////////////////////////////////////////////
    //  0.019"
    //  "can" - Al Container
@@ -54,59 +42,20 @@ DetectionSystemSodiumIodide::DetectionSystemSodiumIodide() :   // LogicalVolumes
    //- "packing" - Packed Aluminum Oxide
    /////////////////////////////////////////////////////////////////////
    //
-   //
    //  NaI Crystal
    //
-   //
-   //
-   //
-   //
-
-   fDetailViewEndAngle = 360.0 * deg;
-   fCrystalMaterial    = "G4_SODIUM_IODIDE";
-   fCanMaterial        = "G4_Al";
-   fSealMaterial       = "G4_RUBBER_NEOPRENE";
-   fDiscMaterial       = "G4_POLYETHYLENE";
-   fPackingMaterial    = "G4_ALUMINUM_OXIDE";
-
-   fCrystalLengthZ     = 3.0 * inch2cm * cm;
-   fCrystalInnerRadius = 0.0 * cm;
-   fCrystalOuterRadius = 1.5 * inch2cm * cm;
-
-   fPackingLengthZ     = fCrystalLengthZ;
-   fPackingInnerRadius = fCrystalOuterRadius;
-   fPackingOuterRadius = 0.0625 * inch2cm * cm + fCrystalOuterRadius;
-
-   fPackingLidInnerRadius    = 0.0 * cm;
-   fPackingLidOuterRadius    = fPackingOuterRadius;
-   fPackingFrontLidThickness = 0.0625 * inch2cm * cm;
-
-   fDiscLidInnerRadius    = 0.0 * cm;
-   fDiscLidOuterRadius    = fPackingLidOuterRadius;
-   fDiscFrontLidThickness = 0.006 * inch2cm * cm;
-
-   fSealLidInnerRadius    = 0.0 * cm;
-   fSealLidOuterRadius    = fPackingLidOuterRadius;
-   fSealFrontLidThickness = 0.04 * inch2cm * cm;
-
-   fCanLengthZ = fCrystalLengthZ +
-                 fPackingFrontLidThickness +
-                 fDiscFrontLidThickness +
-                 fSealFrontLidThickness;
-   fCanInnerRadius = fPackingOuterRadius;
-   fCanOuterRadius = 0.019 * inch2cm * cm + fPackingOuterRadius;
-
-   fCanLidInnerRadius    = 0.0 * cm;
-   fCanLidOuterRadius    = fCanOuterRadius;
-   fCanFrontLidThickness = 0.019 * inch2cm * cm;
-   fCanBackLidThickness  = 0.019 * inch2cm * cm;
-
-   fDetectorLengthZ = fCrystalLengthZ +
-                      fPackingFrontLidThickness +
-                      fDiscFrontLidThickness +
-                      fSealFrontLidThickness +
-                      fCanFrontLidThickness +
-                      fCanBackLidThickness;
+   : fDetailViewEndAngle(360.0 * deg), fCrystalMaterial("G4_SODIUM_IODIDE"), fCanMaterial("G4_Al"),
+     fSealMaterial("G4_RUBBER_NEOPRENE"), fDiscMaterial("G4_POLYETHYLENE"), fPackingMaterial("G4_ALUMINUM_OXIDE"),
+     fCrystalLengthZ(3.0 * inch2cm * cm), fCrystalInnerRadius(0.0 * cm), fCrystalOuterRadius(1.5 * inch2cm * cm),
+     fPackingLengthZ(fCrystalLengthZ), fPackingInnerRadius(fCrystalOuterRadius), fPackingOuterRadius(0.0625 * inch2cm * cm + fCrystalOuterRadius),
+     fPackingLidInnerRadius(0.0 * cm), fPackingLidOuterRadius(fPackingOuterRadius), fPackingFrontLidThickness(0.0625 * inch2cm * cm),
+     fDiscLidInnerRadius(0.0 * cm), fDiscLidOuterRadius(fPackingLidOuterRadius), fDiscFrontLidThickness(0.006 * inch2cm * cm),
+     fSealLidInnerRadius(0.0 * cm), fSealLidOuterRadius(fPackingLidOuterRadius), fSealFrontLidThickness(0.04 * inch2cm * cm),
+     fCanLengthZ(fCrystalLengthZ + fPackingFrontLidThickness + fDiscFrontLidThickness + fSealFrontLidThickness),
+     fCanInnerRadius(fPackingOuterRadius), fCanOuterRadius(0.019 * inch2cm * cm + fPackingOuterRadius),
+     fCanLidInnerRadius(0.0 * cm), fCanLidOuterRadius(fCanOuterRadius), fCanFrontLidThickness(0.019 * inch2cm * cm), fCanBackLidThickness(0.019 * inch2cm * cm),
+     fDetectorLengthZ(fCrystalLengthZ + fPackingFrontLidThickness + fDiscFrontLidThickness + fSealFrontLidThickness + fCanFrontLidThickness + fCanBackLidThickness)
+{
 }
 
 DetectionSystemSodiumIodide::~DetectionSystemSodiumIodide()
@@ -164,7 +113,7 @@ G4int DetectionSystemSodiumIodide::BuildCrystalVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.2, 1.0, 0.3));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.2, 1.0, 0.3));
    visAtt->SetVisibility(true);
 
    G4Tubs* crystalBlock = BuildCrystal();
@@ -173,11 +122,11 @@ G4int DetectionSystemSodiumIodide::BuildCrystalVolume()
    G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
    G4double          zPosition = ((fCanFrontLidThickness + fSealFrontLidThickness + fDiscFrontLidThickness + fPackingFrontLidThickness) - (fCanBackLidThickness)) / 2.0;
    G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fCrystalBlockLog == nullptr) {
-      fCrystalBlockLog = new G4LogicalVolume(crystalBlock, material, "sodiumIodideCrystalBlockLog", 0, 0, 0);
+      fCrystalBlockLog = new G4LogicalVolume(crystalBlock, material, "sodiumIodideCrystalBlockLog", nullptr, nullptr, nullptr);
       fCrystalBlockLog->SetVisAttributes(visAtt);
    }
 
@@ -195,13 +144,11 @@ G4int DetectionSystemSodiumIodide::BuildAluminumCanVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.6, 0.6, 0.6));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.6, 0.6, 0.6));
    visAtt->SetVisibility(true);
 
    G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition;
-   G4ThreeVector     move;
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Aluminum Can
@@ -210,13 +157,13 @@ G4int DetectionSystemSodiumIodide::BuildAluminumCanVolume()
 
    //logical volume
    if(fCanCylinderLog == nullptr) {
-      fCanCylinderLog = new G4LogicalVolume(canCylinder, material, "canCylinderLog", 0, 0, 0);
+      fCanCylinderLog = new G4LogicalVolume(canCylinder, material, "canCylinderLog", nullptr, nullptr, nullptr);
       fCanCylinderLog->SetVisAttributes(visAtt);
    }
 
    // place front canLid
-   zPosition = 0;
-   move      = zPosition * direction;
+   G4double      zPosition = 0;
+   G4ThreeVector move      = zPosition * direction;
 
    //add physical cylinder
    fAssembly->AddPlacedVolume(fCanCylinderLog, move, rotate);
@@ -228,7 +175,7 @@ G4int DetectionSystemSodiumIodide::BuildAluminumCanVolume()
 
    // logical volume
    if(fCanFrontLidLog == nullptr) {
-      fCanFrontLidLog = new G4LogicalVolume(canFrontLid, material, "canFrontLidLog", 0, 0, 0);
+      fCanFrontLidLog = new G4LogicalVolume(canFrontLid, material, "canFrontLidLog", nullptr, nullptr, nullptr);
       fCanFrontLidLog->SetVisAttributes(visAtt);
    }
 
@@ -247,7 +194,7 @@ G4int DetectionSystemSodiumIodide::BuildAluminumCanVolume()
 
    // logical volume
    if(fCanBackLidLog == nullptr) {
-      fCanBackLidLog = new G4LogicalVolume(canBackLid, material, "canBackLidLog", 0, 0, 0);
+      fCanBackLidLog = new G4LogicalVolume(canBackLid, material, "canBackLidLog", nullptr, nullptr, nullptr);
       fCanBackLidLog->SetVisAttributes(visAtt);
    }
 
@@ -270,13 +217,11 @@ G4int DetectionSystemSodiumIodide::BuildPackingVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(1.0, 0.0, 0.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(1.0, 0.0, 0.0));
    visAtt->SetVisibility(true);
 
    G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition;
-   G4ThreeVector     move;
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Packing
@@ -285,13 +230,13 @@ G4int DetectionSystemSodiumIodide::BuildPackingVolume()
 
    //logical volume
    if(fPackingCylinderLog == nullptr) {
-      fPackingCylinderLog = new G4LogicalVolume(packingCylinder, material, "packingCylinderLog", 0, 0, 0);
+      fPackingCylinderLog = new G4LogicalVolume(packingCylinder, material, "packingCylinderLog", nullptr, nullptr, nullptr);
       fPackingCylinderLog->SetVisAttributes(visAtt);
    }
 
    // place cylinder
-   zPosition = ((fCanFrontLidThickness + fSealFrontLidThickness + fDiscFrontLidThickness + fPackingFrontLidThickness) - (fCanBackLidThickness)) / 2.0;
-   move      = zPosition * direction;
+   G4double      zPosition = ((fCanFrontLidThickness + fSealFrontLidThickness + fDiscFrontLidThickness + fPackingFrontLidThickness) - (fCanBackLidThickness)) / 2.0;
+   G4ThreeVector move      = zPosition * direction;
 
    //add physical cylinder
    fAssembly->AddPlacedVolume(fPackingCylinderLog, move, rotate);
@@ -303,7 +248,7 @@ G4int DetectionSystemSodiumIodide::BuildPackingVolume()
 
    // logical volume
    if(fPackingFrontLidLog == nullptr) {
-      fPackingFrontLidLog = new G4LogicalVolume(packingFrontLid, material, "packingFrontLidLog", 0, 0, 0);
+      fPackingFrontLidLog = new G4LogicalVolume(packingFrontLid, material, "packingFrontLidLog", nullptr, nullptr, nullptr);
       fPackingFrontLidLog->SetVisAttributes(visAtt);
    }
 
@@ -326,13 +271,11 @@ G4int DetectionSystemSodiumIodide::BuildDiscVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 1.0));
    visAtt->SetVisibility(true);
 
    G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition;
-   G4ThreeVector     move;
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Front Lid
@@ -341,13 +284,13 @@ G4int DetectionSystemSodiumIodide::BuildDiscVolume()
 
    // logical volume
    if(fDiscFrontLidLog == nullptr) {
-      fDiscFrontLidLog = new G4LogicalVolume(discFrontLid, material, "discFrontLidLog", 0, 0, 0);
+      fDiscFrontLidLog = new G4LogicalVolume(discFrontLid, material, "discFrontLidLog", nullptr, nullptr, nullptr);
       fDiscFrontLidLog->SetVisAttributes(visAtt);
    }
 
    // place front discLid
-   zPosition = -(fDetectorLengthZ / 2.0) + (fCanFrontLidThickness + fSealFrontLidThickness + (fDiscFrontLidThickness / 2.0));
-   move      = zPosition * direction;
+   G4double      zPosition = -(fDetectorLengthZ / 2.0) + (fCanFrontLidThickness + fSealFrontLidThickness + (fDiscFrontLidThickness / 2.0));
+   G4ThreeVector move      = zPosition * direction;
 
    //add physical front discLid
    fAssembly->AddPlacedVolume(fDiscFrontLidLog, move, rotate);
@@ -364,13 +307,11 @@ G4int DetectionSystemSodiumIodide::BuildSealVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 0.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 0.0));
    visAtt->SetVisibility(true);
 
    G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
-   G4double          zPosition;
-   G4ThreeVector     move;
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    /////////////////////////////////////////////////////////////////////
    // Build and Place Front Lid
@@ -379,13 +320,13 @@ G4int DetectionSystemSodiumIodide::BuildSealVolume()
 
    // logical volume
    if(fSealFrontLidLog == nullptr) {
-      fSealFrontLidLog = new G4LogicalVolume(sealFrontLid, material, "sealFrontLidLog", 0, 0, 0);
+      fSealFrontLidLog = new G4LogicalVolume(sealFrontLid, material, "sealFrontLidLog", nullptr, nullptr, nullptr);
       fSealFrontLidLog->SetVisAttributes(visAtt);
    }
 
    // place front sealLid
-   zPosition = -(fDetectorLengthZ / 2.0) + (fCanFrontLidThickness + (fSealFrontLidThickness / 2.0));
-   move      = zPosition * direction;
+   G4double      zPosition = -(fDetectorLengthZ / 2.0) + (fCanFrontLidThickness + (fSealFrontLidThickness / 2.0));
+   G4ThreeVector move      = zPosition * direction;
 
    //add physical front sealLid
    fAssembly->AddPlacedVolume(fSealFrontLidLog, move, rotate);
@@ -396,7 +337,7 @@ G4int DetectionSystemSodiumIodide::BuildSealVolume()
 ///////////////////////////////////////////////////////////////////////
 // Methods used to build shapes
 ///////////////////////////////////////////////////////////////////////
-G4Tubs* DetectionSystemSodiumIodide::BuildCrystal()
+G4Tubs* DetectionSystemSodiumIodide::BuildCrystal() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -405,12 +346,10 @@ G4Tubs* DetectionSystemSodiumIodide::BuildCrystal()
    G4double outerRadius = fCrystalOuterRadius;
    G4double halfLengthZ = (fCrystalLengthZ) / 2.0;
 
-   G4Tubs* crystalBlock = new G4Tubs("crystalBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return crystalBlock;
+   return new G4Tubs("crystalBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildCrystal
 
-G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCan()
+G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCan() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -419,12 +358,10 @@ G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCan()
    G4double outerRadius = fCanOuterRadius;
    G4double halfLengthZ = fCanLengthZ / 2.0;
 
-   G4Tubs* canCylinder = new G4Tubs("canCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return canCylinder;
+   return new G4Tubs("canCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildAluminumCan
 
-G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCanFrontLid()
+G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCanFrontLid() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -433,12 +370,10 @@ G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCanFrontLid()
    G4double outerRadius = fCanLidOuterRadius;
    G4double halfLengthZ = fCanFrontLidThickness / 2.0;
 
-   G4Tubs* canLid = new G4Tubs("canLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return canLid;
+   return new G4Tubs("canLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildAluminumFrontLid
 
-G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCanBackLid()
+G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCanBackLid() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -447,12 +382,10 @@ G4Tubs* DetectionSystemSodiumIodide::BuildAluminumCanBackLid()
    G4double outerRadius = fCanLidOuterRadius;
    G4double halfLengthZ = fCanBackLidThickness / 2.0;
 
-   G4Tubs* canLid = new G4Tubs("canLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return canLid;
+   return new G4Tubs("canLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildAluminumBackLid
 
-G4Tubs* DetectionSystemSodiumIodide::BuildPacking()
+G4Tubs* DetectionSystemSodiumIodide::BuildPacking() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -461,12 +394,10 @@ G4Tubs* DetectionSystemSodiumIodide::BuildPacking()
    G4double outerRadius = fPackingOuterRadius;
    G4double halfLengthZ = fPackingLengthZ / 2.0;
 
-   G4Tubs* packingCylinder = new G4Tubs("packingCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return packingCylinder;
+   return new G4Tubs("packingCylinder", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildPacking
 
-G4Tubs* DetectionSystemSodiumIodide::BuildPackingFrontLid()
+G4Tubs* DetectionSystemSodiumIodide::BuildPackingFrontLid() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -475,12 +406,10 @@ G4Tubs* DetectionSystemSodiumIodide::BuildPackingFrontLid()
    G4double outerRadius = fPackingLidOuterRadius;
    G4double halfLengthZ = fPackingFrontLidThickness / 2.0;
 
-   G4Tubs* packingLid = new G4Tubs("packingLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return packingLid;
+   return new G4Tubs("packingLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildPackingFrontLid
 
-G4Tubs* DetectionSystemSodiumIodide::BuildDiscFrontLid()
+G4Tubs* DetectionSystemSodiumIodide::BuildDiscFrontLid() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -489,12 +418,10 @@ G4Tubs* DetectionSystemSodiumIodide::BuildDiscFrontLid()
    G4double outerRadius = fDiscLidOuterRadius;
    G4double halfLengthZ = fDiscFrontLidThickness / 2.0;
 
-   G4Tubs* discLid = new G4Tubs("discLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return discLid;
+   return new G4Tubs("discLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildDiscFrontLid
 
-G4Tubs* DetectionSystemSodiumIodide::BuildSealFrontLid()
+G4Tubs* DetectionSystemSodiumIodide::BuildSealFrontLid() const
 {
    G4double startPhi = 0.0;
    G4double endPhi   = fDetailViewEndAngle;
@@ -503,20 +430,15 @@ G4Tubs* DetectionSystemSodiumIodide::BuildSealFrontLid()
    G4double outerRadius = fSealLidOuterRadius;
    G4double halfLengthZ = fSealFrontLidThickness / 2.0;
 
-   G4Tubs* sealLid = new G4Tubs("sealLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
-
-   return sealLid;
+   return new G4Tubs("sealLid", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 }   //end ::BuildSealFrontLid
 
 //Calculate a direction vector from spherical theta & phi components
-G4ThreeVector DetectionSystemSodiumIodide::GetDirectionXYZ(G4double theta, G4double phi)
+G4ThreeVector DetectionSystemSodiumIodide::GetDirectionXYZ(G4double theta, G4double phi) const
 {
-   G4double x, y, z;
-   x = sin(theta) * cos(phi);
-   y = sin(theta) * sin(phi);
-   z = cos(theta);
+   G4double x = sin(theta) * cos(phi);
+   G4double y = sin(theta) * sin(phi);
+   G4double z = cos(theta);
 
-   G4ThreeVector direction = G4ThreeVector(x, y, z);
-
-   return direction;
+   return {x, y, z};
 }   //end ::GetDirection

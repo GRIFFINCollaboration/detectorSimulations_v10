@@ -35,6 +35,9 @@
 #ifndef DETECTIONSYSTEMSODIUMIODIDE_HH
 #define DETECTIONSYSTEMSODIUMIODIDE_HH
 
+#include "G4ThreeVector.hh"
+#include "G4Tubs.hh"
+#include "G4RotationMatrix.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
@@ -47,33 +50,33 @@ public:
    DetectionSystemSodiumIodide();
    ~DetectionSystemSodiumIodide();
 
-   G4int    Build();   //G4SDManager* mySDman);
+   G4int    Build();
    G4int    PlaceDetector(G4LogicalVolume* expHallLog, G4ThreeVector move, G4RotationMatrix* rotate, G4int detectorNumber);
-   G4double GetDetectorLengthOfUnitsCM() { return fDetectorLengthZ; }
+   G4double GetDetectorLengthOfUnitsCM() const { return fDetectorLengthZ; }
 
 private:
    // Logical volumes
-   G4LogicalVolume* fDetectorVolumeLog;
-   G4LogicalVolume* fCrystalBlockLog;
+   G4LogicalVolume* fDetectorVolumeLog{nullptr};
+   G4LogicalVolume* fCrystalBlockLog{nullptr};
 
-   G4LogicalVolume* fCanCylinderLog;
-   G4LogicalVolume* fCanFrontLidLog;
-   G4LogicalVolume* fCanBackLidLog;
+   G4LogicalVolume* fCanCylinderLog{nullptr};
+   G4LogicalVolume* fCanFrontLidLog{nullptr};
+   G4LogicalVolume* fCanBackLidLog{nullptr};
 
-   G4LogicalVolume* fSealFrontLidLog;
-   G4LogicalVolume* fDiscFrontLidLog;
+   G4LogicalVolume* fSealFrontLidLog{nullptr};
+   G4LogicalVolume* fDiscFrontLidLog{nullptr};
 
-   G4LogicalVolume* fPackingCylinderLog;
-   G4LogicalVolume* fPackingFrontLidLog;
+   G4LogicalVolume* fPackingCylinderLog{nullptr};
+   G4LogicalVolume* fPackingFrontLidLog{nullptr};
 
    // Assembly volumes
-   G4AssemblyVolume* fAssembly;
-
-   //    SensitiveDetector* crystalBlockSD;
+   G4AssemblyVolume* fAssembly{nullptr};
 
    G4int fCopyNumber;
    G4int fNumberOfDetectors;
    G4int fNumberOfSegments;
+
+   G4double fDetailViewEndAngle;
 
    G4String fCrystalMaterial;
    G4String fCanMaterial;
@@ -81,7 +84,6 @@ private:
    G4String fDiscMaterial;
    G4String fPackingMaterial;
 
-   G4double fDetailViewEndAngle;
    G4double fCrystalLengthZ;
    G4double fCrystalInnerRadius;
    G4double fCrystalOuterRadius;
@@ -107,14 +109,14 @@ private:
 
    G4double fDetectorLengthZ;
 
-   G4Tubs* BuildCrystal();
-   G4Tubs* BuildAluminumCan();
-   G4Tubs* BuildAluminumCanFrontLid();
-   G4Tubs* BuildAluminumCanBackLid();
-   G4Tubs* BuildPacking();
-   G4Tubs* BuildPackingFrontLid();
-   G4Tubs* BuildDiscFrontLid();
-   G4Tubs* BuildSealFrontLid();
+   G4Tubs* BuildCrystal() const;
+   G4Tubs* BuildAluminumCan() const;
+   G4Tubs* BuildAluminumCanFrontLid() const;
+   G4Tubs* BuildAluminumCanBackLid() const;
+   G4Tubs* BuildPacking() const;
+   G4Tubs* BuildPackingFrontLid() const;
+   G4Tubs* BuildDiscFrontLid() const;
+   G4Tubs* BuildSealFrontLid() const;
 
    G4int BuildSealVolume();
    G4int BuildDiscVolume();
@@ -123,7 +125,7 @@ private:
    G4int BuildCrystalVolume();
    G4int BuildOneDetector();
 
-   G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi);
+   G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi) const;
 };
 
 #endif

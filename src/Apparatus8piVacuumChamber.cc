@@ -49,7 +49,7 @@ void Apparatus8piVacuumChamber::Build(G4LogicalVolume* expHallLog)
 void Apparatus8piVacuumChamber::BuildApparatus8piVacuumChamberSphere()
 {
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.4, 0.2, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.4, 0.2, 1.0));
    visAtt->SetVisibility(true);
 
    G4double startPhi = 0;
@@ -61,9 +61,9 @@ void Apparatus8piVacuumChamber::BuildApparatus8piVacuumChamberSphere()
    G4double innerRadius = fVacuumChamberInnerRadius;
    G4double outerRadius = fVacuumChamberOuterRadius;
 
-   G4Sphere*   fVacuumChamberSphere   = new G4Sphere("VacuumChamberSphere", innerRadius, outerRadius, startPhi, endPhi, startTheta, endTheta);
+   auto*       vacuumChamberSphere    = new G4Sphere("VacuumChamberSphere", innerRadius, outerRadius, startPhi, endPhi, startTheta, endTheta);
    G4Material* vacuumChamberSphereMat = G4Material::GetMaterial(fVacuumChamberSphereMaterial);
-   fVacuumChamberSphereLog            = new G4LogicalVolume(fVacuumChamberSphere, vacuumChamberSphereMat, "VacuumChamberSphereLog", 0, 0, 0);
+   fVacuumChamberSphereLog            = new G4LogicalVolume(vacuumChamberSphere, vacuumChamberSphereMat, "VacuumChamberSphereLog", nullptr, nullptr, nullptr);
    fVacuumChamberSphereLog->SetVisAttributes(visAtt);
 
 }   //end ::Apparatus8piVacuumChamberCylinder
@@ -74,9 +74,8 @@ void Apparatus8piVacuumChamber::BuildApparatus8piVacuumChamberSphere()
 
 void Apparatus8piVacuumChamber::PlaceApparatus8piVacuumChamberSphere()
 {
-   G4double zPosition;
-   zPosition = 0.0;
-   G4ThreeVector move(0, 0, zPosition);
+   G4double      zPosition = 0.0;
+   G4ThreeVector move(0., 0., zPosition);
    // Establish physical volumes
-   fVacuumChamberSpherePhys = new G4PVPlacement(0, move, fVacuumChamberSphereLog, "VacuumChamberSpherePhys", fExpHallLog, false, 0);
+   fVacuumChamberSpherePhys = new G4PVPlacement(nullptr, move, fVacuumChamberSphereLog, "VacuumChamberSpherePhys", fExpHallLog, false, 0);
 }   //end ::PlaceApparatus8piVacuumChamberCylinder()

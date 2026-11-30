@@ -47,9 +47,10 @@ public:
 
    G4int Build();   //G4SDManager* mySDman);
    G4int BuildOneDetector();
-   G4int PlaceDetector(G4LogicalVolume* expHallLog, G4ThreeVector move, G4RotationMatrix* rotate, G4int detectorNumber);
+   G4int PlaceDetector(G4LogicalVolume* expHallLog, G4ThreeVector move, G4RotationMatrix* rotate, G4int detectorNumber) const;
    //    G4double const GetDetectorLengthOfUnitsCM() {return this->canLengthZ;};
 
+private:
    // Assembly volumes
    G4AssemblyVolume* fAssembly;
    G4AssemblyVolume* fAssemblyGe;
@@ -57,11 +58,10 @@ public:
    G4AssemblyVolume* fAssemblyOuterLowerBGO;
    G4AssemblyVolume* fAssemblyOuterUpperBGO;
 
+   G4double fDetailViewEndAngle;
    G4double fCutClearance;
 
-   G4double fDetailViewEndAngle;
    G4double fDistFromOrigin;
-   G4double fCrystalDistFromOrigin;
    G4double fCrystalOuterRadius;
    G4double fCrystalInnerRadius;
    G4double fHoleStartingDepth;
@@ -73,19 +73,15 @@ public:
    G4double fInnerCanLidThickness;
    G4double fInnerCanLidSeparation;
 
+   G4double fBerylliumDistFromCrystal;
+   G4double fBerylliumThickness;
+   G4double fOuterCanLength;
+   G4double fOuterCanThickness;
+
    G4double fStructureMatCoolingRodRadius;
    G4double fElectrodeMatCoolingRodRadius;
    G4double fElectrodeMatCoolingRodLength;
-   G4double fElectrodeMatCoolingRodDistFromInnerLid;
-   G4double fCoolingRodCoverClearance;
-   G4double fOuterCanLength;
-   G4double fOuterCanDistFromInnerCan;
-   G4double fOuterCanThickness;
-   G4double fOuterCanExtendsPastCrystal;
-   G4double fOuterCanInnerRadius;
-   G4double fBerylliumDistFromCrystal;
-   G4double fBerylliumThickness;
-   G4double fBerylliumRadius;
+
    G4double fInnerBGOAnnulusLength;
    G4double fInnerBGOClearance;
    G4double fInnerBGOInnerRadius;
@@ -105,7 +101,23 @@ public:
    G4double fAuxMatPlugNegRadius;
    G4double fAuxMatPlugPosRadius;
    G4double fAuxMatLayerThickness;
+
+   //suppressed:
+   G4double fExtraClearance;
+   G4String fElectrodeMat;
+   G4String fStructureMat;
+   G4String fAuxMat;
+
+   G4double fCrystalDistFromOrigin;
+   G4double fOuterCanExtendsPastCrystal;
+   G4double fOuterCanInnerRadius;
    G4double fAuxMatLayerFrontSideLength;
+
+
+   G4double fElectrodeMatCoolingRodDistFromInnerLid;
+   G4double fCoolingRodCoverClearance;
+   G4double fOuterCanDistFromInnerCan;
+   G4double fBerylliumRadius;
 
    //half z-lengths for various parts
    //used to pass information from logical to physical volumes
@@ -133,13 +145,6 @@ public:
    G4double fLiquidN2LidZHalfLength;
    G4double fLiquidN2BottomZHalfLength;
 
-   //suppressed:
-   G4double fExtraClearance;
-   G4String fElectrodeMat;
-   G4String fStructureMat;
-   G4String fAuxMat;
-
-private:
    // Logical volumes
    //
    G4LogicalVolume* fGermaniumBlockLog;

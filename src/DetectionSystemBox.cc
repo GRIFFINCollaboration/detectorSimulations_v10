@@ -20,22 +20,9 @@
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 
-DetectionSystemBox::DetectionSystemBox(G4double xLengthIn, G4double yLengthIn, G4double zLengthIn, G4double thicknessIn, G4String boxMat, G4ThreeVector boxColour) :   // LogicalVolumes
-                                                                                                                                                                     fCellLog(0),
-                                                                                                                                                                     fSideNormXLog(0),
-                                                                                                                                                                     fSideNormYLog(0),
-                                                                                                                                                                     fSideNormZLog(0)
+DetectionSystemBox::DetectionSystemBox(G4double xLengthIn, G4double yLengthIn, G4double zLengthIn, G4double thicknessIn, G4String boxMat, G4ThreeVector boxColour)
+   : fXLength(xLengthIn), fYLength(yLengthIn), fZLength(zLengthIn), fThickness(thicknessIn), fCellMaterial(std::move(boxMat)), fCellColour(std::move(boxColour))
 {
-
-   fXLength = xLengthIn;
-   fYLength = yLengthIn;
-   fZLength = zLengthIn;
-
-   fThickness = thicknessIn;
-
-   fCellMaterial = boxMat;
-
-   fCellColour = boxColour;
 }
 
 DetectionSystemBox::~DetectionSystemBox()
@@ -45,11 +32,8 @@ DetectionSystemBox::~DetectionSystemBox()
    delete fSideNormXLog;
    delete fSideNormYLog;
    delete fSideNormZLog;
-
-   //    delete crystalBlockSD;
 }
 
-//G4int DetectionSystemBox::Build(G4SDManager* mySDman)
 G4int DetectionSystemBox::Build()
 {
    // Build assembly volume
@@ -68,7 +52,7 @@ G4int DetectionSystemBox::PlaceDetector(G4LogicalVolume* expHallLog)
    G4int cellNumber = 1;
 
    G4ThreeVector     position = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   G4RotationMatrix* rotate   = new G4RotationMatrix;
+   auto*         rotate   = new G4RotationMatrix;
 
    fAssembly->MakeImprint(expHallLog, position, rotate, cellNumber);
 
@@ -84,7 +68,7 @@ G4int DetectionSystemBox::BuildXNormalVolumes()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(fCellColour));
+   auto* visAtt = new G4VisAttributes(G4Colour(fCellColour));
    visAtt->SetVisibility(true);
 
    G4Box* sideNormX = BuildXNormalSide();
@@ -94,11 +78,11 @@ G4int DetectionSystemBox::BuildXNormalVolumes()
    G4ThreeVector     direction = G4ThreeVector(1, 0, 0);
    G4double          zPosition = (fXLength + fThickness) / 2.0;
    G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fSideNormXLog == nullptr) {
-      fSideNormXLog = new G4LogicalVolume(sideNormX, material, "sideNormXLog", 0, 0, 0);
+      fSideNormXLog = new G4LogicalVolume(sideNormX, material, "sideNormXLog", nullptr, nullptr, nullptr);
       fSideNormXLog->SetVisAttributes(visAtt);
    }
 
@@ -124,7 +108,7 @@ G4int DetectionSystemBox::BuildYNormalVolumes()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(fCellColour));
+   auto* visAtt = new G4VisAttributes(G4Colour(fCellColour));
    visAtt->SetVisibility(true);
 
    G4Box* sideNormY = BuildYNormalSide();
@@ -134,11 +118,11 @@ G4int DetectionSystemBox::BuildYNormalVolumes()
    G4ThreeVector     direction = G4ThreeVector(0, 1, 0);
    G4double          zPosition = (fYLength + fThickness) / 2.0;
    G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fSideNormYLog == nullptr) {
-      fSideNormYLog = new G4LogicalVolume(sideNormY, material, "sideNormYLog", 0, 0, 0);
+      fSideNormYLog = new G4LogicalVolume(sideNormY, material, "sideNormYLog", nullptr, nullptr, nullptr);
       fSideNormYLog->SetVisAttributes(visAtt);
    }
 
@@ -164,7 +148,7 @@ G4int DetectionSystemBox::BuildZNormalVolumes()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(fCellColour));
+   auto* visAtt = new G4VisAttributes(G4Colour(fCellColour));
    visAtt->SetVisibility(true);
 
    G4Box* sideNormZ = BuildZNormalSide();
@@ -174,11 +158,11 @@ G4int DetectionSystemBox::BuildZNormalVolumes()
    G4ThreeVector     direction = G4ThreeVector(0, 0, 1);
    G4double          zPosition = (fZLength + fThickness) / 2.0;
    G4ThreeVector     move      = zPosition * direction;
-   G4RotationMatrix* rotate    = new G4RotationMatrix;
+   auto*         rotate    = new G4RotationMatrix;
 
    //logical volume
    if(fSideNormZLog == nullptr) {
-      fSideNormZLog = new G4LogicalVolume(sideNormZ, material, "sideNormZLog", 0, 0, 0);
+      fSideNormZLog = new G4LogicalVolume(sideNormZ, material, "sideNormZLog", nullptr, nullptr, nullptr);
       fSideNormZLog->SetVisAttributes(visAtt);
    }
 
@@ -198,35 +182,29 @@ G4int DetectionSystemBox::BuildZNormalVolumes()
 ///////////////////////////////////////////////////////////////////////
 // Methods used to build shapes
 ///////////////////////////////////////////////////////////////////////
-G4Box* DetectionSystemBox::BuildXNormalSide()
+G4Box* DetectionSystemBox::BuildXNormalSide() const
 {
    G4double halfLengthX = fThickness / 2.0;
    G4double halfLengthY = (fYLength + (2.0 * fThickness)) / 2.0;
    G4double halfLengthZ = (fZLength + (2.0 * fThickness)) / 2.0;
 
-   G4Box* cellX = new G4Box("cellX", halfLengthX, halfLengthY, halfLengthZ);
-
-   return cellX;
+   return new G4Box("cellX", halfLengthX, halfLengthY, halfLengthZ);
 }   //end ::BuildXNormalSide
 
-G4Box* DetectionSystemBox::BuildYNormalSide()
+G4Box* DetectionSystemBox::BuildYNormalSide() const
 {
    G4double halfLengthX = (fXLength) / 2.0;
    G4double halfLengthY = fThickness / 2.0;
    G4double halfLengthZ = (fZLength + (2.0 * fThickness)) / 2.0;
 
-   G4Box* cellY = new G4Box("cellY", halfLengthX, halfLengthY, halfLengthZ);
-
-   return cellY;
+   return new G4Box("cellY", halfLengthX, halfLengthY, halfLengthZ);
 }   //end ::BuildXNormalSide
 
-G4Box* DetectionSystemBox::BuildZNormalSide()
+G4Box* DetectionSystemBox::BuildZNormalSide() const
 {
    G4double halfLengthX = (fXLength) / 2.0;
    G4double halfLengthY = (fYLength) / 2.0;
    G4double halfLengthZ = fThickness / 2.0;
 
-   G4Box* cellZ = new G4Box("cellZ", halfLengthX, halfLengthY, halfLengthZ);
-
-   return cellZ;
+   return new G4Box("cellZ", halfLengthX, halfLengthY, halfLengthZ);
 }   //end ::BuildXNormalSide

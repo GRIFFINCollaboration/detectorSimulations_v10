@@ -30,7 +30,7 @@ class TabulatedMagneticField
 {
 public:
    TabulatedMagneticField(const char* filename, G4double zOffset, G4double zRotation);
-   void GetFieldValue(const G4double Point[4], G4double* Bfield) const;
+   void GetFieldValue(const G4double Point[4], G4double* Bfield) const override;   // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
 
 private:
    // Storage space for the table

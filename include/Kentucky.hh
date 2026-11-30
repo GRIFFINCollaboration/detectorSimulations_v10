@@ -3,8 +3,8 @@
 // the files can either contain legendre coefficients (default)
 // or a set of cosine(theta_cm), cross section pairs for a set of beam energies
 ////////////////////////////////////////////////////////////////////////////////
-#ifndef __KENTUCKY_HH
-#define __KENTUCKY_HH
+#ifndef KENTUCKY_HH
+#define KENTUCKY_HH
 
 #include <string>
 #include <vector>
@@ -49,36 +49,37 @@ private:
    double Angle(const double&, const double&) const;
    double SolidAngle(const double&, const double&) const;
 
-   EReaction fReaction;
-
    bool Open(const char* fileName, bool tabulated = false);
-   bool Open(std::string fileName, bool tabulated = false)
+   bool Open(const std::string& fileName, bool tabulated = false)
    {
       return Open(fileName.c_str(), tabulated);
-   };
+   }
 
    double CrossSection(double) const;
    double CrossSection(double, std::vector<double>) const;
 
-   int fVerboseLevel;
+   int fVerboseLevel{0};
 
    std::string fFilename;
 
-   TF1*   fCrossSectionFunction;
-   double fMax;   // maximum value of cross section
+   double fMax{0.};   // maximum value of cross section
 
-   double fMinimumPhi;
-   double fMaximumPhi;
-   double fMinimumTheta;
-   double fMaximumTheta;
+   double fMinimumPhi{0.};
+   double fMaximumPhi{0.};
+   double fMinimumTheta{0.};
+   double fMaximumTheta{0.};
 
-   double fZeroDegreeEnergy;
-   double fBeamEnergy;
+   EReaction fReaction;
 
-   double                           fProjectileMass;
-   double                           fTargetMass;
-   double                           fRecoilMass;
-   double                           fEjectileMass;
+   TF1*   fCrossSectionFunction{nullptr};
+
+   double fZeroDegreeEnergy{0.};
+   double fBeamEnergy{0.};
+
+   double                           fProjectileMass{0.};
+   double                           fTargetMass{0.};
+   double                           fRecoilMass{0.};
+   double                           fEjectileMass{0.};
    std::vector<double>              fEnergy;
    std::vector<std::vector<double>> fCosThCm;
    std::vector<std::vector<double>> fCoeff;

@@ -26,38 +26,20 @@
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 
-DetectionSystemAncillaryBGO::DetectionSystemAncillaryBGO() :   // LogicalVolumes
-                                                             fDetectorVolumeLog(0),
-                                                             fBgoBlockLog(0),
-                                                             fVacuumBlockLog(0),
-                                                             fCanCylinderLog(0),
-                                                             fCanCylinderBackCoverLog(0),
-                                                             fHevimetBlockLog(0)
-{
+DetectionSystemAncillaryBGO::DetectionSystemAncillaryBGO()
    // can //
-   fCanLength         = 190.0 * mm;
-   fCanThickness      = 0.5 * mm;
-   fCanThicknessFront = 3.0 * mm;
-   fCanInnerRadius    = 32.5 * mm;
-   fCanMaterial       = "G4_Al";
-   // BGO //
-   fBgoLength    = 106.5 * mm;
-   fBgoThickness = 20.0 * mm;
-   fBgoMaterial  = "G4_BGO";
-   // Gap (Vacuum) //
-   fGapThickness      = 0.5 * mm;
-   fGapThicknessOuter = 3.5 * mm;
-   fGapMaterial       = "Vacuum";
-
-   // distance used in chopping process //
-   fCanFaceToBuildOrigin = 165.0 * mm;
-   // Chopping angles //
-   fChoppingOuterAngle = 12.76 * deg;
-   fChoppingInnerAngle = 8.0 * deg;
-   // Hevimet //
-   fHevimetThickness = 10.0 * mm;
-   fHevimetMaterial  = "Hevimetal";
-
+   : fCanLength(190.0 * mm), fCanThickness(0.5 * mm), fCanThicknessFront(3.0 * mm), fCanInnerRadius(32.5 * mm), fCanMaterial("G4_Al"),
+     // BGO //
+     fBgoLength(106.5 * mm), fBgoThickness(20.0 * mm), fBgoMaterial("G4_BGO"),
+     // Gap (Vacuum) //
+     fGapThickness(0.5 * mm), fGapThicknessOuter(3.5 * mm), fGapMaterial("Vacuum"),
+     // distance used in chopping process //
+     fCanFaceToBuildOrigin(165.0 * mm),
+     // Chopping angles //
+     fChoppingOuterAngle(12.76 * deg), fChoppingInnerAngle(8.0 * deg),
+     // Hevimet //
+     fHevimetThickness(10.0 * mm), fHevimetMaterial("Hevimetal")
+{
    //G4double triangleThetaAngle = (180/M_PI)*(atan((1/sqrt(3))/sqrt((11/12) + (1/sqrt(2))))+atan((sqrt(2))/(1+sqrt(2))))*deg;
    G4double triangleThetaAngle = 54.735610317245360 * deg;
 
@@ -168,7 +150,7 @@ G4int DetectionSystemAncillaryBGO::PlaceDetector(G4LogicalVolume* expHallLog, G4
    G4double y = 0;
    G4double z = position;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;   // rotation matrix corresponding to direction vector
+   auto*         rotate = new G4RotationMatrix;   // rotation matrix corresponding to direction vector
    G4ThreeVector     move;
    for(G4int i = 0; i < 3; i++) {
       rotate->set(0, 0, 0);
@@ -210,7 +192,7 @@ G4int DetectionSystemAncillaryBGO::BuildBGOVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.2, 1.0, 0.3));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.2, 1.0, 0.3));
    visAtt->SetVisibility(true);
 
    G4SubtractionSolid* bgoBlock = BGOPiece();
@@ -220,11 +202,11 @@ G4int DetectionSystemAncillaryBGO::BuildBGOVolume()
    G4double      zPosition = fCanThicknessFront + fGapThickness + (fBgoLength - fCanLength) / 2.0;
    G4ThreeVector move      = zPosition * direction;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto* rotate = new G4RotationMatrix;
 
    //logical volume
    if(fBgoBlockLog == nullptr) {
-      fBgoBlockLog = new G4LogicalVolume(bgoBlock, material, "ancillaryBgoBlockLog", 0, 0, 0);
+      fBgoBlockLog = new G4LogicalVolume(bgoBlock, material, "ancillaryBgoBlockLog", nullptr, nullptr, nullptr);
       fBgoBlockLog->SetVisAttributes(visAtt);
    }
 
@@ -242,7 +224,7 @@ G4int DetectionSystemAncillaryBGO::BuildVacuumVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.0, 0.0, 1.0));
    visAtt->SetVisibility(true);
 
    G4SubtractionSolid* vacuumBlock = VacuumPiece();
@@ -252,11 +234,11 @@ G4int DetectionSystemAncillaryBGO::BuildVacuumVolume()
    G4double      zPosition = fCanThicknessFront + (fBgoLength + fGapThickness - fCanLength) / 2.0;
    G4ThreeVector move      = zPosition * direction;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto* rotate = new G4RotationMatrix;
 
    //logical volume
    if(fVacuumBlockLog == nullptr) {
-      fVacuumBlockLog = new G4LogicalVolume(vacuumBlock, material, "ancillaryVacuumBlockLog", 0, 0, 0);
+      fVacuumBlockLog = new G4LogicalVolume(vacuumBlock, material, "ancillaryVacuumBlockLog", nullptr, nullptr, nullptr);
       fVacuumBlockLog->SetVisAttributes(visAtt);
    }
 
@@ -274,7 +256,7 @@ G4int DetectionSystemAncillaryBGO::BuildAluminumCanVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(1.0, 1.0, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(1.0, 1.0, 1.0));
    visAtt->SetVisibility(true);
 
    G4SubtractionSolid* canCylinder = AluminumCanPiece();
@@ -284,11 +266,11 @@ G4int DetectionSystemAncillaryBGO::BuildAluminumCanVolume()
    G4double      zPosition = 0.0 * mm;
    G4ThreeVector move      = zPosition * direction;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto* rotate = new G4RotationMatrix;
 
    //logical volume
    if(fCanCylinderLog == nullptr) {
-      fCanCylinderLog = new G4LogicalVolume(canCylinder, material, "ancillaryCanCylinderLog", 0, 0, 0);
+      fCanCylinderLog = new G4LogicalVolume(canCylinder, material, "ancillaryCanCylinderLog", nullptr, nullptr, nullptr);
       fCanCylinderLog->SetVisAttributes(visAtt);
    }
 
@@ -306,7 +288,7 @@ G4int DetectionSystemAncillaryBGO::BuildAluminumCanBackCoverVolume()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(1.0, 1.0, 1.0));
+   auto* visAtt = new G4VisAttributes(G4Colour(1.0, 1.0, 1.0));
    visAtt->SetVisibility(true);
 
    G4Tubs* canCylinder = AluminumCanBackCover();
@@ -316,11 +298,11 @@ G4int DetectionSystemAncillaryBGO::BuildAluminumCanBackCoverVolume()
    G4double      zPosition = (fCanLength - fCanThickness) / 2.0;
    G4ThreeVector move      = zPosition * direction;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto* rotate = new G4RotationMatrix;
 
    //logical volume
    if(fCanCylinderBackCoverLog == nullptr) {
-      fCanCylinderBackCoverLog = new G4LogicalVolume(canCylinder, material, "ancillaryCanCylinderBackCoverLog", 0, 0, 0);
+      fCanCylinderBackCoverLog = new G4LogicalVolume(canCylinder, material, "ancillaryCanCylinderBackCoverLog", nullptr, nullptr, nullptr);
       fCanCylinderBackCoverLog->SetVisAttributes(visAtt);
    }
 
@@ -338,7 +320,7 @@ G4int DetectionSystemAncillaryBGO::BuildHevimetPiece()
    }
 
    // Set visualization attributes
-   G4VisAttributes* visAtt = new G4VisAttributes(G4Colour(0.5, 0.5, 0.5));
+   auto* visAtt = new G4VisAttributes(G4Colour(0.5, 0.5, 0.5));
    visAtt->SetVisibility(true);
 
    G4SubtractionSolid* canCylinder = HevimetPiece();
@@ -348,11 +330,11 @@ G4int DetectionSystemAncillaryBGO::BuildHevimetPiece()
    G4double      zPosition = -1.0 * (fHevimetThickness + fCanLength) / 2.0;
    G4ThreeVector move      = zPosition * direction;
 
-   G4RotationMatrix* rotate = new G4RotationMatrix;
+   auto* rotate = new G4RotationMatrix;
 
    //logical volume
    if(fHevimetBlockLog == nullptr) {
-      fHevimetBlockLog = new G4LogicalVolume(canCylinder, material, "ancillaryHevimetBlockLog", 0, 0, 0);
+      fHevimetBlockLog = new G4LogicalVolume(canCylinder, material, "ancillaryHevimetBlockLog", nullptr, nullptr, nullptr);
       fHevimetBlockLog->SetVisAttributes(visAtt);
    }
 
@@ -364,7 +346,7 @@ G4int DetectionSystemAncillaryBGO::BuildHevimetPiece()
 ///////////////////////////////////////////////////////////////////////
 // Methods used to build shapes
 ///////////////////////////////////////////////////////////////////////
-G4SubtractionSolid* DetectionSystemAncillaryBGO::BGOPiece()
+G4SubtractionSolid* DetectionSystemAncillaryBGO::BGOPiece() const
 {
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 120.0 * deg;
@@ -373,7 +355,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::BGOPiece()
    G4double outerRadius = innerRadius + fBgoThickness;
    G4double halfLengthZ = fBgoLength / 2.0;
 
-   G4Tubs* bgoBlock = new G4Tubs("bgoBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* bgoBlock = new G4Tubs("bgoBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // turn the block to be symmetric about 0 degress so we can cut it.
    bgoBlock->SetStartPhiAngle(-60.0 * deg, true);
@@ -385,23 +367,23 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::BGOPiece()
    G4double cutHalfLengthX = 2.0 * fCanFaceToBuildOrigin;
    G4double cutHalfLengthY = 2.0 * fCanFaceToBuildOrigin;
 
-   G4Box* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // move cutting box to the "build origin" (see technical drawings)
    G4double      moveCutZ = -1.0 * (fCanFaceToBuildOrigin + fGapThickness + fCanThicknessFront + fBgoLength / 2.0);
    G4ThreeVector moveCut((cutHalfLengthX - fGapThickness - fCanThickness) / (cos(fChoppingOuterAngle)), 0, moveCutZ);
 
    // rotate our cutting block to the "chopping" angle
-   G4RotationMatrix* rotateCut = new G4RotationMatrix;
+   auto* rotateCut = new G4RotationMatrix;
    rotateCut->rotateY(-1.0 * fChoppingOuterAngle);
 
    // snip snip
-   G4SubtractionSolid* bgoBlockCut = new G4SubtractionSolid("bgoBlockCut", bgoBlock, cutPlate, rotateCut, moveCut);
+   auto* bgoBlockCut = new G4SubtractionSolid("bgoBlockCut", bgoBlock, cutPlate, rotateCut, moveCut);
 
    return bgoBlockCut;
 }
 
-G4SubtractionSolid* DetectionSystemAncillaryBGO::VacuumPiece()
+G4SubtractionSolid* DetectionSystemAncillaryBGO::VacuumPiece() const
 {
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 120.0 * deg;
@@ -410,7 +392,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::VacuumPiece()
    G4double outerRadius = innerRadius + fGapThickness + fBgoThickness + fGapThicknessOuter;
    G4double halfLengthZ = (fBgoLength + fGapThickness) / 2.0;
 
-   G4Tubs* vacuumBlock = new G4Tubs("vacuumBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* vacuumBlock = new G4Tubs("vacuumBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // turn the block to be symmetric about 0 degress so we can cut it.
    vacuumBlock->SetStartPhiAngle(-60.0 * deg, true);
@@ -422,18 +404,18 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::VacuumPiece()
    G4double cutHalfLengthX = 2.0 * fCanFaceToBuildOrigin;
    G4double cutHalfLengthY = 2.0 * fCanFaceToBuildOrigin;
 
-   G4Box* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // move cutting box to the "build origin" (see technical drawings)
    G4double      moveCutZ = -1.0 * (fCanFaceToBuildOrigin + fGapThickness + fCanThicknessFront + fBgoLength / 2.0);
    G4ThreeVector moveCut((cutHalfLengthX - fCanThickness) / (cos(fChoppingOuterAngle)), 0, moveCutZ);
 
    // rotate our cutting block to the "chopping" angle
-   G4RotationMatrix* rotateCut = new G4RotationMatrix;
+   auto* rotateCut = new G4RotationMatrix;
    rotateCut->rotateY(-1.0 * fChoppingOuterAngle);
 
    // snip snip
-   G4SubtractionSolid* vacuumBlockCut = new G4SubtractionSolid("vacuumBlockCut", vacuumBlock, cutPlate, rotateCut, moveCut);
+   auto* vacuumBlockCut = new G4SubtractionSolid("vacuumBlockCut", vacuumBlock, cutPlate, rotateCut, moveCut);
 
    // Now we have to do another cut on the vacuum.
    // We need to remove the area where the BGO sits
@@ -445,7 +427,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::VacuumPiece()
    outerRadius = innerRadius + fBgoThickness;
    halfLengthZ = (fBgoLength + fGapThickness) / 2.0;
 
-   G4Tubs* vacuumBlockCutBgo = new G4Tubs("vacuumBlockCutBgo", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* vacuumBlockCutBgo = new G4Tubs("vacuumBlockCutBgo", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // turn the block to be symmetric about 0 degress so we can cut it.
    vacuumBlockCutBgo->SetStartPhiAngle(-70.0 * deg, true);
@@ -457,26 +439,26 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::VacuumPiece()
    cutHalfLengthX = 2.0 * fCanFaceToBuildOrigin;
    cutHalfLengthY = 2.0 * fCanFaceToBuildOrigin;
 
-   G4Box* cutPlateForBgo = new G4Box("cutPlateForBgo", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutPlateForBgo = new G4Box("cutPlateForBgo", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // move cutting box to the "build origin" (see technical drawings)
    moveCutZ = -1.0 * (fCanFaceToBuildOrigin + fGapThickness + fCanThicknessFront + (fBgoLength + fGapThickness) / 2.0);
    G4ThreeVector moveCutForBgo((cutHalfLengthX - fCanThickness - fGapThickness) / (cos(fChoppingOuterAngle)), 0, moveCutZ);
 
    // rotate our cutting block to the "chopping" angle
-   G4RotationMatrix* rotateCutForBgo = new G4RotationMatrix;
+   auto* rotateCutForBgo = new G4RotationMatrix;
    rotateCutForBgo->rotateY(-1.0 * fChoppingOuterAngle);
 
    // snip snip
-   G4SubtractionSolid* bgoBlockToBeCutOut = new G4SubtractionSolid("bgoBlockToBeCutOut", vacuumBlockCutBgo, cutPlateForBgo, rotateCutForBgo, moveCutForBgo);
+   auto* bgoBlockToBeCutOut = new G4SubtractionSolid("bgoBlockToBeCutOut", vacuumBlockCutBgo, cutPlateForBgo, rotateCutForBgo, moveCutForBgo);
 
    // now we can remove the BGO area from inside the vacuum
    // move cut just along z-axis by the amount of the gapThickness (both vacuum and bgo blacks are same size)
    G4ThreeVector moveCutMe(0, 0, fGapThickness);
    // no rotation
-   G4RotationMatrix* rotateCutMe = new G4RotationMatrix;
+   auto* rotateCutMe = new G4RotationMatrix;
    // final snip snip
-   G4SubtractionSolid* vacuumBlockWithBgoCutOut = new G4SubtractionSolid("vacuumBlockWithBgoCutOut", vacuumBlockCut, bgoBlockToBeCutOut, rotateCutMe, moveCutMe);
+   auto* vacuumBlockWithBgoCutOut = new G4SubtractionSolid("vacuumBlockWithBgoCutOut", vacuumBlockCut, bgoBlockToBeCutOut, rotateCutMe, moveCutMe);
 
    return vacuumBlockWithBgoCutOut;
 }
@@ -490,7 +472,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::AluminumCanPiece()
    G4double outerRadius = innerRadius + fCanThickness + fGapThickness + fBgoThickness + fGapThicknessOuter + fCanThickness;   //2*fCanThickness ???
    G4double halfLengthZ = (fCanLength) / 2.0;
 
-   G4Tubs* canBlock = new G4Tubs("canBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* canBlock = new G4Tubs("canBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // turn the block to be symmetric about 0 degress so we can cut it.
    canBlock->SetStartPhiAngle(-60.0 * deg, true);
@@ -502,18 +484,18 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::AluminumCanPiece()
    G4double cutHalfLengthX = 2.0 * fCanFaceToBuildOrigin;
    G4double cutHalfLengthY = 2.0 * fCanFaceToBuildOrigin;
 
-   G4Box* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // move cutting box to the "build origin" (see technical drawings)
    G4double      moveCutZ = -1.0 * (fCanFaceToBuildOrigin + fCanLength / 2.0);
    G4ThreeVector moveCut((cutHalfLengthX) / (cos(fChoppingOuterAngle)), 0, moveCutZ);
 
    // rotate our cutting block to the "chopping" angle
-   G4RotationMatrix* rotateCut = new G4RotationMatrix;
+   auto* rotateCut = new G4RotationMatrix;
    rotateCut->rotateY(-1.0 * fChoppingOuterAngle);
 
    // snip snip
-   G4SubtractionSolid* canBlockCut = new G4SubtractionSolid("canBlockCut", canBlock, cutPlate, rotateCut, moveCut);
+   auto* canBlockCut = new G4SubtractionSolid("canBlockCut", canBlock, cutPlate, rotateCut, moveCut);
 
    // Now we have to do another cut on the can.
    // We need to remove the area where the vacuum and BGO sits
@@ -525,7 +507,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::AluminumCanPiece()
    outerRadius = innerRadius + fGapThickness + fBgoThickness + fGapThicknessOuter;
    halfLengthZ = (fCanLength) / 2.0;
 
-   G4Tubs* canBlockCutVacuum = new G4Tubs("canBlockCutVacuum", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* canBlockCutVacuum = new G4Tubs("canBlockCutVacuum", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // turn the block to be symmetric about 0 degress so we can cut it.
    canBlockCutVacuum->SetStartPhiAngle(-70.0 * deg, true);
@@ -537,26 +519,26 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::AluminumCanPiece()
    cutHalfLengthX = 2.0 * fCanFaceToBuildOrigin;
    cutHalfLengthY = 2.0 * fCanFaceToBuildOrigin;
 
-   G4Box* cutPlate3 = new G4Box("cutPlate3", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutPlate3 = new G4Box("cutPlate3", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // move cutting box to the "build origin" (see technical drawings)
    moveCutZ = -1.0 * (fCanFaceToBuildOrigin + fCanThicknessFront + fCanLength / 2.0);
    G4ThreeVector moveCut3((cutHalfLengthX - fCanThickness) / (cos(fChoppingOuterAngle)), 0, moveCutZ);
 
    // rotate our cutting block to the "chopping" angle
-   G4RotationMatrix* rotateCut3 = new G4RotationMatrix;
+   auto* rotateCut3 = new G4RotationMatrix;
    rotateCut3->rotateY(-1.0 * fChoppingOuterAngle);
 
    // snip snip
-   G4SubtractionSolid* vacuumBlockToBeCutOut = new G4SubtractionSolid("vacuumBlockToBeCutOut", canBlockCutVacuum, cutPlate3, rotateCut3, moveCut3);
+   auto* vacuumBlockToBeCutOut = new G4SubtractionSolid("vacuumBlockToBeCutOut", canBlockCutVacuum, cutPlate3, rotateCut3, moveCut3);
 
    // now we can remove the vacuum/BGO area from inside the can
    // move cut just along z-axis by the amount of the canThicknessFront (both vacuum and can blacks are same size)
    G4ThreeVector moveCutMe(0, 0, fCanThicknessFront);
    // no rotation
-   G4RotationMatrix* rotateCutMe = new G4RotationMatrix;
+   auto* rotateCutMe = new G4RotationMatrix;
    // final snip snip
-   G4SubtractionSolid* canBlockWithVacuumCutOut = new G4SubtractionSolid("canBlockCut", canBlockCut, vacuumBlockToBeCutOut, rotateCutMe, moveCutMe);
+   auto* canBlockWithVacuumCutOut = new G4SubtractionSolid("canBlockCut", canBlockCut, vacuumBlockToBeCutOut, rotateCutMe, moveCutMe);
 
    return canBlockWithVacuumCutOut;
 }
@@ -570,7 +552,7 @@ G4Tubs* DetectionSystemAncillaryBGO::AluminumCanBackCover()
    G4double outerRadius = innerRadius + fCanThickness + fGapThickness + fBgoThickness + fGapThicknessOuter;
    G4double halfLengthZ = (fCanThickness) / 2.0;
 
-   G4Tubs* canBlock = new G4Tubs("canBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* canBlock = new G4Tubs("canBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // turn the block to be symmetric about 0 degress
    canBlock->SetStartPhiAngle(-60.0 * deg, true);
@@ -588,7 +570,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::HevimetPiece()
    G4double outerRadius = fCanInnerRadius + fCanThickness + fGapThickness + fBgoThickness + fGapThicknessOuter + fCanThickness;   //2*fCanThickness ???
    G4double halfLengthZ = (fHevimetThickness) / 2.0;
 
-   G4Tubs* hevimetBlock = new G4Tubs("hevimetBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
+   auto* hevimetBlock = new G4Tubs("hevimetBlock", innerRadius, outerRadius, halfLengthZ, startPhi, endPhi);
 
    // turn the block to be symmetric about 0 degress so we can cut it.
    hevimetBlock->SetStartPhiAngle(-60.0 * deg, true);
@@ -600,18 +582,18 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::HevimetPiece()
    G4double cutHalfLengthX = 2.0 * fCanFaceToBuildOrigin;
    G4double cutHalfLengthY = 2.0 * fCanFaceToBuildOrigin;
 
-   G4Box* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
+   auto* cutPlate = new G4Box("cutPlate", cutHalfLengthX, cutHalfLengthY, cutHalfLengthZ);
 
    // move cutting box to the "build origin" (see technical drawings)
    G4double      moveCutZ = -1.0 * (fCanFaceToBuildOrigin) + fHevimetThickness / 2.0;
    G4ThreeVector moveCut((cutHalfLengthX) / (cos(fChoppingOuterAngle)), 0, moveCutZ);
 
    // rotate our cutting block to the "chopping" angle
-   G4RotationMatrix* rotateCut = new G4RotationMatrix;
+   auto* rotateCut = new G4RotationMatrix;
    rotateCut->rotateY(-1.0 * fChoppingOuterAngle);
 
    // snip snip
-   G4SubtractionSolid* hevimetBlockCut = new G4SubtractionSolid("hevimetBlockCut", hevimetBlock, cutPlate, rotateCut, moveCut);
+   auto* hevimetBlockCut = new G4SubtractionSolid("hevimetBlockCut", hevimetBlock, cutPlate, rotateCut, moveCut);
 
    // Now we need to cone in the middle.
    G4double coneInnerRadius      = 0.0 * mm;
@@ -619,15 +601,15 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::HevimetPiece()
    G4double coneUpperOuterRadius = tan(fChoppingInnerAngle) * (fCanFaceToBuildOrigin + fHevimetThickness);
    G4double coneHalfLengthZ      = (fCanFaceToBuildOrigin + fHevimetThickness) / 2.0;
 
-   G4Cons* hevimetCutCone = new G4Cons("hevimetCutCone", coneInnerRadius, coneLowerOuterRadius, coneInnerRadius, coneUpperOuterRadius, coneHalfLengthZ, 0.0 * deg, 360.0 * deg);
+   auto* hevimetCutCone = new G4Cons("hevimetCutCone", coneInnerRadius, coneLowerOuterRadius, coneInnerRadius, coneUpperOuterRadius, coneHalfLengthZ, 0.0 * deg, 360.0 * deg);
 
    // now we can remove the inner radius from the Hevimet
    // move cut just along z-axis by the amount of the canThicknessFront (both vacuum and can blacks are same size)
    G4ThreeVector moveCutMe(0, 0, -1.0 * (fCanFaceToBuildOrigin) / 2.0 + fHevimetThickness / 2.0);
    // no rotation
-   G4RotationMatrix* rotateCutMe = new G4RotationMatrix;
+   auto* rotateCutMe = new G4RotationMatrix;
    // final snip snip
-   G4SubtractionSolid* hevimetBlockCutWithConeCut = new G4SubtractionSolid("hevimetBlockCutWithConeCut", hevimetBlockCut, hevimetCutCone, rotateCutMe, moveCutMe);
+   auto* hevimetBlockCutWithConeCut = new G4SubtractionSolid("hevimetBlockCutWithConeCut", hevimetBlockCut, hevimetCutCone, rotateCutMe, moveCutMe);
 
    return hevimetBlockCutWithConeCut;
 }
@@ -635,10 +617,9 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::HevimetPiece()
 //Calculate a direction vector from spherical theta & phi components
 G4ThreeVector DetectionSystemAncillaryBGO::GetDirectionXYZ(G4double theta, G4double phi)
 {
-   G4double x, y, z;
-   x = sin(theta) * cos(phi);
-   y = sin(theta) * sin(phi);
-   z = cos(theta);
+   G4double x = sin(theta) * cos(phi);
+   G4double y = sin(theta) * sin(phi);
+   G4double z = cos(theta);
 
    G4ThreeVector direction = G4ThreeVector(x, y, z);
 

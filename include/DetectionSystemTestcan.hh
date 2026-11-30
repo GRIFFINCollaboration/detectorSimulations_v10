@@ -37,6 +37,7 @@
 
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 #include "G4VUserDetectorConstruction.hh"
+#include "G4Colour.hh"
 #include "globals.hh"
 
 class G4AssemblyVolume;
@@ -51,12 +52,12 @@ public:
 
 private:
    // Logical volumes
-   G4LogicalVolume* fTestcanAlumCasingLog;
-   G4LogicalVolume* fTestcanScintillatorLog;
-   G4LogicalVolume* fTestcanQuartzWindowLog;
+   G4LogicalVolume* fTestcanAlumCasingLog{nullptr};
+   G4LogicalVolume* fTestcanScintillatorLog{nullptr};
+   G4LogicalVolume* fTestcanQuartzWindowLog{nullptr};
 
    // Assembly volumes
-   G4AssemblyVolume* fAssemblyTestcan;   // Contains all non-sensitive materials
+   G4AssemblyVolume* fAssemblyTestcan{nullptr};   // Contains all non-sensitive materials
 
    G4double fScintillatorLength;
    G4double fScintillatorInnerRadius;

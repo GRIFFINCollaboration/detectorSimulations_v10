@@ -37,13 +37,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 ActionInitialization::ActionInitialization(DetectorConstruction* detector)
-   : G4VUserActionInitialization(),
-     fDetector(detector)
-{}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-ActionInitialization::~ActionInitialization()
+   : fDetector(detector)
 {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -55,7 +49,7 @@ void ActionInitialization::BuildForMaster() const
    // pointer instead of a pointer to a HistoManager unless we use require histograms
    // That was the idea, but at this point we havent clarified if we want histograms
    // so we can't do this!!!
-   auto histManager = new HistoManager(fDetector);
+   auto* histManager = new HistoManager(fDetector);
    SetUserAction(new RunAction(histManager));
 }
 
@@ -65,17 +59,17 @@ void ActionInitialization::Build() const
 {
    // Actions
    //
-   auto histManager = new HistoManager(fDetector);
+   auto* histManager = new HistoManager(fDetector);
 
    SetUserAction(new PrimaryGeneratorAction(histManager));
 
-   RunAction* runAction = new RunAction(histManager);
+   auto* runAction = new RunAction(histManager);
    SetUserAction(runAction);
 
    EventAction* eventAction = new EventAction(runAction, histManager);
    SetUserAction(eventAction);
 
-   SteppingAction* steppingAction = new SteppingAction(fDetector, eventAction);
+   auto* steppingAction = new SteppingAction(fDetector, eventAction);
    SetUserAction(steppingAction);
 }
 

@@ -51,21 +51,21 @@ public:
    PhysicsList();
    virtual ~PhysicsList();
 
-   virtual void ConstructParticle();
+   void ConstructParticle() override;
 
-   virtual void SetCuts();
-   void         SetCutForGamma(G4double);
-   void         SetCutForElectron(G4double);
-   void         SetCutForPositron(G4double);
+   void SetCuts() override;
+   void SetCutForGamma(G4double);
+   void SetCutForElectron(G4double);
+   void SetCutForPositron(G4double);
 
-   void         SelectPhysicsList(const G4String& name);
-   virtual void ConstructProcess();
+   void SelectPhysicsList(const G4String& name);
+   void ConstructProcess() override;
 
    void ConstructOp(G4bool);
    void SpiceStepper(G4bool);
 
-   void SetTargetCut(G4double val);
-   void SetDetectorCut(G4double val);
+   void SetTargetCut(G4double cut);
+   void SetDetectorCut(G4double cut);
 
 private:
    void AddExtraBuilders(G4bool flagHP);

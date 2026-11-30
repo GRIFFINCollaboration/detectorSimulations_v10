@@ -43,26 +43,24 @@ class G4VPhysicalVolume;
 class G4UserLimits;
 class ApparatusLayeredTarget {
 public:
-   ApparatusLayeredTarget(G4double);
+   explicit ApparatusLayeredTarget(G4double);
    ~ApparatusLayeredTarget();
+
+   G4int    BuildTargetLayer(const G4String& LayerMaterial, G4double LayerArealDensity);
+   void     PlaceTarget(G4LogicalVolume*);
+   G4double LayerStart(int);
 
 private:
    std::vector<G4LogicalVolume*>   fTargetLayerLog;
    std::vector<G4VPhysicalVolume*> fTargetLayerPhys;
    std::vector<G4double>           fTargetLayerThick;
 
-private:   //variables for build, set in the class as read in
-   G4double fTargetRadius;
+   G4double fBeamPos{0.};   //uses beam position to place targets
+
+   G4double fTargetRadius{0.};
 
    //Independent stepping
-   G4UserLimits* fStepLimit;
-
-public:
-   G4int    BuildTargetLayer(G4String LayerMaterial, G4double LayerArealDensity);
-   void     PlaceTarget(G4LogicalVolume*);
-   G4double LayerStart(int);
-
-   G4double fBeamPos;   //uses beam position to place targets
+   G4UserLimits* fStepLimit{nullptr};
 };
 
 #endif

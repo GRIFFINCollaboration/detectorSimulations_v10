@@ -102,96 +102,41 @@ bool operator==(const DetectorProperties& lhs, const DetectorProperties& rhs)
    return (lhs.systemID == rhs.systemID && lhs.detectorNumber == rhs.detectorNumber && lhs.crystalNumber == rhs.crystalNumber);
 }
 
-DetectorConstruction::DetectorConstruction() : fSolidWorld(nullptr),
-                                               fLogicWorld(nullptr),
-                                               fPhysiWorld(nullptr)
+DetectorConstruction::DetectorConstruction()
+   : fWorldSizeX(10. * m), fWorldSizeY(10. * m), fWorldSizeZ(10. * m),
+     // Shield Selection Default
+     // Include suppressors by default. Back by default (Detector Forward). Chooses whether or not to include a hevimet
+     fUseTigressPositions(false), fDetectorShieldSelect(1), fExtensionSuppressorLocation(0), fHevimetSelector(0),
+     fCustomDetectorNumber(1), fCustomDetectorPosition(1),
+     fBoxMat("G4_WATER"), fBoxThickness(0.0 * mm), fBoxInnerDimensions(G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm)),
+     fBoxColour(G4ThreeVector(0.0, 0.0, 1.0)),
+     fGridMat("G4_WATER"), fGridSize(0.0 * mm), fGridDimensions(G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm)),
+     fGridColour(G4ThreeVector(1.0, 0.0, 0.0)),
+     // Generic Target Apparatus
+     fSetGenericTargetMaterial(false), fSetGenericTargetDimensions(false), fSetGenericTargetPosition(false),
+     // Field Box
+     fSetFieldBoxMaterial(false), fSetFieldBoxDimensions(false), fSetFieldBoxPosition(false), fSetFieldBoxMagneticField(false),
+     fMatWorldName("G4_AIR"),
+     fApparatusLayeredTarget(nullptr),
+     // create commands for interactive definition
+     fDetectorMessenger(new DetectorMessenger(this)),
+     fGriffinDetectorsMapIndex(0), fGriffinDetectorsMap{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+     fDescantColor("white"), fDescantRotation{M_PI, 0., 0.},
+     fGridCell(false), fGriffin(false), fLaBr(false), fAncBgo(false), fNaI(false), fSceptar(false), fEightPi(false),
+     fSpice(false), fPaces(false), fDescant(false), fTestcan(false),
+     fTrifWindowThickness(6 * um), fTrifDegraderThickness(0), fTrifDegraderMat("G4_Al"), fTrifAluminised(true), fTrifFlatWindow(false)
 {
-   fWorldSizeX = fWorldSizeY = fWorldSizeZ = 10.0 * m;
-
-   fBoxMat             = "G4_WATER";
-   fBoxThickness       = 0.0 * mm;
-   fBoxInnerDimensions = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   fBoxColour          = G4ThreeVector(0.0, 0.0, 1.0);
-
-   fGridMat        = "G4_WATER";
-   fGridSize       = 0.0 * mm;
-   fGridDimensions = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
-   fGridColour     = G4ThreeVector(1.0, 0.0, 0.0);
-
-   // materials
-   DefineMaterials();
-
-   //  builtDetectors = false;
-
-   fMatWorldName = "G4_AIR";
-
-   // Generic Target Apparatus
-   fSetGenericTargetMaterial   = false;
-   fSetGenericTargetDimensions = false;
-   fSetGenericTargetPosition   = false;
-
-   // Field Box
-   fSetFieldBoxMaterial      = false;   //think this has been removed 17/8
-   fSetFieldBoxDimensions    = false;
-   fSetFieldBoxPosition      = false;
-   fSetFieldBoxMagneticField = false;
-
-   // parameters to suppress:
-
-   DefineSuppressedParameters();
-
-   // Shield Selection Default
-
-   fUseTigressPositions = false;
-
-   fDetectorShieldSelect        = 1;   // Include suppressors by default.
-   fExtensionSuppressorLocation = 0;   // Back by default (Detector Forward)
-   fHevimetSelector             = 0;   // Chooses whether or not to include a hevimet
-
-   fCustomDetectorNumber   = 1;   // detNum
-   fCustomDetectorPosition = 1;   // posNum
-
-   // create commands for interactive definition
-
-   fDetectorMessenger = new DetectorMessenger(this);
-
-   // ensure the global field is initialized
-   //(void)GlobalField::getObject();
-
-   //expHallMagField = new MagneticField(); // Global field is set to zero
-
-   fGriffinDetectorsMapIndex = 0;
    for(G4int i = 0; i < 16; ++i) {
-      fGriffinDetectorsMap[i] = 0;
       for(G4int j = 0; j < 4; ++j) {
          fGriffinDeadLayer[i][j] = -1;
       }
    }
 
-   fDescantColor = "white";
-   fDescantRotation.setX(M_PI);
-   fDescantRotation.setY(0.);
-   fDescantRotation.setZ(0.);
+   // materials
+   DefineMaterials();
 
-   fApparatusLayeredTarget = 0;
-
-   fGridCell = false;
-   fGriffin  = false;
-   fLaBr     = false;
-   fAncBgo   = false;
-   fNaI      = false;
-   fSceptar  = false;
-   fEightPi  = false;
-   fSpice    = false;
-   fPaces    = false;
-   fDescant  = false;
-   fTestcan  = false;
-
-   fTrifWindowThickness   = 6 * um;
-   fTrifDegraderThickness = 0;
-   fTrifDegraderMat       = "G4_Al";
-   fTrifAluminised        = true;
-   fTrifFlatWindow        = false;
+   // parameters to suppress:
+   DefineSuppressedParameters();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -205,22 +150,21 @@ DetectorConstruction::~DetectorConstruction()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-
    // Replaced by ConstructDetectionSystems
 
    // Experimental hall (world volume)
    // search the world material by its name
 
    G4GeometryManager::GetInstance()->OpenGeometry();
-   G4PhysicalVolumeStore::GetInstance()->Clean();
-   G4LogicalVolumeStore::GetInstance()->Clean();
-   G4SolidStore::GetInstance()->Clean();
+   G4PhysicalVolumeStore::Clean();
+   G4LogicalVolumeStore::Clean();
+   G4SolidStore::Clean();
 
    G4Material* matWorld = G4Material::GetMaterial(fMatWorldName);
 
    if(matWorld == nullptr) {
       G4cout << " ----> Material " << fMatWorldName << " not found, cannot build world! " << G4endl;
-      return 0;
+      return nullptr;
    }
 
    fSolidWorld = new G4Box("World", fWorldSizeX / 2, fWorldSizeY / 2, fWorldSizeZ / 2);
@@ -229,34 +173,28 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
                                      matWorld,      //its material
                                      "World");      //its name
 
-   fPhysiWorld = new G4PVPlacement(0,                 //no rotation
+   fPhysiWorld = new G4PVPlacement(nullptr,           //no rotation
                                    G4ThreeVector(),   //at (0,0,0)
                                    fLogicWorld,       //its logical volume
                                    "World",           //its name
-                                   0,                 //its mother  volume
+                                   nullptr,           //its mother  volume
                                    false,             //no boolean operation
                                    0);                //copy number
 
    // Visualization Attributes
 
-   fLogicWorld->SetVisAttributes(G4VisAttributes::Invisible);   // The following block of code works too.
-
-   //  G4VisAttributes* worldVisAtt = new G4VisAttributes(G4Colour(0.0,1.0,1.0));
-   //  worldVisAtt->SetForceWireframe(true);
-   //  worldVisAtt->SetVisibility(worldVis);
-   //  fLogicWorld->SetVisAttributes(worldVisAtt);
-   //  fLogicWorld = fLogicWorld;
+   fLogicWorld->SetVisAttributes(G4VisAttributes::GetInvisible());   // The following block of code works too.
 
    return fPhysiWorld;
 }
 
 void DetectorConstruction::SetWorldMaterial(G4String name)
 {
-   fMatWorldName = name;
+   fMatWorldName = std::move(name);
    UpdateGeometry();   // auto update
 }
 
-void DetectorConstruction::SetWorldDimensions(G4ThreeVector vec)
+void DetectorConstruction::SetWorldDimensions(const G4ThreeVector& vec)
 {
    fWorldSizeX = vec.x();
    fWorldSizeY = vec.y();
@@ -278,14 +216,10 @@ void DetectorConstruction::SetWorldStepLimit(G4double step)
    fLogicWorld->SetUserLimits(new G4UserLimits(step));
 }
 
-//void DetectorConstruction::SetWorldMagneticField(G4ThreeVector vec)
-//{
-//    //expHallMagField->SetFieldValue(G4ThreeVector(vec.x(),vec.y(),vec.z()));
-//}
-void DetectorConstruction::LayeredTargetAdd(G4String Material, G4double Areal)
+void DetectorConstruction::LayeredTargetAdd(const G4String& Material, G4double Areal)
 {
-   if(fApparatusLayeredTarget == nullptr) fApparatusLayeredTarget = new ApparatusLayeredTarget(fDetEffPosition.z());
-   if(fApparatusLayeredTarget->BuildTargetLayer(Material, Areal)) {
+   if(fApparatusLayeredTarget == nullptr) { fApparatusLayeredTarget = new ApparatusLayeredTarget(fDetEffPosition.z()); }
+   if(fApparatusLayeredTarget->BuildTargetLayer(Material, Areal) != 0) {
       if(fLogicWorld == nullptr) {
          Construct();
       }
@@ -293,9 +227,8 @@ void DetectorConstruction::LayeredTargetAdd(G4String Material, G4double Areal)
    }
 }
 
-void DetectorConstruction::SetTabMagneticField(G4String PathAndTableName, G4double z_offset, G4double z_rotation)
+void DetectorConstruction::SetTabMagneticField(const G4String& PathAndTableName, G4double z_offset, G4double z_rotation)
 {
-   //const char * c = PathAndTableName.c_str();///conversion attempt using .c_str() (a string member function)
    new NonUniformMagneticField(PathAndTableName, z_offset, z_rotation);   ///addition of field for SPICE
 }
 
@@ -307,18 +240,18 @@ void DetectorConstruction::UpdateGeometry()
 void DetectorConstruction::SetGenericTargetMaterial(G4String name)
 {
    DetectorConstruction::fSetGenericTargetMaterial = true;
-   DetectorConstruction::fGenericTargetMaterial    = name;
+   DetectorConstruction::fGenericTargetMaterial    = std::move(name);
    DetectorConstruction::SetGenericTarget();
 }
 
-void DetectorConstruction::SetGenericTargetDimensions(G4ThreeVector vec)
+void DetectorConstruction::SetGenericTargetDimensions(const G4ThreeVector& vec)
 {
    DetectorConstruction::fSetGenericTargetDimensions = true;
    DetectorConstruction::fGenericTargetDimensions    = vec;
    DetectorConstruction::SetGenericTarget();
 }
 
-void DetectorConstruction::SetGenericTargetPosition(G4ThreeVector vec)
+void DetectorConstruction::SetGenericTargetPosition(const G4ThreeVector& vec)
 {
    DetectorConstruction::fSetGenericTargetPosition = true;
    DetectorConstruction::fGenericTargetPosition    = vec;
@@ -335,9 +268,9 @@ void DetectorConstruction::SetGenericTarget()
             G4double vecY = fGenericTargetDimensions.y() / mm;
             G4double vecZ = fGenericTargetDimensions.z() / mm;
 
-            ApparatusGenericTarget* pApparatusGenericTarget = new ApparatusGenericTarget();
+            auto* pApparatusGenericTarget = new ApparatusGenericTarget();
             pApparatusGenericTarget->Build(name, vecX, vecY, vecZ);
-            G4RotationMatrix* rotate = new G4RotationMatrix;
+            auto* rotate = new G4RotationMatrix;
             pApparatusGenericTarget->PlaceApparatus(fLogicWorld, fGenericTargetPosition, rotate);
          }
       }
@@ -346,7 +279,7 @@ void DetectorConstruction::SetGenericTarget()
 
 G4double DetectorConstruction::LayeredTargetLayerStart(int layer)
 {
-   if(fApparatusLayeredTarget) {
+   if(fApparatusLayeredTarget != nullptr) {
       return fApparatusLayeredTarget->LayerStart(layer);
    }
    return fDetEffPosition.z();
@@ -359,13 +292,13 @@ void DetectorConstruction::AddGrid()
    }
 
    if(fGridSize != 0.0 * mm) {
-      DetectionSystemGrid* pGrid = new DetectionSystemGrid(fGridDimensions.x(),
-                                                           fGridDimensions.y(),
-                                                           fGridDimensions.z(),
-                                                           fGridSize,
-                                                           fGridMat,
-                                                           fGridColour,
-                                                           fGridOffset);
+      auto* pGrid = new DetectionSystemGrid(fGridDimensions.x(),
+                                            fGridDimensions.y(),
+                                            fGridDimensions.z(),
+                                            fGridSize,
+                                            fGridMat,
+                                            fGridColour,
+                                            fGridOffset);
       pGrid->Build();
       pGrid->PlaceDetector(fLogicWorld);
    }
@@ -374,7 +307,7 @@ void DetectorConstruction::AddGrid()
 void DetectorConstruction::AddApparatusSpiceTargetChamber(G4String Options)   //parameter sets lens for SPICE - should be matched with field
 {
    //Create Target Chamber
-   ApparatusSpiceTargetChamber* fApparatusSpiceTargetChamber = new ApparatusSpiceTargetChamber(Options);
+   auto* fApparatusSpiceTargetChamber = new ApparatusSpiceTargetChamber(std::move(Options));
    fApparatusSpiceTargetChamber->Build(fLogicWorld);
 }
 
@@ -385,7 +318,7 @@ void DetectorConstruction::AddApparatus8piVacuumChamber()
       Construct();
    }
 
-   Apparatus8piVacuumChamber* pApparatus8piVacuumChamber = new Apparatus8piVacuumChamber();
+   auto* pApparatus8piVacuumChamber = new Apparatus8piVacuumChamber();
    pApparatus8piVacuumChamber->Build(fLogicWorld);
 }
 
@@ -396,7 +329,7 @@ void DetectorConstruction::AddApparatus8piVacuumChamberAuxMatShell(G4double thic
       Construct();
    }
 
-   Apparatus8piVacuumChamberAuxMatShell* pApparatus8piVacuumChamberAuxMatShell = new Apparatus8piVacuumChamberAuxMatShell();
+   auto* pApparatus8piVacuumChamberAuxMatShell = new Apparatus8piVacuumChamberAuxMatShell();
    pApparatus8piVacuumChamberAuxMatShell->Build(fLogicWorld, thickness);
 }
 
@@ -407,7 +340,7 @@ void DetectorConstruction::AddApparatusGriffinStructure(G4int selector)
       Construct();
    }
 
-   ApparatusGriffinStructure* pApparatusGriffinStructure = new ApparatusGriffinStructure();
+   auto* pApparatusGriffinStructure = new ApparatusGriffinStructure();
    pApparatusGriffinStructure->Build();
 
    pApparatusGriffinStructure->Place(fLogicWorld, selector);
@@ -420,10 +353,7 @@ void DetectorConstruction::AddDetectionSystemSodiumIodide(G4int ndet)
    }
 
    // Describe Placement
-   G4double      detectorAngles[8][2] = {{}};
-   G4double      theta, phi, position;
-   G4ThreeVector move, direction;
-
+   std::array<std::array<G4double, 2>, 8> detectorAngles;
    detectorAngles[0][0] = 0.0;
    detectorAngles[1][0] = 45.0;
    detectorAngles[2][0] = 90.0;
@@ -441,18 +371,18 @@ void DetectorConstruction::AddDetectionSystemSodiumIodide(G4int ndet)
    detectorAngles[6][1] = 90.0;
    detectorAngles[7][1] = 90.0;
 
-   DetectionSystemSodiumIodide* pSodiumIodide = new DetectionSystemSodiumIodide();
+   auto* pSodiumIodide = new DetectionSystemSodiumIodide();
    pSodiumIodide->Build();
 
    for(G4int detectorNumber = 0; detectorNumber < ndet; detectorNumber++) {
-      phi   = detectorAngles[detectorNumber][0] * deg;   // Creates a ring in phi plane
-      theta = detectorAngles[detectorNumber][1] * deg;
+      G4double phi   = detectorAngles[detectorNumber][0] * deg;   // Creates a ring in phi plane
+      G4double theta = detectorAngles[detectorNumber][1] * deg;
 
-      direction = G4ThreeVector(sin(theta) * cos(phi), sin(theta) * sin(phi), cos(theta));
-      position  = 25.0 * cm + (pSodiumIodide->GetDetectorLengthOfUnitsCM() / 2.0);
-      move      = position * direction;
+      G4ThreeVector direction(sin(theta) * cos(phi), sin(theta) * sin(phi), cos(theta));
+      G4double      position = 25.0 * cm + (pSodiumIodide->GetDetectorLengthOfUnitsCM() / 2.0);
+      G4ThreeVector move     = position * direction;
 
-      G4RotationMatrix* rotate = new G4RotationMatrix;   //rotation matrix corresponding to direction vector
+      auto* rotate = new G4RotationMatrix;   //rotation matrix corresponding to direction vector
       rotate->rotateX(theta);
       rotate->rotateY(0);
       rotate->rotateZ(phi + 0.5 * M_PI);
@@ -462,16 +392,16 @@ void DetectorConstruction::AddDetectionSystemSodiumIodide(G4int ndet)
    fNaI = true;
 }
 
-void DetectorConstruction::AddDetectionSystemLanthanumBromide(G4ThreeVector input)
+void DetectorConstruction::AddDetectionSystemLanthanumBromide(const G4ThreeVector& input)
 {
    if(fLogicWorld == nullptr) {
       Construct();
    }
 
-   G4int    ndet      = G4int(input.x());
+   auto     ndet      = static_cast<G4int>(input.x());
    G4double radialpos = input.y() * cm;
 
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
    pDetectionSystemLanthanumBromide->Build();
 
    for(G4int detectorNumber = 0; detectorNumber < ndet; detectorNumber++) {
@@ -480,17 +410,17 @@ void DetectorConstruction::AddDetectionSystemLanthanumBromide(G4ThreeVector inpu
    fLaBr = true;
 }
 
-void DetectorConstruction::AddDetectionSystemAncillaryBGO(G4ThreeVector input)
+void DetectorConstruction::AddDetectionSystemAncillaryBGO(const G4ThreeVector& input)
 {
    if(fLogicWorld == nullptr) {
       Construct();
    }
 
-   G4int    ndet       = G4int(input.x());
+   auto     ndet       = static_cast<G4int>(input.x());
    G4double radialpos  = input.y() * cm;
-   G4int    hevimetopt = G4int(input.z());
+   auto     hevimetopt = static_cast<G4int>(input.z());
 
-   DetectionSystemAncillaryBGO* pDetectionSystemAncillaryBGO = new DetectionSystemAncillaryBGO();
+   auto* pDetectionSystemAncillaryBGO = new DetectionSystemAncillaryBGO();
    pDetectionSystemAncillaryBGO->Build();
 
    for(G4int detectorNumber = 0; detectorNumber < ndet; detectorNumber++) {
@@ -501,64 +431,55 @@ void DetectorConstruction::AddDetectionSystemAncillaryBGO(G4ThreeVector input)
 
 G4double DetectorConstruction::GetLanthanumBromideCrystalRadius()
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetCrystalRadius();
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetCrystalRadius();
 }
 
 G4double DetectorConstruction::GetLanthanumBromideCrystalLength()
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetCrystalLength();
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetCrystalLength();
 }
 
 G4double DetectorConstruction::GetLanthanumBromideR()
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetR();
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetR();
 }
 
 G4double DetectorConstruction::GetLanthanumBromideTheta(G4int i)
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetTheta(i);
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetTheta(i);
 }
 
 G4double DetectorConstruction::GetLanthanumBromidePhi(G4int i)
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetPhi(i);
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetPhi(i);
 }
 G4double DetectorConstruction::GetLanthanumBromideYaw(G4int i)
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetYaw(i);
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetYaw(i);
 }
 
 G4double DetectorConstruction::GetLanthanumBromidePitch(G4int i)
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetPitch(i);
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetPitch(i);
 }
 
 G4double DetectorConstruction::GetLanthanumBromideRoll(G4int i)
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetRoll(i);
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetRoll(i);
 }
 
 G4double DetectorConstruction::GetLanthanumBromideCrystalRadialPosition()
 {
-   DetectionSystemLanthanumBromide* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
-   G4double                         out                              = pDetectionSystemLanthanumBromide->GetCrystalRadialPosition();
-   return out;
+   auto* pDetectionSystemLanthanumBromide = new DetectionSystemLanthanumBromide();
+   return pDetectionSystemLanthanumBromide->GetCrystalRadialPosition();
 }
 
 // Temporary Function for testing purposes
@@ -574,7 +495,7 @@ void DetectorConstruction::AddDetectionSystemGriffinCustomDetector(G4int)
    // NOTE: ndet served no purpose in this case but I left it in just in case this needs to be modified later. The position of a detector placed using this function must be set using
    // SetDeadLayer.
 
-   DetectionSystemGriffin* pGriffinCustom = new DetectionSystemGriffin(fExtensionSuppressorLocation, fDetectorShieldSelect, fDetectorRadialDistance, fHevimetSelector);   // Select Forward (0) or Back (1)
+   auto* pGriffinCustom = new DetectionSystemGriffin(fExtensionSuppressorLocation, fDetectorShieldSelect, fDetectorRadialDistance, fHevimetSelector);   // Select Forward (0) or Back (1)
 
    // check for each crystal if a custom dead layer has been specified
    for(G4int crystal = 0; crystal < 4; ++crystal) {
@@ -600,21 +521,16 @@ void DetectorConstruction::AddDetectionSystemGriffinCustom(G4int ndet)
       Construct();
    }
 
-   G4int detNum;
-   G4int posNum;
-
-   for(detNum = 1; detNum <= ndet; detNum++) {
-      posNum = detNum;
-
+   for(G4int detNum = 1; detNum <= ndet; detNum++) {
       fGriffinDetectorsMap[fGriffinDetectorsMapIndex] = detNum;
       fGriffinDetectorsMapIndex++;
 
-      DetectionSystemGriffin* pGriffinCustom = new DetectionSystemGriffin(fExtensionSuppressorLocation, fDetectorShieldSelect, fDetectorRadialDistance, fHevimetSelector);   // Select Forward (0) or Back (1)
+      auto* pGriffinCustom = new DetectionSystemGriffin(fExtensionSuppressorLocation, fDetectorShieldSelect, fDetectorRadialDistance, fHevimetSelector);   // Select Forward (0) or Back (1)
 
       pGriffinCustom->BuildDeadLayerSpecificCrystal(detNum - 1);
-      pGriffinCustom->PlaceDeadLayerSpecificCrystal(fLogicWorld, detNum - 1, posNum - 1, fUseTigressPositions);
+      pGriffinCustom->PlaceDeadLayerSpecificCrystal(fLogicWorld, detNum - 1, detNum - 1, fUseTigressPositions);
       pGriffinCustom->BuildEverythingButCrystals(detNum - 1);
-      pGriffinCustom->PlaceEverythingButCrystals(fLogicWorld, detNum - 1, posNum - 1, fUseTigressPositions);
+      pGriffinCustom->PlaceEverythingButCrystals(fLogicWorld, detNum - 1, detNum - 1, fUseTigressPositions);
    }
 
    fGriffin = true;
@@ -635,10 +551,10 @@ void DetectorConstruction::AddDetectionSystemGriffinSetExtensionSuppLocation(G4i
    fExtensionSuppressorLocation = detectorPos;
 }
 
-void DetectorConstruction::AddDetectionSystemGriffinSetPosition(G4ThreeVector params)
+void DetectorConstruction::AddDetectionSystemGriffinSetPosition(const G4ThreeVector& params)
 {
-   G4int detNum = static_cast<G4int>(params.x());
-   G4int detPos = static_cast<G4int>(params.y());
+   auto detNum = static_cast<G4int>(params.x());
+   auto detPos = static_cast<G4int>(params.y());
    if(detNum < 1 || detNum > 16 || detPos < 1 || detPos > 16) {
       G4cout << "Warning, can't set detector " << detNum << " to position " << detPos << ", indices out of range!" << G4endl;
       return;
@@ -647,11 +563,11 @@ void DetectorConstruction::AddDetectionSystemGriffinSetPosition(G4ThreeVector pa
    fCustomDetectorPosition = detPos;
 }
 
-void DetectorConstruction::AddDetectionSystemGriffinSetDeadLayer(G4ThreeVector params)
+void DetectorConstruction::AddDetectionSystemGriffinSetDeadLayer(const G4ThreeVector& params)
 {
    /// x = detector number, y = crystal number, z = dead layer thickness
-   G4int detNum = static_cast<G4int>(params.x());
-   G4int cryNum = static_cast<G4int>(params.y());
+   auto detNum = static_cast<G4int>(params.x());
+   auto cryNum = static_cast<G4int>(params.y());
    if(detNum < 0 || detNum > 15 || cryNum < 0 || cryNum > 3) {
       G4cout << "Warning, can't set dead layer for detector " << detNum << ", crystal " << cryNum << ", indices out of range!" << G4endl;
       return;
@@ -665,21 +581,17 @@ void DetectorConstruction::AddDetectionSystemGriffinForward(G4int ndet)
       Construct();
    }
 
-   G4int detNum;
-   G4int posNum;
    G4int config = 0;
-   for(detNum = 1; detNum <= ndet; detNum++) {
-      posNum = detNum;
-
+   for(G4int detNum = 1; detNum <= ndet; detNum++) {
       fGriffinDetectorsMap[fGriffinDetectorsMapIndex] = detNum;
       fGriffinDetectorsMapIndex++;
 
-      DetectionSystemGriffin* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
+      auto* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
 
       pGriffinDLS->BuildDeadLayerSpecificCrystal(detNum - 1);
-      pGriffinDLS->PlaceDeadLayerSpecificCrystal(fLogicWorld, detNum - 1, posNum - 1, fUseTigressPositions);
+      pGriffinDLS->PlaceDeadLayerSpecificCrystal(fLogicWorld, detNum - 1, detNum - 1, fUseTigressPositions);
       pGriffinDLS->BuildEverythingButCrystals(detNum - 1);
-      pGriffinDLS->PlaceEverythingButCrystals(fLogicWorld, detNum - 1, posNum - 1, fUseTigressPositions);
+      pGriffinDLS->PlaceEverythingButCrystals(fLogicWorld, detNum - 1, detNum - 1, fUseTigressPositions);
    }
 
    fGriffin = true;
@@ -697,7 +609,7 @@ void DetectorConstruction::AddDetectionSystemGriffinForwardDetector(G4int ndet)
    fGriffinDetectorsMap[fGriffinDetectorsMapIndex] = detNum;
    fGriffinDetectorsMapIndex++;
 
-   DetectionSystemGriffin* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
+   auto* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
 
    pGriffinDLS->BuildDeadLayerSpecificCrystal(detNum - 1);
 
@@ -716,22 +628,18 @@ void DetectorConstruction::AddDetectionSystemGriffinBack(G4int ndet)
       Construct();
    }
 
-   G4int detNum;
-   G4int posNum;
    G4int config = 1;
 
-   for(detNum = 1; detNum <= ndet; detNum++) {
-      posNum = detNum;
-
+   for(G4int detNum = 1; detNum <= ndet; detNum++) {
       fGriffinDetectorsMap[fGriffinDetectorsMapIndex] = detNum;
       fGriffinDetectorsMapIndex++;
 
-      DetectionSystemGriffin* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
+      auto* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
 
       pGriffinDLS->BuildDeadLayerSpecificCrystal(detNum - 1);
-      pGriffinDLS->PlaceDeadLayerSpecificCrystal(fLogicWorld, detNum - 1, posNum - 1, fUseTigressPositions);
+      pGriffinDLS->PlaceDeadLayerSpecificCrystal(fLogicWorld, detNum - 1, detNum - 1, fUseTigressPositions);
       pGriffinDLS->BuildEverythingButCrystals(detNum - 1);
-      pGriffinDLS->PlaceEverythingButCrystals(fLogicWorld, detNum - 1, posNum - 1, fUseTigressPositions);
+      pGriffinDLS->PlaceEverythingButCrystals(fLogicWorld, detNum - 1, detNum - 1, fUseTigressPositions);
    }
 
    fGriffin = true;
@@ -750,7 +658,7 @@ void DetectorConstruction::AddDetectionSystemGriffinBackDetector(G4int ndet)
    fGriffinDetectorsMap[fGriffinDetectorsMapIndex] = detNum;
    fGriffinDetectorsMapIndex++;
 
-   DetectionSystemGriffin* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
+   auto* pGriffinDLS = new DetectionSystemGriffin(config, 1, fGriffinFwdBackPosition, fHevimetSelector);   // Select Forward (0) or Back (1)
 
    pGriffinDLS->BuildDeadLayerSpecificCrystal(detNum - 1);
    pGriffinDLS->PlaceDeadLayerSpecificCrystal(fLogicWorld, detNum - 1, posNum - 1, fUseTigressPositions);
@@ -772,7 +680,7 @@ void DetectorConstruction::AddDetectionSystemSceptar(G4int ndet)
       Construct();
    }
 
-   DetectionSystemSceptar* pSceptar = new DetectionSystemSceptar();
+   auto* pSceptar = new DetectionSystemSceptar();
    pSceptar->Build();
    pSceptar->PlaceDetector(fLogicWorld, ndet);
 
@@ -787,7 +695,7 @@ void DetectorConstruction::AddDetectionSystemDescant(G4int ndet)
    }
 
    // TODO: change lead shield (false) from hard-coded to messenger command!
-   DetectionSystemDescant* pDetectionSystemDescant = new DetectionSystemDescant(false);
+   auto* pDetectionSystemDescant = new DetectionSystemDescant(false);
    pDetectionSystemDescant->Build();
    pDetectionSystemDescant->PlaceDetector(fLogicWorld, ndet);
 
@@ -795,23 +703,23 @@ void DetectorConstruction::AddDetectionSystemDescant(G4int ndet)
 }
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void DetectorConstruction::AddDetectionSystemDescantAuxPorts(G4ThreeVector input)
+void DetectorConstruction::AddDetectionSystemDescantAuxPorts(const G4ThreeVector& input)
 {
    if(fLogicWorld == nullptr) {
       Construct();
    }
 
-   G4int    ndet       = G4int(input.x());
+   auto     ndet       = static_cast<G4int>(input.x());
    G4double radialpos  = input.y() * cm;
-   G4int    leadShield = G4bool(input.z());
+   auto     leadShield = static_cast<G4bool>(input.z());
 
-   if(leadShield != 0) {
+   if(leadShield) {
       G4cout << "Building DESCANT detectors WITH lead shielding" << G4endl;
    } else {
       G4cout << "Building DESCANT detectors WITHOUT lead shielding" << G4endl;
    }
 
-   DetectionSystemDescant* pDetectionSystemDescant = new DetectionSystemDescant(leadShield);
+   auto* pDetectionSystemDescant = new DetectionSystemDescant(leadShield);
    pDetectionSystemDescant->Build();
 
    for(G4int detectorNumber = 0; detectorNumber < ndet; detectorNumber++) {
@@ -821,7 +729,7 @@ void DetectorConstruction::AddDetectionSystemDescantAuxPorts(G4ThreeVector input
    fDescant = true;
 }
 
-void DetectorConstruction::SetDetectionSystemDescantRotation(G4ThreeVector input)
+void DetectorConstruction::SetDetectionSystemDescantRotation(const G4ThreeVector& input)
 {
    //convert from degree to rad
    fDescantRotation.setX(input.x() / 180. * M_PI);
@@ -831,23 +739,23 @@ void DetectorConstruction::SetDetectionSystemDescantRotation(G4ThreeVector input
 
 void DetectorConstruction::SetDetectionSystemDescantColor(G4String input)
 {
-   fDescantColor = input;
+   fDescantColor = std::move(input);
 }
 
-void DetectorConstruction::AddDetectionSystemDescantCart(G4ThreeVector input)
+void DetectorConstruction::AddDetectionSystemDescantCart(const G4ThreeVector& input)
 {
    if(fLogicWorld == nullptr) {
       Construct();
    }
 
-   DetectionSystemDescant* pDetectionSystemDescant = new DetectionSystemDescant(true);
+   auto* pDetectionSystemDescant = new DetectionSystemDescant(true);
    pDetectionSystemDescant->Build();
    pDetectionSystemDescant->PlaceDetector(fLogicWorld, fDescantColor, input, fDescantRotation);
 
    fDescant = true;
 }
 
-void DetectorConstruction::AddDetectionSystemDescantSpher(G4ThreeVector input, G4double unit)
+void DetectorConstruction::AddDetectionSystemDescantSpher(const G4ThreeVector& input, G4double unit)
 {
    G4ThreeVector sphericalVector;
    //convert from degree to rad
@@ -863,23 +771,23 @@ void DetectorConstruction::AddApparatusDescantStructure()
       Construct();
    }
 
-   ApparatusDescantStructure* pApparatusDescantStructure = new ApparatusDescantStructure();
+   auto* pApparatusDescantStructure = new ApparatusDescantStructure();
    pApparatusDescantStructure->Build();
    pApparatusDescantStructure->PlaceDescantStructure(fLogicWorld);
 
    //pApparatusDescantStructure->PlaceDetector(fLogicWorld, ndet) ;
 }
 
-void DetectorConstruction::AddDetectionSystemTestcan(G4ThreeVector input)
+void DetectorConstruction::AddDetectionSystemTestcan(const G4ThreeVector& input)
 {
    if(fLogicWorld == nullptr) {
       Construct();
    }
 
-   G4double length = G4double(input.x()) * cm;
-   G4double radius = G4double(input.y()) * cm;
+   G4double length = input.x() * cm;
+   G4double radius = input.y() * cm;
 
-   DetectionSystemTestcan* pDetectionSystemTestcan = new DetectionSystemTestcan(length, radius);
+   auto* pDetectionSystemTestcan = new DetectionSystemTestcan(length, radius);
    pDetectionSystemTestcan->Build();
    pDetectionSystemTestcan->PlaceDetector(fLogicWorld);
 
@@ -891,7 +799,7 @@ void DetectorConstruction::AddDetectionSystemSpice()
    if(fLogicWorld == nullptr) {
       Construct();
    }
-   DetectionSystemSpice* pSpice = new DetectionSystemSpice();
+   auto* pSpice = new DetectionSystemSpice();
    pSpice->BuildPlace(fLogicWorld);
 
    fSpice = true;
@@ -904,7 +812,7 @@ void DetectorConstruction::AddDetectionSystemTrific(G4double Torr)
       Construct();
    }
 
-   DetectionSystemTrific* pTrific = new DetectionSystemTrific(Torr, fTrifWindowThickness, fTrifAluminised, fTrifFlatWindow, fTrifDegraderThickness, fTrifDegraderMat);
+   auto* pTrific = new DetectionSystemTrific(Torr, fTrifWindowThickness, fTrifAluminised, fTrifFlatWindow, fTrifDegraderThickness, fTrifDegraderMat);
    pTrific->BuildPlace(fLogicWorld);
 }
 
@@ -914,7 +822,7 @@ void DetectorConstruction::AddDetectionSystemPaces(G4int ndet)
       Construct();
    }
 
-   DetectionSystemPaces* pPaces = new DetectionSystemPaces();
+   auto* pPaces = new DetectionSystemPaces();
    pPaces->Build();
 
    pPaces->PlaceDetector(fLogicWorld, ndet);
@@ -926,7 +834,7 @@ void DetectorConstruction::SetProperties()
 {
    // loop over all existing daughters of the world volume
    // check if their properties are set and if not, set them
-   if(fLogicWorld == nullptr) return;
+   if(fLogicWorld == nullptr) { return; }
    // thread id is -1 for master, -2 in sequential mode
    // so this only outputs the number of volumes once
    if(G4Threading::G4GetThreadId() < 0) {
@@ -971,38 +879,38 @@ void DetectorConstruction::PrintRecursive(G4LogicalVolume* vol)
    }
 }
 
-bool DetectorConstruction::CheckVolumeName(G4String volumeName)
+bool DetectorConstruction::CheckVolumeName(const G4String& volumeName)
 {
-   if(volumeName.find("germaniumBlock1") != G4String::npos) return true;
-   if(volumeName.find("backQuarterSuppressor") != G4String::npos) return true;
-   if(volumeName.find("leftSuppressorExtension") != G4String::npos) return true;
-   if(volumeName.find("rightSuppressorExtension") != G4String::npos) return true;
-   if(volumeName.find("leftSuppressorCasing") != G4String::npos) return true;
-   if(volumeName.find("rightSuppressorCasing") != G4String::npos) return true;
-   if(volumeName.find("germaniumDlsBlock1") != G4String::npos) return true;
-   if(volumeName.find("lanthanumBromideCrystalBlock") != G4String::npos) return true;
-   if(volumeName.find("ancillaryBgoBlock") != G4String::npos) return true;
-   if(volumeName.find("sodiumIodideCrystalBlock") != G4String::npos) return true;
-   if(volumeName.find("SiSegmentPhys") != G4String::npos) return true;
-   if(volumeName.find("TrificGasCell") != G4String::npos) return true;
-   if(volumeName.find("pacesSiliconBlockLog") != G4String::npos) return true;
-   if(volumeName.find("sceptarSquareScintillatorLog") != G4String::npos) return true;
-   if(volumeName.find("sceptarAngledScintillatorLog") != G4String::npos) return true;
-   if(volumeName.find("8piGermaniumBlockLog") != G4String::npos) return true;
-   if(volumeName.find("8piInnerBGOAnnulus") != G4String::npos) return true;
-   if(volumeName.find("8piOuterLowerBGOAnnulus") != G4String::npos) return true;
-   if(volumeName.find("8piOuterUpperBGOAnnulus") != G4String::npos) return true;
-   if(volumeName.find("gridcellLog") != G4String::npos) return true;
-   if(volumeName.find("blueScintillatorVolumeLog") != G4String::npos) return true;
-   if(volumeName.find("greenScintillatorVolumeLog") != G4String::npos) return true;
-   if(volumeName.find("redScintillatorVolumeLog") != G4String::npos) return true;
-   if(volumeName.find("whiteScintillatorVolumeLog") != G4String::npos) return true;
-   if(volumeName.find("yellowScintillatorVolumeLog") != G4String::npos) return true;
-   if(volumeName.find("testcanScintillatorLog") != G4String::npos) return true;
+   if(volumeName.find("germaniumBlock1") != G4String::npos) { return true; }
+   if(volumeName.find("backQuarterSuppressor") != G4String::npos) { return true; }
+   if(volumeName.find("leftSuppressorExtension") != G4String::npos) { return true; }
+   if(volumeName.find("rightSuppressorExtension") != G4String::npos) { return true; }
+   if(volumeName.find("leftSuppressorCasing") != G4String::npos) { return true; }
+   if(volumeName.find("rightSuppressorCasing") != G4String::npos) { return true; }
+   if(volumeName.find("germaniumDlsBlock1") != G4String::npos) { return true; }
+   if(volumeName.find("lanthanumBromideCrystalBlock") != G4String::npos) { return true; }
+   if(volumeName.find("ancillaryBgoBlock") != G4String::npos) { return true; }
+   if(volumeName.find("sodiumIodideCrystalBlock") != G4String::npos) { return true; }
+   if(volumeName.find("SiSegmentPhys") != G4String::npos) { return true; }
+   if(volumeName.find("TrificGasCell") != G4String::npos) { return true; }
+   if(volumeName.find("pacesSiliconBlockLog") != G4String::npos) { return true; }
+   if(volumeName.find("sceptarSquareScintillatorLog") != G4String::npos) { return true; }
+   if(volumeName.find("sceptarAngledScintillatorLog") != G4String::npos) { return true; }
+   if(volumeName.find("8piGermaniumBlockLog") != G4String::npos) { return true; }
+   if(volumeName.find("8piInnerBGOAnnulus") != G4String::npos) { return true; }
+   if(volumeName.find("8piOuterLowerBGOAnnulus") != G4String::npos) { return true; }
+   if(volumeName.find("8piOuterUpperBGOAnnulus") != G4String::npos) { return true; }
+   if(volumeName.find("gridcellLog") != G4String::npos) { return true; }
+   if(volumeName.find("blueScintillatorVolumeLog") != G4String::npos) { return true; }
+   if(volumeName.find("greenScintillatorVolumeLog") != G4String::npos) { return true; }
+   if(volumeName.find("redScintillatorVolumeLog") != G4String::npos) { return true; }
+   if(volumeName.find("whiteScintillatorVolumeLog") != G4String::npos) { return true; }
+   if(volumeName.find("yellowScintillatorVolumeLog") != G4String::npos) { return true; }
+   if(volumeName.find("testcanScintillatorLog") != G4String::npos) { return true; }
    return false;
 }
 
-DetectorProperties DetectorConstruction::ParseVolumeName(G4String volumeName)
+DetectorProperties DetectorConstruction::ParseVolumeName(const G4String& volumeName)
 {
    DetectorProperties result;
 
@@ -1070,13 +978,13 @@ DetectorProperties DetectorConstruction::ParseVolumeName(G4String volumeName)
    // replace all '_' with spaces so we can just use istringstream::operator>>
    std::replace(tmpString.begin(), tmpString.end(), '_', ' ');
    std::istringstream is(tmpString);
-   G4int              assemblyNumber;
+   G4int              assemblyNumber = 0;
    is >> assemblyNumber;
 
    // create new string that starts with the imprint number ('_' have been replace by ' ') and use stringstream to read it
    tmpString = tmpString.substr(tmpString.find(" impr ") + 6);
    is.str(tmpString);
-   G4int imprintNumber;
+   G4int imprintNumber = 0;
    is >> imprintNumber;
 
    // for griffin "components" (aka suppressors) we get the detector number from the name
@@ -1162,34 +1070,34 @@ DetectorProperties DetectorConstruction::ParseVolumeName(G4String volumeName)
    if(volumeName.find("sceptarSquareScintillatorLog") != G4String::npos) {
       // to number SCEPTAR paddles correctly:
       switch(result.detectorNumber) {
-      case 1:
+      case 0:
          result.detectorNumber = 5;
          break;
-      case 2:
+      case 1:
          result.detectorNumber = 9;
          break;
-      case 3:
+      case 2:
          result.detectorNumber = 8;
          break;
-      case 4:
+      case 3:
          result.detectorNumber = 7;
          break;
-      case 5:
+      case 4:
          result.detectorNumber = 6;
          break;
-      case 6:
+      case 5:
          result.detectorNumber = 13;
          break;
-      case 7:
+      case 6:
          result.detectorNumber = 12;
          break;
-      case 8:
+      case 7:
          result.detectorNumber = 11;
          break;
-      case 9:
+      case 8:
          result.detectorNumber = 10;
          break;
-      case 10:
+      case 9:
          result.detectorNumber = 14;
          break;
       default:
@@ -1203,34 +1111,34 @@ DetectorProperties DetectorConstruction::ParseVolumeName(G4String volumeName)
    if(volumeName.find("sceptarAngledScintillatorLog") != G4String::npos) {
       // to number SCEPTAR paddles correctly (1 stays 1):
       switch(result.detectorNumber) {
-      case 1:
+      case 0:
          result.detectorNumber = 0;
          break;
-      case 2:
+      case 1:
          result.detectorNumber = 4;
          break;
-      case 3:
+      case 2:
          result.detectorNumber = 3;
          break;
-      case 4:
+      case 3:
          result.detectorNumber = 2;
          break;
-      case 5:
+      case 4:
          result.detectorNumber = 1;
          break;
-      case 6:
+      case 5:
          result.detectorNumber = 18;
          break;
-      case 7:
+      case 6:
          result.detectorNumber = 17;
          break;
-      case 8:
+      case 7:
          result.detectorNumber = 16;
          break;
-      case 9:
+      case 8:
          result.detectorNumber = 15;
          break;
-      case 10:
+      case 9:
          result.detectorNumber = 19;
          break;
       default:

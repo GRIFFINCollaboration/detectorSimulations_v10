@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMBOX_HH
 #define DETECTIONSYSTEMBOX_HH
 
+#include "G4ThreeVector.hh"
+#include "G4Box.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
@@ -51,15 +53,13 @@ public:
 
 private:
    // Logical volumes
-   G4LogicalVolume* fCellLog;
-   G4LogicalVolume* fSideNormXLog;
-   G4LogicalVolume* fSideNormYLog;
-   G4LogicalVolume* fSideNormZLog;
+   G4LogicalVolume* fCellLog{nullptr};
+   G4LogicalVolume* fSideNormXLog{nullptr};
+   G4LogicalVolume* fSideNormYLog{nullptr};
+   G4LogicalVolume* fSideNormZLog{nullptr};
 
    // Assembly volumes
-   G4AssemblyVolume* fAssembly;
-
-   //    SensitiveDetector* crystalBlockSD;
+   G4AssemblyVolume* fAssembly{nullptr};
 
    G4int fCopyNumber;
 
@@ -72,9 +72,10 @@ private:
 
    G4ThreeVector fCellColour;
 
-   G4Box* BuildXNormalSide();
-   G4Box* BuildYNormalSide();
-   G4Box* BuildZNormalSide();
+   // private functions
+   G4Box* BuildXNormalSide() const;
+   G4Box* BuildYNormalSide() const;
+   G4Box* BuildZNormalSide() const;
 
    G4int BuildXNormalVolumes();
    G4int BuildYNormalVolumes();

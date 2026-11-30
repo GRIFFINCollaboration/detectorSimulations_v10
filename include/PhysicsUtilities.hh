@@ -1,7 +1,7 @@
 #ifndef PHYSICS_UTILITIES_HH
 #define PHYSICS_UTILITIES_HH
 
-#include <stdio.h>
+#include <cstdio>
 #include <iostream>
 #include <iomanip>
 
@@ -26,23 +26,23 @@ double RelativisticGamma(double Beta);
 
 double TiCm(double BeamEnergy, double ProjectileMass, double TargetMass);
 
-double TfCm(double ECm, double Eex, double m3, double m4);
-double TfCm(double ECm, double m3, double m4);
+double TfCm(double ECm, double Eex, double EjectileMass, double RecoilMass);
+double TfCm(double ECm, double EjectileMass, double RecoilMass);
 
 double TProjectileCm(double BeamEnergy, double ProjectileMass, double TargetMass);
-double TRecoilCm(double ECm, double Eex, double m3, double m4);
-double TRecoilCm(double ECm, double m3, double m4);
+double TRecoilCm(double ECm, double Eex, double EjectileMass, double RecoilMass);
+double TRecoilCm(double ECm, double EjectileMass, double RecoilMass);
 
-double BetaRecoilCm(double ECm, double Eex, double m3, double m4);
+double BetaRecoilCm(double ECm, double Eex, double EjectileMass, double RecoilMass);
 double BetaRecoilCm(double Beta, double ThetaRecoilLab, double ThetaRecoilCm);
 
-double ThetaRecoilCm(double Beta, double ECm, double Eex, double ThetaRecoilLab, double m3, double m4);
-double ThetaRecoilCm(double Beta, double ECm, double ThetaRecoilLab, double m3, double m4);
+double ThetaRecoilCm(double Beta, double ECm, double Eex, double ThetaRecoilLab, double EjectileMass, double RecoilMass);
+double ThetaRecoilCm(double Beta, double ECm, double ThetaRecoilLab, double EjectileMass, double RecoilMass);
 
-double CosineThetaRecoilCm(double Beta, double ECm, double Eex, double ThetaRecoilLab, double m3, double m4);
-double CosineThetaRecoilCm(double Beta, double ECm, double ThetaRecoilLab, double m3, double m4);
+double CosineThetaRecoilCm(double Beta, double ECm, double Eex, double ThetaRecoilLab, double EjectileMass, double RecoilMass);
+double CosineThetaRecoilCm(double Beta, double ECm, double ThetaRecoilLab, double EjectileMass, double RecoilMass);
 
-double Eex(double ECm, double Beta, double m3, double m4, double ThetaRecoilLab, double ThetaRecoilCm);
+double Eex(double ECm, double Beta, double EjectileMass, double RecoilMass, double ThetaRecoilLab, double ThetaRecoilCm);
 
 double ThetaRecoilLab(double Beta, double ECm, double Eex, double ThetaRecoilCm, double EjectileMass, double RecoilMass);
 
@@ -51,9 +51,9 @@ double TRecoilLab(double Beta, double ECm, double Eex, double ThetaRecoilLab, do
 double TRecoilLab2(double Beta, double ECm, double Eex, double ThetaRecoilCm, double EjectileMass, double RecoilMass);
 double TRecoilLab(double Beta, double ECm, double ThetaRecoilLab, double EjectileMass, double RecoilMass);
 
-double TEjectileCm(double ECm, double Eex, double m3, double m4);
-double BetaEjectileCm(double ECm, double Eex, double m3, double m4);
-double CosineThetaEjectileCm(double Beta, double ECm, double Eex, double ThetaEjectileLab, double m3, double m4);
+double TEjectileCm(double ECm, double Eex, double EjectileMass, double RecoilMass);
+double BetaEjectileCm(double ECm, double Eex, double EjectileMass, double RecoilMass);
+double CosineThetaEjectileCm(double Beta, double ECm, double Eex, double ThetaEjectileLab, double EjectileMass, double RecoilMass);
 double CosineThetaEjectileCm(double beamEnergy, double projectileMass, double targetMass, double ejectileMass, double recoilMass, double eEx, double thetaEjectileLab);
 double TEjectileLab(double Beta, double ECm, double Eex, double ThetaEjectileLab, double EjectileMass, double RecoilMass);
 

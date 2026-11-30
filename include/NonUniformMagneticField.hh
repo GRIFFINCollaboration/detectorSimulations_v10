@@ -10,9 +10,8 @@ class G4MagIntegratorStepper;
 //class F03FieldMessenger;
 
 class NonUniformMagneticField {
-
 public:
-   NonUniformMagneticField(const char* fieldName, double zOffset, double zRotation);   // field read from file
+   explicit NonUniformMagneticField(const char* fieldName = "./", G4double zOffset = 0., G4double zRotation = 0.);
    ~NonUniformMagneticField();
 
    void SetStepperType(G4int i) { fStepperType = i; }
@@ -20,16 +19,16 @@ public:
    void SetMinStep(G4double step) { fMinStep = step; }
    void UpdateField();
 
-protected:
+private:
    G4FieldManager* GetGlobalFieldManager();   // Returns the global Field Manager
 
-   G4FieldManager*         fFieldManager;
    G4ChordFinder*          fChordFinder;
-   G4Mag_UsualEqRhs*       fEquation;
-   G4MagneticField*        fMagneticField;
    G4MagIntegratorStepper* fStepper;
-   G4int                   fStepperType;
+   G4MagneticField*        fMagneticField;
+   G4Mag_UsualEqRhs*       fEquation;
    G4double                fMinStep;
+   G4int                   fStepperType;
+   G4FieldManager*         fFieldManager;
 };
 
 #endif

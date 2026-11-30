@@ -41,14 +41,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 RunAction::RunAction(HistoManager* histoManager)
-   : G4UserRunAction()
-{
-   fHistoManager = histoManager;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-RunAction::~RunAction()
+   : fHistoManager(histoManager)
 {
 }
 
@@ -70,7 +63,7 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
 void RunAction::EndOfRunAction(const G4Run* aRun)
 {
    G4int NbOfEvents = aRun->GetNumberOfEvent();
-   if(NbOfEvents == 0) return;
+   if(NbOfEvents == 0) { return; }
 
    if(fHistoManager != nullptr) {
       //fHistoManager->PrintStatistic();
