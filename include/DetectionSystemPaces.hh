@@ -27,7 +27,7 @@
 // $Id: DetectionSystemPaces.hh,v 1.1 2012-11-14 14:00:00 maire Exp $
 // GEANT4 tag $Name: geant4-09-04-patch-02 $
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -35,110 +35,105 @@
 #ifndef DETECTIONSYSTEMPACES_HH
 #define DETECTIONSYSTEMPACES_HH
 
+#include "G4AssemblyVolume.hh"
+#include "G4LogicalVolume.hh"
 #include "globals.hh"
 
-class DetectionSystemPaces
-{
+class DetectionSystemPaces {
 public:
-    DetectionSystemPaces();
-    ~DetectionSystemPaces();
+   DetectionSystemPaces();
+   ~DetectionSystemPaces();
 
-    // Assembly volumes
-    G4AssemblyVolume* fAssembly;
-    G4AssemblyVolume* fAssemblyDetector;
-    G4AssemblyVolume* fAssemblySilicon;
+   G4int Build();   //G4SDManager* mySDman);
+   G4int PlaceDetector(G4LogicalVolume* expHallLog, G4int ndet);
 
 private:
-    // Logical volumes
-    G4LogicalVolume* fAluminumHemisphereLog;
-    G4LogicalVolume* fAluminumAnnulusTopLog;
-    G4LogicalVolume* fAluminumAnnulusBotLog;
-    G4LogicalVolume* fCanisterLog;
-    G4LogicalVolume* fSiliconBlockLog;
-    G4LogicalVolume* fSiliconDeadLayerLog;
-    //G4LogicalVolume* screwLog;
-    G4LogicalVolume* fTeflonAnnulusTopLog;
-    G4LogicalVolume* fTeflonAnnulusBotLog;
-    G4LogicalVolume* fDelrinHemisphereLog;
+   // Assembly volumes
+   G4AssemblyVolume* fAssembly{nullptr};
+   G4AssemblyVolume* fAssemblyDetector{nullptr};
+   G4AssemblyVolume* fAssemblySilicon{nullptr};
 
-    //SensitiveDetector* siliconBlockSD;
+   // Logical volumes
+   G4LogicalVolume* fAluminumHemisphereLog{nullptr};
+   G4LogicalVolume* fAluminumAnnulusTopLog{nullptr};
+   G4LogicalVolume* fAluminumAnnulusBotLog{nullptr};
+   G4LogicalVolume* fCanisterLog{nullptr};
+   G4LogicalVolume* fSiliconBlockLog{nullptr};
+   G4LogicalVolume* fSiliconDeadLayerLog{nullptr};
+   G4LogicalVolume* fTeflonAnnulusTopLog{nullptr};
+   G4LogicalVolume* fTeflonAnnulusBotLog{nullptr};
+   G4LogicalVolume* fDelrinHemisphereLog{nullptr};
 
-public:
-    G4double fCutClearance;
+   G4double fCutClearance;
 
-    // Solid parameters
-    G4double fAluminumHemisphereInnerRadius;
-    G4double fAluminumHemisphereOuterRadius;
-    G4double fAluminumHemisphereBeamHoleRadius;
-    G4double fAluminumHemisphereBeamHoleRimHeight;
-    G4double fAluminumAnnulusTopInnerRadius;
-    G4double fAluminumAnnulusTopOuterRadius;
-    G4double fAluminumAnnulusTopThickness;
-    G4double fAluminumAnnulusBotInnerRadius;
-    G4double fAluminumAnnulusBotOuterRadius;
-    G4double fAluminumAnnulusBotThickness;
-    G4double fCanisterInnerRadius;
-    G4double fCanisterOuterRadius;
-    G4double fCanisterThickness;
-    G4double fSiliconBlockRadius;
-    G4double fSiliconBlockThickness;
-    G4double fSiliconDeadLayerThickness;
-    G4double fScrewRadius;
-    G4double fScrewPlacementRadius;
-    //G4double screwLength;
-    G4double fTeflonAnnulusTopInnerRadius;
-    G4double fTeflonAnnulusTopOuterRadius;
-    G4double fTeflonAnnulusTopThickness;
-    G4double fTeflonAnnulusBotInnerRadius;
-    G4double fTeflonAnnulusBotOuterRadius;
-    G4double fTeflonAnnulusBotThickness;
-    G4double fDelrinHemisphereInnerRadius;
-    G4double fDelrinHemisphereOuterRadius;
-    G4double fDelrinHemisphereBeamHoleRadius;
+   // Solid parameters
+   G4double fAluminumHemisphereInnerRadius;
+   G4double fAluminumHemisphereOuterRadius;
+   G4double fAluminumHemisphereBeamHoleRadius;
+   G4double fAluminumHemisphereBeamHoleRimHeight;
+   G4double fAluminumAnnulusTopInnerRadius;
+   G4double fAluminumAnnulusTopOuterRadius;
+   G4double fAluminumAnnulusTopThickness;
+   G4double fAluminumAnnulusBotInnerRadius;
+   G4double fAluminumAnnulusBotOuterRadius;
+   G4double fAluminumAnnulusBotThickness;
+   G4double fCanisterInnerRadius;
+   G4double fCanisterOuterRadius;
+   G4double fCanisterThickness;
+   G4double fSiliconBlockRadius;
+   G4double fSiliconBlockThickness;
+   G4double fSiliconDeadLayerThickness;
+   G4double fScrewRadius;
+   G4double fScrewPlacementRadius;
+   //G4double screwLength;
+   G4double fTeflonAnnulusTopInnerRadius;
+   G4double fTeflonAnnulusTopOuterRadius;
+   G4double fTeflonAnnulusTopThickness;
+   G4double fTeflonAnnulusBotInnerRadius;
+   G4double fTeflonAnnulusBotOuterRadius;
+   G4double fTeflonAnnulusBotThickness;
+   G4double fDelrinHemisphereInnerRadius;
+   G4double fDelrinHemisphereOuterRadius;
+   G4double fDelrinHemisphereBeamHoleRadius;
 
-    G4double fAluminumHemisphereDist;
-    G4double fDelrinHemisphereDist;
+   G4double fAluminumHemisphereDist;
+   G4double fDelrinHemisphereDist;
 
-    // distances from FRONT of detector facing the source, for assembly
-    G4double fAluminumAnnulusTopDist; // will be half the annulus thickness
-    G4double fAluminumAnnulusBotDist;
-    G4double fCanisterDist;
-    G4double fSiliconBlockDist;
-    G4double fSiliconDeadLayerFrontDist;
-    G4double fSiliconDeadLayerBackDist;
-    G4double fTeflonAnnulusTopDist;
-    G4double fTeflonAnnulusBotDist;
+   // distances from FRONT of detector facing the source, for assembly
+   G4double fAluminumAnnulusTopDist;   // will be half the annulus thickness
+   G4double fCanisterDist;
+   G4double fSiliconBlockDist;
+   G4double fSiliconDeadLayerFrontDist;
+   G4double fSiliconDeadLayerBackDist;
+   G4double fTeflonAnnulusTopDist;
+   G4double fTeflonAnnulusBotDist;
+   G4double fAluminumAnnulusBotDist;
 
-    // detector placement and orientation scalars
-    G4double fPacesPlacementDistance[5];
-    G4double fPacesPlacementTheta[5];
-    G4double fPacesPlacementPhi[5];
-    G4double fPacesOrientationTheta[5];
-    G4double fPacesOrientationPhi[5];
+   // detector placement and orientation scalars
+   std::array<G4double, 5> fPacesPlacementDistance;
+   std::array<G4double, 5> fPacesPlacementTheta;
+   std::array<G4double, 5> fPacesPlacementPhi;
+   std::array<G4double, 5> fPacesOrientationTheta;
+   std::array<G4double, 5> fPacesOrientationPhi;
 
-    // assembly volume sizes
-    G4double fDetectorAssemblyRadius;
-    G4double fDetectorAssemblyThickness;
+   // assembly volume sizes
+   G4double fDetectorAssemblyRadius;
+   G4double fDetectorAssemblyThickness;
 
-public:
-    G4int Build();//G4SDManager* mySDman);
-    G4int PlaceDetector(G4LogicalVolume* expHallLog, G4int ndet);
-
-private:
-    // Construction methods
-    G4int AddAluminumHemisphere();
-    G4int AddAluminumAnnulusTop();
-    G4int AddAluminumAnnulusBot();
-    G4int AddCanister();
-    G4int AddSiliconBlock();
-    G4int AddSiliconDeadLayer();
-    G4int AddScrews();
-    G4int AddTeflonAnnulusTop();
-    G4int AddTeflonAnnulusBot();
-    G4int AddDelrinHemisphere();
-    G4int CombineAssemblySilicon();
-    G4int CombineAssemblyDetector();
-    G4int CombineAssembly();
+   // Construction methods
+   G4int AddAluminumHemisphere();
+   G4int AddAluminumAnnulusTop();
+   G4int AddAluminumAnnulusBot();
+   G4int AddCanister();
+   G4int AddSiliconBlock();
+   G4int AddSiliconDeadLayer();
+   G4int AddScrews() const;
+   G4int AddTeflonAnnulusTop();
+   G4int AddTeflonAnnulusBot();
+   G4int AddDelrinHemisphere();
+   G4int CombineAssemblySilicon();
+   G4int CombineAssemblyDetector();
+   G4int CombineAssembly();
 };
 
 #endif

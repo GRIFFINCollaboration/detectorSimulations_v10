@@ -43,94 +43,86 @@
 #endif
 #define PEEK_COL 0.5, 0.5, 0.0
 
-class DetectionSystemSpice
-{
+class DetectionSystemSpice {
 public:
-	DetectionSystemSpice();
-	~DetectionSystemSpice();
+   DetectionSystemSpice();
+   ~DetectionSystemSpice();
 
-	//------------------------------------------------//
-	// logical and physical volumes
-	//------------------------------------------------//
-public:
-	G4int BuildPlace(G4LogicalVolume* ExpHallLog);
-
+   //------------------------------------------------//
+   // logical and physical volumes
+   //------------------------------------------------//
+   G4int BuildPlace(G4LogicalVolume* ExpHallLog);
 
 private:
+   G4LogicalVolume*              fDetectorMountLog{nullptr};
+   G4LogicalVolume*              fAnnularClampLog{nullptr};
+   std::vector<G4LogicalVolume*> fSiliLog;
 
-// 	G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi);
+   G4VPhysicalVolume* fDetectorMountPhys{nullptr};
+   G4VPhysicalVolume* fAnnularClampPhys{nullptr};
 
-	G4LogicalVolume* fDetectorMountLog;
-	G4LogicalVolume* fAnnularClampLog;
-	std::vector<G4LogicalVolume*> fSiliLog;
+   //--------------------------------------------------------//
+   // SPICE physical properties
+   // OBS: crystal properties are public, others are private
+   //--------------------------------------------------------//
+   G4String fWaferMaterial;
+   G4String fDetectorMountMaterial;
+   G4String fAnnularClampMaterial;
 
-	G4VPhysicalVolume* fDetectorMountPhys;
-	G4VPhysicalVolume* fAnnularClampPhys;
+   // ----------------------------
+   // Dimensions of Detector Mount
+   // ----------------------------
+   G4double fDetectorMountLength;
+   G4double fDetectorMountWidth;
+   G4double fDetectorMountThickness;
+   G4double fDetectorMountInnerRadius;
+   G4double fDetectorMountLipRadius;
+   G4double fDetectorMountLipThickness;
+   G4double fDetectorMountAngularOffset;
+   G4double fDetectorToTargetDistance;
+   G4double fDetectorThickness;
 
-	//--------------------------------------------------------//
-	// SPICE physical properties
-	// OBS: crystal properties are public, others are private
-	//--------------------------------------------------------//
-	G4String fWaferMaterial;
-	G4String fDetectorMountMaterial;
-	G4String fAnnularClampMaterial;
+   // ---------------------------
+   // Dimensions of Annular Clamp
+   // ---------------------------
+   G4double fAnnularClampThickness;
+   G4double fAnnularClampLength;
+   G4double fAnnularClampWidth;
+   G4double fAnnularClampPlaneOffset;
 
-	// ----------------------------
-	// Dimensions of Detector Mount
-	// ----------------------------
-	G4double fDetectorMountLength;
-	G4double fDetectorMountWidth;
-	G4double fDetectorMountThickness;
-	G4double fDetectorMountInnerRadius;
-	G4double fDetectorMountLipRadius;
-	G4double fDetectorMountLipThickness;
-	G4double fDetectorMountAngularOffset;
-	G4double fDetectorToTargetDistance;
-	G4double fDetectorThickness;
+   //-----------------------------
+   // copy numbers
+   //-----------------------------
+   G4int fDetectorMountCopyNumber;
+   G4int fAnnularClampCopyNumber;
 
-	// ---------------------------
-	// Dimensions of Annular Clamp
-	// ---------------------------
-	G4double fAnnularClampThickness;
-	G4double fAnnularClampLength;
-	G4double fAnnularClampWidth;
-	G4double fAnnularClampPlaneOffset;
+   //-----------------------------//
+   // parameters for the annular  //
+   // planar detector crystal     //
+   //-----------------------------//
+   G4double fSiDetCrystalOuterDiameter;
+   G4double fSiDetCrystalInnerDiameter;
+   G4double fSiDetCrystalActiveInnerDiameter;
+   G4double fSiDetCrystalActiveOuterDiameter;
+   G4double fSiDetRingRadii;
+   G4double fSiDetCrystalThickness;
+   G4int    fSiDetRadialSegments;
+   G4int    fSiDetPhiSegments;
 
-	//-----------------------------
-	// copy numbers
-	//-----------------------------
-	G4int fDetectorMountCopyNumber;
-	G4int fAnnularClampCopyNumber;
+   //-------------------------------//
+   // parameters for the guard ring //
+   //-------------------------------//
+   G4double fSiDetGuardRingOuterDiameter;
+   G4double fSiDetGuardRingInnerDiameter;
 
-	//-----------------------------//
-	// parameters for the annular  //
-	// planar detector crystal     //
-	//-----------------------------//
-	G4double 	fSiDetCrystalThickness;
-	G4double 	fSiDetCrystalOuterDiameter;
-	G4double 	fSiDetCrystalInnerDiameter;
-	G4double 	fSiDetCrystalActiveInnerDiameter;
-	G4double 	fSiDetCrystalActiveOuterDiameter;
-	G4double 	fSiDetRingRadii;
-	G4int 		fSiDetRadialSegments;
-	G4int 		fSiDetPhiSegments;
-
-	//-------------------------------//
-	// parameters for the guard ring //
-	//-------------------------------//
-	G4double 	fSiDetGuardRingInnerDiameter;
-	G4double 	fSiDetGuardRingOuterDiameter;
-
-	
-	//------------------------------------------------//
-	// internal methods in Build()
-	//------------------------------------------------//
-private:
-	G4int 	BuildPlaceSiliconWafer(G4LogicalVolume* ExpHallLog);
-	void 	BuildDetectorMount();
-	void 	BuildAnnularClamps();   
-	void PlaceDetectorMount(G4LogicalVolume* ExpHallLog); 
-	void PlaceAnnularClamps(G4LogicalVolume* ExpHallLog);
+   //------------------------------------------------//
+   // internal methods in Build()
+   //------------------------------------------------//
+   G4int BuildPlaceSiliconWafer(G4LogicalVolume* ExpHallLog);
+   void  BuildDetectorMount();
+   void  BuildAnnularClamps();
+   void  PlaceDetectorMount(G4LogicalVolume* ExpHallLog);
+   void  PlaceAnnularClamps(G4LogicalVolume* ExpHallLog);
 };
 
 #endif

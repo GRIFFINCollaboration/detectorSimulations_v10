@@ -1,11 +1,9 @@
 #----------------------------------------------------------------------------
 # Setup the project
-cmake_minimum_required(VERSION 2.6 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.5 FATAL_ERROR)
 project(Griffinv10)
 
 set(CMAKE_BUILD_TYPE Debug)
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
 #----------------------------------------------------------------------------
 # Find Geant4 package, activating all available UI and Vis drivers by default
 # You can set WITH_GEANT4_UIVIS to OFF via the command line or ccmake/cmake-gui
@@ -45,17 +43,18 @@ file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
 #  ${PROJECT_SOURCE_DIR}/../shared/src/SteppingAction.cc)
 
 #----------------------------------------------------------------------------
-# Find GSL library
-#
-find_package(GSL REQUIRED)
-
-#----------------------------------------------------------------------------
 # Find ROOT
 #
 list(APPEND CMAKE_PREFIX_PATH $ENV{ROOTSYS})
 find_package(ROOT REQUIRED COMPONENTS Hist)
+message(STATUS "Added ${ROOT_INCLUDE_DIRS} to include directories")
 include_directories(include ${ROOT_INCLUDE_DIRS})
-include(${ROOT_USE_FILE})
+#include(${ROOT_USE_FILE})
+
+#----------------------------------------------------------------------------
+# Find GSL library
+#
+find_package(GSL REQUIRED)
 
 #----------------------------------------------------------------------------
 # Find HBOOK (optional package)
@@ -68,6 +67,31 @@ else()
   message(STATUS "G4 Examples: HBOOK package found. --> g4tools/hbook analysis enabled")  
   add_definitions(-DG4_USE_HBOOK)  
 endif()
+
+#----------------------------------------------------------------------------
+# set c++ standard to the one used for root (adopted from agataselector's CMakeLists.txt)
+if(NOT ROOT_CXX_VERSION)
+	if(ROOT_CXX_STANDARD)
+      set(ROOT_CXX_VERSION ${ROOT_CXX_STANDARD})
+	else()
+		string(REGEX REPLACE ".*-std=.+\\+\\+([0-9][0-9]).*" "\\1" ROOT_CXX_VERSION ${ROOT_CXX_FLAGS})
+		if(${CMAKE_MATCH_COUNT} EQUAL "1")
+			message("Got ROOT_CXX_VERSION=${ROOT_CXX_VERSION} from \"${ROOT_CXX_FLAGS}\"")
+		else()
+			message(FATAL_ERROR "The ROOT cxx flags seem to be misformed (${ROOT_CXX_FLAGS}) (CMAKE_MATCH_COUNT=${CMAKE_MATCH_COUNT}), consider providing a cxx version by hand using \"-DROOT_CXX_VERSION=??\"")
+		endif()
+	endif()
+else()
+	message("Got user provided ROOT_CXX_VERSION=${ROOT_CXX_VERSION}")
+endif()
+
+if(${ROOT_CXX_VERSION} LESS 14)
+	message(FATAL_ERROR "${CMAKE_PROJECT_NAME} requires at least c++14, please consider installing a newer ROOT version that was compiled with at least c++14")
+endif()
+
+set(CMAKE_CXX_STANDARD ${ROOT_CXX_VERSION})
+message("${BoldBlue}C++ version set to: ${CMAKE_CXX_STANDARD}\n${ColourReset}")
+set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 #----------------------------------------------------------------------------
 # Add g4tools/hbook sources

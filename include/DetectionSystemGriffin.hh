@@ -27,7 +27,7 @@
 // $Id: DetectorConstruction.hh,v 1.1 2010-10-18 15:56:17 maire Exp $
 // GEANT4 tag $Name: geant4-09-04-patch-02 $
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -37,428 +37,430 @@
 
 #include "G4SubtractionSolid.hh"
 #include "G4UnionSolid.hh"
-
+#include "G4AssemblyVolume.hh"
+#include "G4Box.hh"
+#include "G4Trap.hh"
+#include "G4Para.hh"
+#include "G4Cons.hh"
+#include "G4Tubs.hh"
+#include "G4Trd.hh"
+#include "G4Colour.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
-class DetectionSystemGriffin
-{
+class DetectionSystemGriffin {
 public:
-    DetectionSystemGriffin(G4int sel, G4int suppSwitch, G4double detRad, G4int hevimetSel );
-    ~DetectionSystemGriffin();
+   DetectionSystemGriffin(G4int sel, G4int suppSwitch, G4double detRad, G4int hevimetSel);
+   ~DetectionSystemGriffin();
 
-    void Build() ;
-    // For detector specific dead layers
-    void BuildDeadLayerSpecificCrystal(G4int det);
+   void Build();
+   // For detector specific dead layers
+   void BuildDeadLayerSpecificCrystal(G4int det);
 
-    void BuildEverythingButCrystals(G4int det);
-    G4double GetCrystalDistanceFromOrigin() {return fCrystalDistFromOrigin;}
+   void     BuildEverythingButCrystals(G4int det);
+   G4double GetCrystalDistanceFromOrigin() const { return fCrystalDistFromOrigin; }
 
-    G4double TransX(G4double x, G4double y, G4double z, G4double theta, G4double phi);
-    G4double TransY(G4double x, G4double y, G4double z, G4double theta, G4double phi);
-    G4double TransZ(G4double x, G4double z, G4double theta);
+   G4double TransX(G4double x, G4double y, G4double z, G4double theta, G4double phi);
+   G4double TransY(G4double x, G4double y, G4double z, G4double theta, G4double phi);
+   G4double TransZ(G4double x, G4double z, G4double theta);
 
-    // For detector specific dead layers
-    G4int PlaceDeadLayerSpecificCrystal(G4LogicalVolume* exp_hall_log, G4int detector_number, G4int position_number, G4bool posTigress);
-    G4int PlaceEverythingButCrystals(G4LogicalVolume* exp_hall_log, G4int detector_number, G4int position_number, G4bool posTigress);
+   // For detector specific dead layers
+   G4int PlaceDeadLayerSpecificCrystal(G4LogicalVolume* expHallLog, G4int detectorNumber, G4int positionNumber, G4bool posTigress);
+   G4int PlaceEverythingButCrystals(G4LogicalVolume* expHallLog, G4int detectorNumber, G4int positionNumber, G4bool posTigress);
 
-	 void SetDeadLayer(G4int detNum, G4int cryNum, G4double deadLayer) { fGriffinDeadLayers[detNum][cryNum] = deadLayer; }
+   void SetDeadLayer(G4int detNum, G4int cryNum, G4double deadLayer) { fGriffinDeadLayers[detNum][cryNum] = deadLayer; }
 
 private:
-    G4String fSdName0;
-    G4String fSdName1;
-    G4String fSdName2;
-    G4String fSdName3;
-    G4String fSdName4;
-    G4String fSdName5;
-    G4String fColNameGe;
-    G4String fColNameLeftCasing;
-    G4String fColNameRightCasing;
-    G4String fColNameLeftExtension;
-    G4String fColNameRightExtension;
-    G4String fColNameBackPlug;
+   G4String fSdName0;
+   G4String fSdName1;
+   G4String fSdName2;
+   G4String fSdName3;
+   G4String fSdName4;
+   G4String fSdName5;
+   G4String fColNameGe;
+   G4String fColNameLeftCasing;
+   G4String fColNameRightCasing;
+   G4String fColNameLeftExtension;
+   G4String fColNameRightExtension;
+   G4String fColNameBackPlug;
 
-    G4bool fIncludeExtensionSuppressors;
-    G4bool fIncludeSideSuppressors;
-    G4bool fIncludeBackSuppressors;
+   G4String fBackSuppressorMaterial;
+   G4String fBGOMaterial;
 
-    G4String fBackSuppressorMaterial;
-    G4String fBGOMaterial;
+   G4RotationMatrix* fRotateNull;
+   G4ThreeVector     fMoveNull;
 
-    G4RotationMatrix* fRotateNull;
-    G4ThreeVector fMoveNull;
+   G4bool fSurfCheck;
 
-    G4double fCutClearance;
-    G4double fExtraCutLength;
+   G4double fCutClearance;
+   G4double fExtraCutLength;
 
-    G4bool fSurfCheck;
+   G4bool fIncludeExtensionSuppressors;
+   G4bool fIncludeSideSuppressors;
+   G4bool fIncludeBackSuppressors;
 
-    double fCoords[20][5];
-    
-    //Jun 21, 2005, Epapr7.80: modification to the prototype suppressor shield,
-    //since the hevimet collimators they provided were too big, and therefore the
-    //extensions do not come far enough forward
-    G4double fExtensionAccidentalBackShift;
+   std::array<std::array<double, 5>, 20> fCoords;
 
-    G4String fHevimetChoice;
+   //Jun 21, 2005, Epapr7.80: modification to the prototype suppressor shield,
+   //since the hevimet collimators they provided were too big, and therefore the
+   //extensions do not come far enough forward
+   G4double fExtensionAccidentalBackShift;
 
-    //Settings for the suppressor shield
-    G4double fThicknessDouble;
-    G4double fSideThicknessDouble;
-    G4double fExtensionThicknessDouble;
+   G4String fHevimetChoice;
 
-    G4double fRadialDistance;
-    G4int fNumberOfDetectors;
-    G4double fOriginToCrystalDistance;
-    G4bool fDeadLayerIncludeFlag;
-    G4double fInnerDeadLayerThickness;
-    G4double fOuterDeadLayerThickness;
+   //Settings for the suppressor shield
+   G4double fThicknessDouble;
+   G4double fSideThicknessDouble;
+   G4double fExtensionThicknessDouble;
 
-    //Cold Finger
-    G4double fColdFingerOuterShellRadius;
-    G4double fColdFingerShellThickness;
-    G4double fColdFingerShellLength;
-    G4double fRearPlateThickness;
-    G4double fColdFingerEndPlateThickness;
-    G4double fColdFingerRadius;
-    G4double fColdFingerSpace;
-    G4double fColdFingerLength;
-    G4double fCoolantLength;
-    G4double fCoolantRadius;
-    G4double fCoolantThickness;
+   G4double fRadialDistance;
+   G4int    fNumberOfDetectors;
+   G4double fOriginToCrystalDistance;
+   G4bool   fDeadLayerIncludeFlag;
+   G4double fInnerDeadLayerThickness;
+   G4double fOuterDeadLayerThickness;
 
-    //New cooling structures (Jan 2005)
-    G4double fExtraBlockThickness;
-    G4double fExtraBlockDistanceFromBackPlate;
-    G4double fExtraBlockInnerDiameter;
-    G4double fTrianglePostsDistanceFromCrystals;
-    G4double fTrianglePostStartingDepth;
-    G4double fFetAirHoleRadius;
-    G4double fCoolingSideBlockThickness;
-    G4double fCoolingSideBlockWidth;
-    G4double fCoolingSideBlockHorizontalDepth;
-    G4double fStructureMatColdFingerThickness;
-    G4double fStructureMatColdFingerRadius;
-    G4double fCoolingBarThickness;
-    G4double fCoolingBarWidth;
+   //Cold Finger
+   G4double fColdFingerOuterShellRadius;
+   G4double fColdFingerShellThickness;
+   G4double fColdFingerShellLength;
+   G4double fRearPlateThickness;
+   G4double fColdFingerEndPlateThickness;
+   G4double fColdFingerRadius;
+   G4double fColdFingerSpace;
+   G4double fColdFingerLength;
+   G4double fCoolantLength;
+   G4double fCoolantRadius;
+   G4double fCoolantThickness;
 
-    G4int fSuppressorDesign;
-    G4int fSuppressorPositionSelector;
-    G4int fHevimetSelector;
+   //New cooling structures (Jan 2005)
+   G4double fExtraBlockThickness;
+   G4double fExtraBlockDistanceFromBackPlate;
+   G4double fExtraBlockInnerDiameter;
+   G4double fTrianglePostsDistanceFromCrystals;
+   G4double fTrianglePostStartingDepth;
+   G4double fFetAirHoleRadius;
+   G4double fCoolingSideBlockThickness;
+   G4double fCoolingSideBlockWidth;
+   G4double fCoolingSideBlockHorizontalDepth;
+   G4double fStructureMatColdFingerThickness;
+   G4double fStructureMatColdFingerRadius;
+   G4double fCoolingBarThickness;
+   G4double fCoolingBarWidth;
 
-    G4double fForwardInnerRadius;
-    G4double fBackInnerRadius;
+   G4int fSuppressorDesign;
+   G4int fSuppressorPositionSelector;
+   G4int fHevimetSelector;
 
-    G4double fSuppressorForwardRadius;
-    G4double fSuppressorBackRadius;
+   G4double fForwardInnerRadius;
+   G4double fBackInnerRadius;
 
+   G4double fSuppressorForwardRadius;
+   G4double fSuppressorBackRadius;
 
-    // For the optimization of the depth segmentation
-    G4double fDepthSegmentationAdjustment;
+   // For the optimization of the depth segmentation
+   G4double fDepthSegmentationAdjustment;
 
-    //the germanium detector's variables (for one "leaf" of the clover)
-    G4double fGermaniumOuterRadius;
-    G4double fGermaniumHoleRadius;
-    G4double fGermaniumWidth;
-    G4double fGermaniumLength;
-    G4double fGermaniumHoleDistFromFace;
-    G4double fGermaniumDistFromCanFace;
-    G4double fGermaniumBentLength;
-    G4double fGermaniumShift;    		//the amount by which the two sides adjacent to the other
-    //germanium crystals are cut closer to the center
+   //the germanium detector's variables (for one "leaf" of the clover)
+   G4double fGermaniumOuterRadius;
+   G4double fGermaniumHoleRadius;
+   G4double fGermaniumWidth;
+   G4double fGermaniumLength;
+   G4double fGermaniumHoleDistFromFace;
+   G4double fGermaniumDistFromCanFace;
+   G4double fGermaniumBentLength;
+   G4double fGermaniumShift;   //the amount by which the two sides adjacent to the other
+   //germanium crystals are cut closer to the center
 
-    G4double fGermaniumSeparation;  		//the space between the quarter detectors
-    G4double fInterCrystalElectrodeMatThickness;
-    G4double fElectrodeMatStartingDepth;
-    G4double fGermaniumCornerConeEndLength; 	//the ending length of the cones
-    //at the corners of each leaf
-    
-    //basic germanium detector's values
-    G4double fDetectorBlockLength;
-    G4double fDetectorBlockHeight;
-    G4double fDetectorBlockTrapezoidalHeight;
+   G4double fGermaniumSeparation;   //the space between the quarter detectors
+   G4double fInterCrystalElectrodeMatThickness;
+   G4double fElectrodeMatStartingDepth;
+   G4double fGermaniumCornerConeEndLength;   //the ending length of the cones
+   //at the corners of each leaf
 
-    G4double fDetectorTotalWidth;
-    G4double fDetectorTotalLength;
-    G4double fBentEndAngle;
-    G4double fBentEndLength;
-    G4double fCanFaceThickness;
-    G4double fCanSideThickness;
+   //basic germanium detector's values
+   G4double fDetectorBlockLength;
+   G4double fDetectorBlockHeight;
+   G4double fDetectorBlockTrapezoidalHeight;
 
-    G4double fHevimetTipThickness;
-    G4double fHevimetTipAngle;
+   G4double fDetectorTotalWidth;
+   G4double fDetectorTotalLength;
+   G4double fBentEndAngle;
+   G4double fBentEndLength;
+   G4double fCanFaceThickness;
+   G4double fCanSideThickness;
 
-    //Values for the BGO
-    G4double fSuppressorCutExtension;
-    G4double fSuppressorShellThickness;
-    
-    G4double fBackBGOThickness;
-    G4double fBGOChoppedTip;
-    G4double fBGOMovableSpace;
-    G4double fSideSuppressorBackOffset;
-    G4double fSideBGOThickness;
-    G4double fBGOCanSeperation;
-    G4double fSideBGOLength;
-    G4double fSideSuppressorLength;
-    G4double fBGOTrapLength;
-    G4double fSuppressorExtensionThickness;
-    G4double fSuppressorExtensionLength;
-    G4double fSuppressorExtensionAngle;
-    
-    G4double fSuppressorExtensionLengthDet ;
+   G4double fHevimetTipThickness;
+   G4double fHevimetTipAngle;
 
-    //Values for the HeavyMet
-    G4double fHeavyMetThickness;
-    G4double fHeavyMetInsideAngle;
+   //Values for the BGO
+   G4double fSuppressorCutExtension;
+   G4double fSuppressorShellThickness;
 
-    G4double fAirBoxFrontWidth;
-    G4double fAirBoxFrontLength;
-    G4double fAirBoxBackLength;
-    
-    G4double fAirBoxBackLengthDet ;
-    G4double fAirBoxFrontLengthDet ;
-    G4double fAirBoxFrontWidthDet ;
+   G4double fBackBGOThickness;
+   G4double fBGOChoppedTip;
+   G4double fBGOMovableSpace;
+   G4double fSideSuppressorBackOffset;
+   G4double fSideBGOThickness;
+   G4double fBGOCanSeperation;
+   G4double fSideBGOLength;
+   G4double fSideSuppressorLength;
+   G4double fBGOTrapLength;
+   G4double fSuppressorExtensionThickness;
+   G4double fSuppressorExtensionLength;
+   G4double fSuppressorExtensionAngle;
 
-    G4double fShift;
-    G4double fSuppShift ;
+   G4double fSuppressorExtensionLengthDet;
 
-    G4int fCopyNumber;
-    G4int fCopyNumberTwo;
-    G4int fGermaniumCopyNumber;
-    G4int fLeftSuppressorSideCopyNumber;
-    G4int fRightSuppressorSideCopyNumber;
-    G4int fLeftSuppressorExtensionCopyNumber;
-    G4int fRightSuppressorExtensionCopyNumber;
-    G4int fBackSuppressorCopyNumber;
-    
-    G4double fRhombiDiameter;
-    G4double fNewRhombiRadius;
+   //Values for the HeavyMet
+   G4double fHeavyMetThickness;
+   G4double fHeavyMetInsideAngle;
 
-    G4double fNewRhombiRadiusDet;
+   G4double fAirBoxFrontWidth;
+   G4double fAirBoxFrontLength;
+   G4double fAirBoxBackLength;
 
-    G4double fDetectorPositionShift;
-    G4double fAppliedBackShift;
+   G4double fAirBoxBackLengthDet;
+   G4double fAirBoxFrontLengthDet;
+   G4double fAirBoxFrontWidthDet;
 
-    G4int fGermaniumSelector;
-    G4int fCanSelector;
-    G4int fBGOSelector;
-    G4int fColdFingerSelector;
+   G4double fShift;
+   G4double fSuppShift;
 
-    //Redacted parameters/////////////
-    G4double fDetectorPlacementCxn;
-    G4double fTrianglePostDim;
-    G4double fSuppressorExtRightX;
-    G4double fSuppressorExtRightY;
-    G4double fSuppressorExtRightZ;
-    G4double fSuppressorExtLeftX;
-    G4double fSuppressorExtLeftY;
-    G4double fSuppressorExtLeftZ;
-    G4double fWedgeDim;
-    G4double fQuarterDetectorCxn;
-    G4double fQuarterDetectorCxnB;
-    G4String fElectrodeMaterial;
-    G4String fStructureMaterial;
+   G4int fCopyNumber;
+   G4int fCopyNumberTwo;
+   G4int fGermaniumCopyNumber;
+   G4int fLeftSuppressorSideCopyNumber;
+   G4int fRightSuppressorSideCopyNumber;
+   G4int fLeftSuppressorExtensionCopyNumber;
+   G4int fRightSuppressorExtensionCopyNumber;
+   G4int fBackSuppressorCopyNumber;
 
-    // Assembly volumes
-    G4AssemblyVolume* fAssembly;
-    G4AssemblyVolume* fGermaniumAssembly;
-    G4AssemblyVolume* fLeftSuppressorCasingAssembly;
-    G4AssemblyVolume* fRightSuppressorCasingAssembly;
-    G4AssemblyVolume* fLeftSuppressorExtensionAssembly;
-    G4AssemblyVolume* fRightSuppressorExtensionAssembly;
-    G4AssemblyVolume* fSuppressorBackAssembly;
-    // For detector specific dead layers
-    G4AssemblyVolume* fAssemblyCry[4];
-    G4AssemblyVolume* fGermaniumAssemblyCry[4];
-    G4AssemblyVolume* fLeftSuppressorCasingAssemblyCry[4];
-    G4AssemblyVolume* fRightSuppressorCasingAssemblyCry[4];
-    G4AssemblyVolume* fLeftSuppressorExtensionAssemblyCry[4];
-    G4AssemblyVolume* fRightSuppressorExtensionAssemblyCry[4];
-    G4AssemblyVolume* fSuppressorBackAssemblyCry[4];
-    G4AssemblyVolume* fSuppressorShellAssembly;
-    G4AssemblyVolume* fBackAndSideSuppressorShellAssembly ;
-    G4AssemblyVolume* fExtensionSuppressorShellAssembly ;
-    G4AssemblyVolume* fHevimetAssembly ;
-    
+   G4double fRhombiDiameter;
+   G4double fNewRhombiRadius;
 
-    // Logical volumes
-    G4LogicalVolume* fAirBoxLog;
+   G4double fNewRhombiRadiusDet;
 
-    // methods to construct all of the components of the detector
-    void ConstructNewSuppressorCasingWithShells(G4int det);
-    void BuildelectrodeMatElectrodes();
-    void ConstructComplexDetectorBlockWithDeadLayer();
+   G4double fDetectorPositionShift;
+   G4double fAppliedBackShift;
 
-    // For detector specific dead layers
-    void ConstructComplexDetectorBlockWithDetectorSpecificDeadLayer(G4int det, G4int cry);
-    void ConstructNewSuppressorCasingDetectorSpecificDeadLayer(G4int det, G4int cry);
-    void ConstructDetector();
-    void ConstructComplexDetectorBlock();
-    void ConstructColdFinger();
-    void ConstructNewHeavyMet();
+   G4int fGermaniumSelector;
+   G4int fCanSelector;
+   G4int fBGOSelector;
+   G4int fColdFingerSelector;
 
-    //LogicalVolumes used in ConstructBasicDetectorBlock
-    G4LogicalVolume* fGermaniumBlockLog;
+   //Redacted parameters/////////////
+   G4double fDetectorPlacementCxn;
+   G4double fTrianglePostDim;
+   G4double fSuppressorExtRightX;
+   G4double fSuppressorExtRightY;
+   G4double fSuppressorExtRightZ;
+   G4double fSuppressorExtLeftX;
+   G4double fSuppressorExtLeftY;
+   G4double fSuppressorExtLeftZ;
+   G4double fWedgeDim;
+   G4double fQuarterDetectorCxn;
+   G4double fQuarterDetectorCxnB;
+   G4String fElectrodeMaterial;
+   G4String fStructureMaterial;
 
-    //Logical Volumes used in ConstructComplexDetectorBlock:
-    G4LogicalVolume* fGermaniumBlock1Log;
-    G4LogicalVolume* fGermaniumHoleLog;
-    G4LogicalVolume* fInnerDeadLayerLog;
-    G4LogicalVolume* fInnerDeadLayerCapLog;
-    G4LogicalVolume* fOuterDeadLayerLog;
-    
-    G4LogicalVolume* fInterCrystalElectrodeMatBackLog;
-    G4LogicalVolume* fInterCrystalElectrodeMatFrontLog;
-    
-    //Logical Volumes used in ConstructBGOCasing:
-    G4LogicalVolume* fBackBGOLog;
-    G4LogicalVolume* fBGOCasingLog;
+   // Assembly volumes
+   G4AssemblyVolume* fAssembly{nullptr};
+   G4AssemblyVolume* fGermaniumAssembly{nullptr};
+   G4AssemblyVolume* fLeftSuppressorCasingAssembly{nullptr};
+   G4AssemblyVolume* fRightSuppressorCasingAssembly{nullptr};
+   G4AssemblyVolume* fLeftSuppressorExtensionAssembly{nullptr};
+   G4AssemblyVolume* fRightSuppressorExtensionAssembly{nullptr};
+   G4AssemblyVolume* fSuppressorBackAssembly{nullptr};
+   // For detector specific dead layers
+   std::array<G4AssemblyVolume*, 4> fAssemblyCry;
+   std::array<G4AssemblyVolume*, 4> fGermaniumAssemblyCry;
+   std::array<G4AssemblyVolume*, 4> fLeftSuppressorCasingAssemblyCry;
+   std::array<G4AssemblyVolume*, 4> fRightSuppressorCasingAssemblyCry;
+   std::array<G4AssemblyVolume*, 4> fLeftSuppressorExtensionAssemblyCry;
+   std::array<G4AssemblyVolume*, 4> fRightSuppressorExtensionAssemblyCry;
+   std::array<G4AssemblyVolume*, 4> fSuppressorBackAssemblyCry;
+   G4AssemblyVolume*                fSuppressorShellAssembly{nullptr};
+   G4AssemblyVolume*                fBackAndSideSuppressorShellAssembly{nullptr};
+   G4AssemblyVolume*                fExtensionSuppressorShellAssembly{nullptr};
+   G4AssemblyVolume*                fHevimetAssembly{nullptr};
 
-    //Logical Volumes used in ConstructNewSuppressorCasing:
-    G4LogicalVolume* fBackQuarterSuppressorShellLog;
-    G4LogicalVolume* fRightSuppressorShellLog;
-    G4LogicalVolume* fLeftSuppressorShellLog;
-    G4LogicalVolume* fRightSuppressorShellExtensionLog;
-    G4LogicalVolume* fLeftSuppressorShellExtensionLog;
+   // Logical volumes
+   G4LogicalVolume* fAirBoxLog{nullptr};
 
-    G4LogicalVolume* fCapForRightSuppressorLog;
+   // methods to construct all of the components of the detector
+   void ConstructNewSuppressorCasingWithShells(G4int det);
+   void BuildelectrodeMatElectrodes();
+   void ConstructComplexDetectorBlockWithDeadLayer();
 
-    G4LogicalVolume* fBackQuarterSuppressorLog;
-    G4LogicalVolume* fRightSuppressorLog;
-    G4LogicalVolume* fLeftSuppressorLog;
-    G4LogicalVolume* fRightSuppressorExtensionLog;
-    G4LogicalVolume* fLeftSuppressorExtensionLog;
-    
-    //Logical Volumes used in ConstructDetector:
-    G4LogicalVolume* fFrontFaceLog;
-    G4LogicalVolume* fRightBentPieceLog;
-    G4LogicalVolume* fLeftBentPieceLog;
-    G4LogicalVolume* fTopBentPieceLog;
-    G4LogicalVolume* fBottomBentPieceLog;
-    G4LogicalVolume* fRightWedgeLog;
-    G4LogicalVolume* fLeftWedgeLog;
-    G4LogicalVolume* fTopWedgeLog;
-    G4LogicalVolume* fBottomWedgeLog;
-    G4LogicalVolume* fUpperRightConeLog;
-    G4LogicalVolume* fLowerRightConeLog;
-    G4LogicalVolume* fUpperLeftConeLog;
-    G4LogicalVolume* fLowerLeftConeLog;
-    G4LogicalVolume* fUpperRightTubeLog;
-    G4LogicalVolume* fLowerRightTubeLog;
-    G4LogicalVolume* fUpperLeftTubeLog;
-    G4LogicalVolume* fLowerLeftTubeLog;
-    G4LogicalVolume* fRightSidePanelLog;
-    G4LogicalVolume* fLeftSidePanelLog;
-    G4LogicalVolume* fTopSidePanelLog;
-    G4LogicalVolume* fBottomSidePanelLog;
-    G4LogicalVolume* fRearPlateLog;
-    G4LogicalVolume* fFingerShellLog;
-    G4LogicalVolume* fTankLog;
-    G4LogicalVolume* fTankLid1Log;
-    G4LogicalVolume* fTankLid2Log;
-    G4LogicalVolume* fTankLiquidLog;
+   // For detector specific dead layers
+   void ConstructComplexDetectorBlockWithDetectorSpecificDeadLayer(G4int det, G4int cry);
+   void ConstructNewSuppressorCasingDetectorSpecificDeadLayer(G4int det, G4int cry);
+   void ConstructDetector();
+   void ConstructComplexDetectorBlock();
+   void ConstructColdFinger();
+   void ConstructNewHeavyMet();
 
-    //Logical Volumes used in ConstructColdFinger:
-    G4LogicalVolume* fEndPlateLog;
-    G4LogicalVolume* fFingerLog;
-    G4LogicalVolume* fExtraColdBlockLog;
-    G4LogicalVolume* fTrianglePostLog;
-    G4LogicalVolume* fFetAirHoleLog;
-    G4LogicalVolume* fCoolingBarLog;
-    G4LogicalVolume* fCoolingSideBlockLog;
-    G4LogicalVolume* fStructureMatColdFingerLog;
-    
-    //Logical Volumes used in ConstructNewHeavyMet:
-    G4LogicalVolume* fHevimetLog;
+   //LogicalVolumes used in ConstructBasicDetectorBlock
+   G4LogicalVolume* fGermaniumBlockLog{nullptr};
 
-    //internal methods for ConstructCan()
-    G4Box* SquareFrontFace();
-    G4Trap* CornerWedge();
-    G4Para* BentSidePiece();
-    G4Box* OtherBentSidePiece();
-    G4Cons* RoundedEndEdge();
-    G4Tubs* CornerTube();
-    G4Box* SidePanel();
-    G4SubtractionSolid* RearPlate();
-    G4Tubs* ColdFingerShell();
-    G4Tubs* LiquidNitrogenTank();
-    G4Tubs* LiquidNitrogenTankLid();
-    G4Tubs* LiquidNitrogen();
+   //Logical Volumes used in ConstructComplexDetectorBlock:
+   G4LogicalVolume* fGermaniumBlock1Log{nullptr};
+   G4LogicalVolume* fGermaniumHoleLog{nullptr};
+   G4LogicalVolume* fInnerDeadLayerLog{nullptr};
+   G4LogicalVolume* fInnerDeadLayerCapLog{nullptr};
+   G4LogicalVolume* fOuterDeadLayerLog{nullptr};
 
+   G4LogicalVolume* fInterCrystalElectrodeMatBackLog{nullptr};
+   G4LogicalVolume* fInterCrystalElectrodeMatFrontLog{nullptr};
 
-    //internal methods for ConstructBasicDetectorBlock()
-    G4Box* RectangularSegment();
-    G4Trd* TrapezoidalSegment();
+   //Logical Volumes used in ConstructBGOCasing:
+   G4LogicalVolume* fBackBGOLog{nullptr};
+   G4LogicalVolume* fBGOCasingLog{nullptr};
 
-    //internal methods for ConstructComplexDetectorBlock()
-    G4SubtractionSolid* QuarterDetector();
-    // For detector specific dead layers
-    G4SubtractionSolid* QuarterSpecificDeadLayerDetector(G4int det, G4int cry);
+   //Logical Volumes used in ConstructNewSuppressorCasing:
+   G4LogicalVolume* fBackQuarterSuppressorShellLog{nullptr};
+   G4LogicalVolume* fRightSuppressorShellLog{nullptr};
+   G4LogicalVolume* fLeftSuppressorShellLog{nullptr};
+   G4LogicalVolume* fRightSuppressorShellExtensionLog{nullptr};
+   G4LogicalVolume* fLeftSuppressorShellExtensionLog{nullptr};
 
-    //internal methods for ConstructComplexDetectorBlockWithPlastic()
-    G4UnionSolid* InterCrystalelectrodeMatBack();
-    G4UnionSolid* InterCrystalelectrodeMatFront();
-    
-    //internal methods for ConstructColdFinger()
-    G4Tubs* AirHole();
-    G4Tubs* AirHoleCut();
-    G4Box* EndPlate();
-    G4Tubs* Finger();
-    G4SubtractionSolid* ExtraColdBlock();
-    G4Trd* TrianglePost();
-    G4Box* CoolingBar();
-    G4Box* CoolingSideBlock();
-    G4Tubs* StructureMatColdFinger();
-    
-    //internal methods for ConstructBGOCasing()
-    G4SubtractionSolid* BackBGO();
-    G4SubtractionSolid* BGOCasing();
-    G4SubtractionSolid* FrontBGO();
-    G4Trd* SideBGO();
+   G4LogicalVolume* fCapForRightSuppressorLog{nullptr};
 
-    //internal methods for ConstructNewSuppressorCasing()
-    G4SubtractionSolid* BackSuppressorQuarter();
-    G4SubtractionSolid* FrontSlantSuppressor(G4String sidePosition, G4bool choppingSuppressor) ;
-    G4SubtractionSolid* SideSuppressorExtension(G4String sidePosition, G4bool choppingSuppressor) ;
-    G4Trap*             SideSuppressorExtensionUncut() ;
+   G4LogicalVolume* fBackQuarterSuppressorLog{nullptr};
+   G4LogicalVolume* fRightSuppressorLog{nullptr};
+   G4LogicalVolume* fLeftSuppressorLog{nullptr};
+   G4LogicalVolume* fRightSuppressorExtensionLog{nullptr};
+   G4LogicalVolume* fLeftSuppressorExtensionLog{nullptr};
 
-    //internal methods for New SuppressorCasingWithShells
-    G4SubtractionSolid* ShellForBackSuppressorQuarter();
-    G4SubtractionSolid* ShellForFrontSlantSuppressor(G4String sidePosition) ;
-    G4SubtractionSolid* ShellForSuppressorExtension(G4String sidePosition);
+   //Logical Volumes used in ConstructDetector:
+   G4LogicalVolume* fFrontFaceLog{nullptr};
+   G4LogicalVolume* fRightBentPieceLog{nullptr};
+   G4LogicalVolume* fLeftBentPieceLog{nullptr};
+   G4LogicalVolume* fTopBentPieceLog{nullptr};
+   G4LogicalVolume* fBottomBentPieceLog{nullptr};
+   G4LogicalVolume* fRightWedgeLog{nullptr};
+   G4LogicalVolume* fLeftWedgeLog{nullptr};
+   G4LogicalVolume* fTopWedgeLog{nullptr};
+   G4LogicalVolume* fBottomWedgeLog{nullptr};
+   G4LogicalVolume* fUpperRightConeLog{nullptr};
+   G4LogicalVolume* fLowerRightConeLog{nullptr};
+   G4LogicalVolume* fUpperLeftConeLog{nullptr};
+   G4LogicalVolume* fLowerLeftConeLog{nullptr};
+   G4LogicalVolume* fUpperRightTubeLog{nullptr};
+   G4LogicalVolume* fLowerRightTubeLog{nullptr};
+   G4LogicalVolume* fUpperLeftTubeLog{nullptr};
+   G4LogicalVolume* fLowerLeftTubeLog{nullptr};
+   G4LogicalVolume* fRightSidePanelLog{nullptr};
+   G4LogicalVolume* fLeftSidePanelLog{nullptr};
+   G4LogicalVolume* fTopSidePanelLog{nullptr};
+   G4LogicalVolume* fBottomSidePanelLog{nullptr};
+   G4LogicalVolume* fRearPlateLog{nullptr};
+   G4LogicalVolume* fFingerShellLog{nullptr};
+   G4LogicalVolume* fTankLog{nullptr};
+   G4LogicalVolume* fTankLid1Log{nullptr};
+   G4LogicalVolume* fTankLid2Log{nullptr};
+   G4LogicalVolume* fTankLiquidLog{nullptr};
 
-    //internal methods for ConstructNewHeavyMet()
-    G4SubtractionSolid* NewHeavyMet();
+   //Logical Volumes used in ConstructColdFinger:
+   G4LogicalVolume* fEndPlateLog{nullptr};
+   G4LogicalVolume* fFingerLog{nullptr};
+   G4LogicalVolume* fExtraColdBlockLog{nullptr};
+   G4LogicalVolume* fTrianglePostLog{nullptr};
+   G4LogicalVolume* fFetAirHoleLog{nullptr};
+   G4LogicalVolume* fCoolingBarLog{nullptr};
+   G4LogicalVolume* fCoolingSideBlockLog{nullptr};
+   G4LogicalVolume* fStructureMatColdFingerLog{nullptr};
 
-    G4String fCrystalMaterial;
-    G4String fCanMaterial;
-    G4String fVacuumMaterial;
-    G4double fCrystalLengthX;
-    G4double fCrystalLengthY;
-    G4double fCrystalLengthZ;
-    G4double fCrystalInnerRadius;
-    G4double fCrystalOuterRadius;
-    G4double fCanThickness;
-    G4double fCanInnerRadius;
-    G4double fCanLidInnerRadius;
-    G4double fCanLidOuterRadius;
-    G4double fCanFrontLidThickness;
-    G4double fCanBackLidThickness;
-    G4double fCanFaceDistFromOrigin;
-    G4double fCrystalDistFromCanFace;
-    G4double fCrystalDistFromCanBack;
-    G4double fCanLengthZ;
-    G4double fCrystalDistFromOrigin;
+   //Logical Volumes used in ConstructNewHeavyMet:
+   G4LogicalVolume* fHevimetLog{nullptr};
 
-    // For detector specific dead layers
-    G4double fGriffinDeadLayers[16][4];
-    G4Colour fGriffinCrystalColours[4];
-    G4Colour fGriffinDeadLayerColours[4];
+   //internal methods for ConstructCan()
+   G4Box*              SquareFrontFace() const;
+   G4Trap*             CornerWedge() const;
+   G4Para*             BentSidePiece() const;
+   G4Box*              OtherBentSidePiece() const;
+   G4Cons*             RoundedEndEdge() const;
+   G4Tubs*             CornerTube() const;
+   G4Box*              SidePanel() const;
+   G4SubtractionSolid* RearPlate() const;
+   G4Tubs*             ColdFingerShell() const;
+   G4Tubs*             LiquidNitrogenTank() const;
+   G4Tubs*             LiquidNitrogenTankLid() const;
+   G4Tubs*             LiquidNitrogen() const;
 
-    // internal methods
-    void BuildOneDetector(G4int det);
-    //    void PlaceDetector(G4int detectorNumber);
+   //internal methods for ConstructBasicDetectorBlock()
+   G4Box* RectangularSegment() const;
+   G4Trd* TrapezoidalSegment() const;
+
+   //internal methods for ConstructComplexDetectorBlock()
+   G4SubtractionSolid* QuarterDetector() const;
+   // For detector specific dead layers
+   G4SubtractionSolid* QuarterSpecificDeadLayerDetector(G4int det, G4int cry);
+
+   //internal methods for ConstructComplexDetectorBlockWithPlastic()
+   G4UnionSolid* InterCrystalelectrodeMatBack() const;
+   G4UnionSolid* InterCrystalelectrodeMatFront() const;
+
+   //internal methods for ConstructColdFinger()
+   G4Tubs*             AirHole() const;
+   G4Tubs*             AirHoleCut() const;
+   G4Box*              EndPlate() const;
+   G4Tubs*             Finger() const;
+   G4SubtractionSolid* ExtraColdBlock();
+   G4Trd*              TrianglePost() const;
+   G4Box*              CoolingBar() const;
+   G4Box*              CoolingSideBlock() const;
+   G4Tubs*             StructureMatColdFinger() const;
+
+   //internal methods for ConstructBGOCasing()
+   G4SubtractionSolid* BackBGO();
+   G4SubtractionSolid* BGOCasing();
+   G4SubtractionSolid* FrontBGO();
+   G4Trd*              SideBGO();
+
+   //internal methods for ConstructNewSuppressorCasing()
+   G4SubtractionSolid* BackSuppressorQuarter() const;
+   G4SubtractionSolid* FrontSlantSuppressor(const G4String& sidePosition, G4bool choppingSuppressor) const;
+   G4SubtractionSolid* SideSuppressorExtension(const G4String& sidePosition, G4bool choppingSuppressor) const;
+   G4Trap*             SideSuppressorExtensionUncut() const;
+
+   //internal methods for New SuppressorCasingWithShells
+   G4SubtractionSolid* ShellForBackSuppressorQuarter() const;
+   G4SubtractionSolid* ShellForFrontSlantSuppressor(const G4String& sidePosition);
+   G4SubtractionSolid* ShellForSuppressorExtension(const G4String& sidePosition);
+
+   //internal methods for ConstructNewHeavyMet()
+   G4SubtractionSolid* NewHeavyMet() const;
+
+   G4String fCrystalMaterial;
+   G4String fCanMaterial;
+   G4String fVacuumMaterial;
+   G4double fCrystalLengthX;
+   G4double fCrystalLengthY;
+   G4double fCrystalLengthZ;
+   G4double fCrystalInnerRadius;
+   G4double fCrystalOuterRadius;
+   G4double fCanThickness;
+   G4double fCanInnerRadius;
+   G4double fCanLidInnerRadius;
+   G4double fCanLidOuterRadius;
+   G4double fCanFrontLidThickness;
+   G4double fCanBackLidThickness;
+   G4double fCanFaceDistFromOrigin;
+   G4double fCrystalDistFromCanFace;
+   G4double fCrystalDistFromCanBack;
+   G4double fCanLengthZ;
+   G4double fCrystalDistFromOrigin;
+
+   // For detector specific dead layers
+   std::array<std::array<G4double, 4>, 16> fGriffinDeadLayers;
+   std::array<G4Colour, 4>                 fGriffinCrystalColours;
+   std::array<G4Colour, 4>                 fGriffinDeadLayerColours;
+
+   // internal methods
+   void BuildOneDetector(G4int det);
+   //    void PlaceDetector(G4int detectorNumber);
 };
 
 #endif
-
