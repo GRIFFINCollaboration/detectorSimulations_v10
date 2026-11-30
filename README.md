@@ -5,7 +5,7 @@ Please note that in order to respect our non-disclosure agreements, all source c
 
 ## Release
 
-|version | DOI   |
+|version | DOI |
 |--------|------ |
 |1.0.0   | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.1123461.svg)](https://doi.org/10.5281/zenodo.1123461) |
 
