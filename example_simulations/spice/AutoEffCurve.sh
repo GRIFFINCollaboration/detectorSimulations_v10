@@ -1,6 +1,6 @@
 #!/bin/bash
 
-g++ SpiceMiniSort.C `root-config --cflags --libs` -o sMini
+g++ SpiceMiniSort.C "$(root-config --cflags --libs)" -o sMini
 
 ### Because of the complex shape of the efficiency curves
 ### An uneven distribution of points is best, add more points in complex areas
@@ -51,7 +51,7 @@ do
 	#running the sim with macro created here
 	./Griffinv10 spiceauto.mac 
 
-	counts=$(./sMini $E 0.05)
+	counts=$(./sMini "$E" 0.05)
    echo "$E $counts" >> EffPoints.txt
 	mv g4out.root SPICE_"$E".root
 	

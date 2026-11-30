@@ -2,6 +2,7 @@ DetectionSystemGriffinSuppressed.cc
 DetectorConstructionSuppressed.cc
 .DS_Store
 g4out_t*.root
+*.swp
 
 suppressed 
 build
