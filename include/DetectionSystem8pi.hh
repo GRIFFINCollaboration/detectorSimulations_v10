@@ -113,7 +113,6 @@ private:
    G4double fOuterCanInnerRadius;
    G4double fAuxMatLayerFrontSideLength;
 
-
    G4double fElectrodeMatCoolingRodDistFromInnerLid;
    G4double fCoolingRodCoverClearance;
    G4double fOuterCanDistFromInnerCan;
