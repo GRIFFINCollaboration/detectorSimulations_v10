@@ -8,8 +8,8 @@ else
 fi
 
 # if the directory with the suppressed files doesn't exist, clone it
-if [ ! -d $supp_dir ]; then
-	if git clone ssh://git@gitlab.com/GRIFFINCollaboration/suppressed.git $supp_dir; then
+if [ ! -d "$supp_dir" ]; then
+	if git clone ssh://git@gitlab.com/GRIFFINCollaboration/suppressed.git "$supp_dir"; then
 		echo "Successfully cloned the suppressed files!"
 	else
 		echo "Failed to clone the suppressed files. Please check that your gitlab account has the rights to access this project and that your ssh-keys are properly set up!"
@@ -18,11 +18,11 @@ if [ ! -d $supp_dir ]; then
 fi
 
 # to set the link properly, we need to convert the potentially relative path to an absolute path
-supp_dir=$(cd $supp_dir; pwd)
+supp_dir=$(cd "$supp_dir" || exit; pwd)
 
 # check that the two suppressed files exist (in case someone created the directory for the suppressed files but didn't clone)
 if [[ ! -f $supp_dir/DetectionSystemGriffinSuppressed.cc || ! -f $supp_dir/DetectorConstructionSuppressed.cc ]]; then
-	if git clone ssh://git@gitlab.com/GRIFFINCollaboration/suppressed.git $supp_dir; then
+	if git clone ssh://git@gitlab.com/GRIFFINCollaboration/suppressed.git "$supp_dir"; then
 		echo "Successfully cloned the suppressed files!"
 	else
 		echo "Failed to clone the suppressed files. Please check that your gitlab account has the rights to access this project, that your ssh-keys are properly set up, and that $supp_dir is empty!"
@@ -31,8 +31,8 @@ if [[ ! -f $supp_dir/DetectionSystemGriffinSuppressed.cc || ! -f $supp_dir/Detec
 fi
 
 # at this point the directory with the suppressed files should have been set up correctly, so we just need to set the links
-ln -sf $supp_dir/DetectionSystemGriffinSuppressed.cc src/DetectionSystemGriffinSuppressed.cc
-ln -sf $supp_dir/DetectorConstructionSuppressed.cc src/DetectorConstructionSuppressed.cc
+ln -sf "$supp_dir"/DetectionSystemGriffinSuppressed.cc src/DetectionSystemGriffinSuppressed.cc
+ln -sf "$supp_dir"/DetectorConstructionSuppressed.cc src/DetectorConstructionSuppressed.cc
 
 echo "The suppressed files are set up, you can now compile the simulation!"
 

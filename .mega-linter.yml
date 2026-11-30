@@ -12,7 +12,8 @@ CPP_CLANG_FORMAT_FILE_EXTENSIONS:
   - ".C"
 #CPP_CLANG_FORMAT_POST_COMMANDS:
 EXCLUDED_DIRECTORIES:
-  - Sandbox
-  - myAnalysis
+  - suppressed
 # do not ignore files in .gitignore
 IGNORE_GITIGNORED_FILES: false
+# don't run on .mac files
+FILTER_REGEX_EXCLUDE: .*\.mac
