@@ -233,10 +233,10 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
             }
 
             // 	      G4cout<<asin(SinTheta)<<G4endl;
-            G4double SinTheta = sqrt(1. - pow(CosTheta, 2.0));
+            G4double SinTheta = sqrt(1. - std::pow(CosTheta, 2.0));
             G4double Phi      = (2.0 * CLHEP::pi) * G4UniformRand();
 
-            effdirection = G4ThreeVector(SinTheta * cos(Phi), SinTheta * sin(Phi), CosTheta);
+            effdirection = G4ThreeVector(SinTheta * std::cos(Phi), SinTheta * std::sin(Phi), CosTheta);
             // G4cout<<effdirection<<G4endl;
          }
       } else {
@@ -245,7 +245,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
          effRandCosTheta = 2. * G4UniformRand() - 1.0;                     //cos(theta) = 2cos^2(0.5theta)-1 ??
          effRandSinTheta = sqrt(1. - effRandCosTheta * effRandCosTheta);   //from sin^2(theta)+cos^2(theta)=1
          effRandPhi      = (360. * deg) * G4UniformRand();
-         effdirection    = G4ThreeVector(effRandSinTheta * cos(effRandPhi), effRandSinTheta * sin(effRandPhi), effRandCosTheta);
+         effdirection    = G4ThreeVector(effRandSinTheta * std::cos(effRandPhi), effRandSinTheta * std::sin(effRandPhi), effRandCosTheta);
          //converts from Spherical polar(physics def.) to cartesian via (rsin(theta)cos(phi),rsin(theta)cos(phi),rcos(theta)) r=1,unit length
       }
 
@@ -417,8 +417,8 @@ void PrimaryGeneratorAction::GenerateKentuckyPrimaries(G4Event* anEvent)
    // pencil beam shape
    G4double rho   = sqrt(G4UniformRand()) * 5. * mm;
    G4double theta = G4UniformRand() * 2. * M_PI;
-   G4double x     = rho * cos(theta);
-   G4double y     = rho * sin(theta);
+   G4double x     = rho * std::cos(theta);
+   G4double y     = rho * std::sin(theta);
    // uniform distribution over length of gas cell
    G4double z = -31. * mm / 2. + G4UniformRand() * 31. * mm;
 
