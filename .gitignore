@@ -4,6 +4,7 @@ DetectorConstructionSuppressed.cc
 g4out_t*.root
 *.swp
 
+compile_commands.json
 megalinter-reports
 suppressed 
 build
