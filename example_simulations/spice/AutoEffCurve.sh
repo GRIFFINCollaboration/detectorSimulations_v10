@@ -1,4 +1,6 @@
-g++ SpiceMiniSort.C `root-config --cflags --libs` -o sMini
+#!/bin/bash
+
+g++ SpiceMiniSort.C "$(root-config --cflags --libs)" -o sMini
 
 ### Because of the complex shape of the efficiency curves
 ### An uneven distribution of points is best, add more points in complex areas
@@ -17,39 +19,40 @@ echo $NumberOfPoints > EffPoints.txt
 
 for E in $energypoints;
 do
-
 	### Look at helpfile and spice.mac for full details
 
 	### Dont change ###
-	echo "/run/initialize" > spiceauto.mac 
-	echo "/process/em/fluo false" >> spiceauto.mac 
-	echo "/process/em/auger false" >> spiceauto.mac 
-	echo "/process/em/pixe false" >> spiceauto.mac 
-	echo "/DetSys/world/material Vacuum" >> spiceauto.mac 
-	echo "/DetSys/gun/particle e-" >> spiceauto.mac 
-	echo "/DetSys/gun/efficiencyEnergy $E keV" >> spiceauto.mac 
-	echo "/DetSys/gun/BeamSpot 0.5 mm" >> spiceauto.mac 
-	### Dont change ###
+   {
+      echo "/run/initialize"
+      echo "/process/em/fluo false"
+      echo "/process/em/auger false"
+      echo "/process/em/pixe false"
+      echo "/DetSys/world/material Vacuum"
+      echo "/DetSys/gun/particle e-"
+      echo "/DetSys/gun/efficiencyEnergy $E keV"
+      echo "/DetSys/gun/BeamSpot 0.5 mm"
+      ### Dont change ###
 
-	### Select the desired options and the corresponding field file field
-	echo "/DetSys/app/addSpiceTargetChamber MedBunnyCol" >> spiceauto.mac 
-	echo "/DetSys/world/TabMagneticField MagneticField3D.MED.TABLE -1 -45" >> spiceauto.mac 
-	#echo "/DetSys/world/TabMagneticField MagneticField3D.LOW.TABLE -1 -45" >> spiceauto.mac 
-	echo "/DetSys/det/addSpiceDetector" >> spiceauto.mac 
+      ### Select the desired options and the corresponding field file field
+      echo "/DetSys/app/addSpiceTargetChamber MedBunnyCol"
+      echo "/DetSys/world/TabMagneticField MagneticField3D.MED.TABLE -1 -45"
+      #echo "/DetSys/world/TabMagneticField MagneticField3D.LOW.TABLE -1 -45"
+      echo "/DetSys/det/addSpiceDetector"
 
-	### Set target details, thickness in mg/cm2
-	### Position should match options (bunny nominally Z=-8.)
-	echo "/DetSys/gun/position 0.0 0.0 -8. mm " >> spiceauto.mac 
-	echo "/DetSys/app/LayeredTargetAddLayer Gold 1.8" >> spiceauto.mac 
-	echo "/DetSys/gun/TargetLayer 0" >> spiceauto.mac 
+      ### Set target details, thickness in mg/cm2
+      ### Position should match options (bunny nominally Z=-8.)
+      echo "/DetSys/gun/position 0.0 0.0 -8. mm "
+      echo "/DetSys/app/LayeredTargetAddLayer Gold 1.8"
+      echo "/DetSys/gun/TargetLayer 0"
 
-	echo "/run/beamOn $NumberOfPoints" >> spiceauto.mac 
+      echo "/run/beamOn $NumberOfPoints"
+   } > spiceauto.mac 
 
 	#running the sim with macro created here
 	./Griffinv10 spiceauto.mac 
 
-	counts=$(./sMini $E 0.05)
-    echo "$E $counts" >> EffPoints.txt
+	counts=$(./sMini "$E" 0.05)
+   echo "$E $counts" >> EffPoints.txt
 	mv g4out.root SPICE_"$E".root
 	
 done

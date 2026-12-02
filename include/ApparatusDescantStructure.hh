@@ -35,88 +35,87 @@
 #ifndef APPARATUSDESCANTSTRUCTURE_HH
 #define APPARATUSDESCANTSTRUCTURE_HH
 
-#include "G4SystemOfUnits.hh" // new version geant4.10 requires units
+#include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 //#include "G4IntersectionSolid.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 #include "G4SubtractionSolid.hh"
-//#include "G4Sphere.hh"
+#include "G4Colour.hh"
 
 class G4AssemblyVolume;
-class ApparatusDescantStructure
-{
+class ApparatusDescantStructure {
 public:
-    ApparatusDescantStructure();
-    ~ApparatusDescantStructure();
+   ApparatusDescantStructure();
+   ~ApparatusDescantStructure();
 
-    G4int Build();
+   G4int Build();
 
-    G4int PlaceDescantStructure(G4LogicalVolume* expHallLog);
+   G4int PlaceDescantStructure(G4LogicalVolume* expHallLog);
 
 private:
-    // Logical volumes
-    G4LogicalVolume* fDescantStructureLog;
+   // Logical volumes
+   G4LogicalVolume* fDescantStructureLog{nullptr};
 
-    // Assembly volumes
-    G4AssemblyVolume* fAssemblyDescantStructure;
+   // Assembly volumes
+   G4AssemblyVolume* fAssemblyDescantStructure{nullptr};
 
-    G4String fStructureMaterial;
-    G4double fStructureInnerRadius;
-    G4double fStructureOuterRadius;
-    G4double fStartPhi;
-    G4double fDeltaPhi;
-    G4double fStartTheta;
-    G4double fDeltaTheta;
-    G4double fStructureRadialDistance;
+   G4String fStructureMaterial;
+   G4double fStructureInnerRadius{0.};
+   G4double fStructureOuterRadius{0.};
+   G4double fStartPhi{0.};
+   G4double fDeltaPhi{0.};
+   G4double fStartTheta{0.};
+   G4double fDeltaTheta{0.};
+   G4double fStructureRadialDistance{0.};
 
-    //for subtraction polyhedra
-    G4int fNumSides;
-    G4int fNumZplanes;
-    G4double fZPlanes[2];
+   //for subtraction polyhedra
+   G4int                   fNumSides{0};
+   G4int                   fNumZplanes{0};
+   std::array<G4double, 2> fZPlanes;
 
-    G4double fPolyRadiusRed;
-    G4double fInnerRadiusRed[2];
-    G4double fOuterRadiusRed[2];
+   G4double                fPolyRadiusRed{0.};
+   std::array<G4double, 2> fInnerRadiusRed;
+   std::array<G4double, 2> fOuterRadiusRed;
 
-    G4double fPolyRadiusGreenYellow;
-    G4double fInnerRadiusGreenYellow[2];
-    G4double fOuterRadiusGreenYellow[2];
+   G4double                fPolyRadiusGreenYellow{0.};
+   std::array<G4double, 2> fInnerRadiusGreenYellow;
+   std::array<G4double, 2> fOuterRadiusGreenYellow;
 
-    G4double fPolyRadiusWhite;
-    G4double fInnerRadiusWhite[2];
-    G4double fOuterRadiusWhite[2];
+   G4double                fPolyRadiusWhite{0.};
+   std::array<G4double, 2> fInnerRadiusWhite;
+   std::array<G4double, 2> fOuterRadiusWhite;
 
-    //for the subtraction box
-    G4double fSubBoxX, fSubBoxY, fSubBoxZ;
-    G4double fMoveCut;
+   //for the subtraction box
+   G4double fSubBoxX{0.};
+   G4double fSubBoxY{0.};
+   G4double fSubBoxZ{0.};
+   G4double fMoveCut{0.};
 
-    //for back polyhedra
-    G4double fBackRadius;
-    G4double fInnerRadiusBack[2];
-    G4double fOuterRadiusBack[2];
-    G4double fZPlanesBack[2];
+   //for back polyhedra
+   std::array<G4double, 2> fInnerRadiusBack;
+   std::array<G4double, 2> fOuterRadiusBack;
+   std::array<G4double, 2> fZPlanesBack;
 
-    // for subtraction cylinder
-    G4double fMinRadius;
-    G4double fMaxRadius;
-    G4double fHalfLength;
-    G4double fSubtractionStartPhi;
-    G4double fSubtractionDeltaPhi;
+   // for subtraction cylinder
+   G4double fMinRadius{0.};
+   G4double fMaxRadius{0.};
+   G4double fHalfLength{0.};
+   G4double fSubtractionStartPhi{0.};
+   G4double fSubtractionDeltaPhi{0.};
 
-    // The Euler angles from James' MSc thesis which gives us the detector positions
-    // Some of the angles for the green and yellow detectors are wrong in James' thesis,
-    // note the +180 on a few angles.
-    G4double fBlueAlphaBetaGamma[15][3];
-    G4double fGreenAlphaBetaGamma[10][3];
-    G4double fRedAlphaBetaGamma[15][3];
-    G4double fWhiteAlphaBetaGamma[20][3];
-    G4double fYellowAlphaBetaGamma[10][3];
+   // The Euler angles from James' MSc thesis which gives us the detector positions
+   // Some of the angles for the green and yellow detectors are wrong in James' thesis,
+   // note the +180 on a few angles.
+   std::array<std::array<G4double, 3>, 15> fBlueAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 10> fGreenAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 15> fRedAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 20> fWhiteAlphaBetaGamma;
+   std::array<std::array<G4double, 3>, 10> fYellowAlphaBetaGamma;
 
-    // Descant Structure Colour
-    G4Colour fGreyColour;
+   // Descant Structure Colour
+   G4Colour fGreyColour;
 
-    G4int BuildDescantShell();
+   G4int BuildDescantShell();
 };
 
 #endif
-
