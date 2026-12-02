@@ -97,6 +97,8 @@
 /gun/ion 27 60
 #/grdm/nucleusLimits 60 60 27 27 # deprecated command, use one below instead, left for older versions
 /process/had/rdm/nucleusLimits 60 60 27 27
+# this is needed since v11.2, otherwise 60Co won't decay
+/process/had/rdm/thresholdForVeryLongDecayTime 1e60 year
 
 #/gun/particle gamma
 #/DetSys/gun/efficiencyEnergy 1000 keV
