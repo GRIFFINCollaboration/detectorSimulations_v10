@@ -220,10 +220,10 @@ void PhysListHadron::ConstructProcess()
 
    // now light ions
    // light Ion BC
-   //G4BinaryLightIonReaction* theIonBC= new G4BinaryLightIonReaction;
+   //auto* theIonBC= new G4BinaryLightIonReaction;
    //theIonBC->SetMinEnergy(1*MeV);
    //theIonBC->SetMaxEnergy(20*GeV);
-   //G4TripathiCrossSection * TripathiCrossSection= new G4TripathiCrossSection;
+   //auto * TripathiCrossSection= new G4TripathiCrossSection;
    auto* aShen = new G4IonsShenCrossSection;
 
    // deuteron

@@ -76,13 +76,14 @@ private:
    G4int fNumberOfDetectors;
    G4int fNumberOfSegments;
 
+   G4double fDetailViewEndAngle;
+
    G4String fCrystalMaterial;
    G4String fCanMaterial;
    G4String fSealMaterial;
    G4String fDiscMaterial;
    G4String fPackingMaterial;
 
-   G4double fDetailViewEndAngle;
    G4double fCrystalLengthZ;
    G4double fCrystalInnerRadius;
    G4double fCrystalOuterRadius;

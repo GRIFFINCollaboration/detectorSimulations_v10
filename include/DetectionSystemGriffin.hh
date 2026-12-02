@@ -84,20 +84,20 @@ private:
    G4String fColNameRightExtension;
    G4String fColNameBackPlug;
 
-   G4bool fIncludeExtensionSuppressors;
-   G4bool fIncludeSideSuppressors;
-   G4bool fIncludeBackSuppressors;
-
    G4String fBackSuppressorMaterial;
    G4String fBGOMaterial;
 
    G4RotationMatrix* fRotateNull;
    G4ThreeVector     fMoveNull;
 
+   G4bool fSurfCheck;
+
    G4double fCutClearance;
    G4double fExtraCutLength;
 
-   G4bool fSurfCheck;
+   G4bool fIncludeExtensionSuppressors;
+   G4bool fIncludeSideSuppressors;
+   G4bool fIncludeBackSuppressors;
 
    std::array<std::array<double, 5>, 20> fCoords;
 

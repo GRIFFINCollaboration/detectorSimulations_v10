@@ -39,17 +39,17 @@ ApparatusDescantStructure::ApparatusDescantStructure()
      fStartPhi(0. * deg), fDeltaPhi((360. / 5) * deg), fStartTheta(13. * deg), fDeltaTheta(67.8743593 * deg - fStartTheta),
      fStructureRadialDistance(85.75 * cm),
      fNumSides(6), fNumZplanes(2),
-     fInnerRadiusRed({{0. * mm, 0. * mm}}),
      fZPlanes({{-500. * mm, 500. * mm}}),
-     fInnerRadiusWhite({{0. * mm, 0. * mm}}),
+     fInnerRadiusRed({{0. * mm, 0. * mm}}),
      fInnerRadiusGreenYellow({{0. * mm, 0. * mm}}),
+     fInnerRadiusWhite({{0. * mm, 0. * mm}}),
+     // for subtraction box
+     fSubBoxX(1000. * mm), fSubBoxY(1000. * mm), fSubBoxZ(1000. * mm), fMoveCut(100. * mm),
      fInnerRadiusBack({{0. * mm, 0. * mm}}),
      fOuterRadiusBack({{150. * mm, 150. * mm}}),
      fZPlanesBack({{-9. * mm, 9. * mm}}),
      // for cylinder subtraction from back plates
-     fMinRadius(0. * mm), fMaxRadius(50. * mm), fHalfLength(2000. * mm), fSubtractionStartPhi(0. * deg), fSubtractionDeltaPhi(360. * deg),
-     // for subtraction box
-     fSubBoxX(1000. * mm), fSubBoxY(1000. * mm), fSubBoxZ(1000. * mm), fMoveCut(100. * mm)
+     fMinRadius(0. * mm), fMaxRadius(50. * mm), fHalfLength(2000. * mm), fSubtractionStartPhi(0. * deg), fSubtractionDeltaPhi(360. * deg)
 
 {
    // for red polyhedra subtraction
@@ -182,7 +182,7 @@ G4int ApparatusDescantStructure::BuildDescantShell()
 {
    G4ThreeVector move           = G4ThreeVector(0., 0., 0.);
    auto*         rotate         = new G4RotationMatrix;
-   G4int         detectorNumber = 70;
+   G4int             detectorNumber = 70;
    G4int         idx            = 0;
    fStructureRadialDistance     = fStructureOuterRadius + 8. * mm;
 
@@ -191,12 +191,12 @@ G4int ApparatusDescantStructure::BuildDescantShell()
 
    // for construction of main DESCANT shell structure
    auto* alumSphere = new G4Sphere("descant sphere",
-                                   fStructureInnerRadius, fStructureOuterRadius, fStartPhi, fDeltaPhi, fStartTheta, fDeltaTheta);
+                                       fStructureInnerRadius, fStructureOuterRadius, fStartPhi, fDeltaPhi, fStartTheta, fDeltaTheta);
 
    // for the subtraction of each detector shape from the solid shell
    //red - cut
    auto* polyRed = new G4Polyhedra("polyRed", fStartPhi, fDeltaPhi, fNumSides, fNumZplanes, fZPlanes.data(), fInnerRadiusRed.data(), fOuterRadiusRed.data());
-   rotate        = new G4RotationMatrix;
+   rotate               = new G4RotationMatrix;
    rotate->rotateZ(20. * deg);
    fMoveCut = 120. * mm;
    move     = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
@@ -209,31 +209,31 @@ G4int ApparatusDescantStructure::BuildDescantShell()
    //green or yellow before cut
    auto* polyGreenYellow = new G4Polyhedra("polyGreenYellow", fStartPhi, fDeltaPhi, fNumSides, fNumZplanes, fZPlanes.data(), fInnerRadiusGreenYellow.data(), fOuterRadiusGreenYellow.data());
    //green after cut
-   rotate             = new G4RotationMatrix;
+   rotate                           = new G4RotationMatrix;
    fMoveCut           = 65. * mm;
    move               = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
    auto* polyGreenCut = new G4SubtractionSolid("polyGreenCut", polyGreenYellow, subtractionBox, rotate, move);
    //yellow after cut
-   rotate              = new G4RotationMatrix;
+   rotate                            = new G4RotationMatrix;
    fMoveCut            = 65. * mm;
    move                = G4ThreeVector(-fSubBoxX - fMoveCut, 0., 0.);
    auto* polyYellowCut = new G4SubtractionSolid("polyYellowCut", polyGreenYellow, subtractionBox, rotate, move);
 
    // for construction of the back plates of each DESCANT detector
    // general
-   rotate              = new G4RotationMatrix;
+   rotate                            = new G4RotationMatrix;
    move                = G4ThreeVector(0., 0., 0.);
    auto* shellBack     = new G4Polyhedra("shellBack", fStartPhi, fDeltaPhi, fNumSides, fNumZplanes, fZPlanesBack.data(), fInnerRadiusBack.data(), fOuterRadiusBack.data());
    auto* cylinder      = new G4Tubs("cylinder", fMinRadius, fMaxRadius, fHalfLength, fSubtractionStartPhi, fSubtractionDeltaPhi);
    auto* shellBackHole = new G4SubtractionSolid("shellBackWithHoles", shellBack, cylinder, rotate, move);
    // yellow
    fMoveCut              = 90. * mm;
-   rotate                = new G4RotationMatrix;
+   rotate                              = new G4RotationMatrix;
    move                  = G4ThreeVector(-fSubBoxX - fMoveCut, 0., 0.);
    auto* shellBackYellow = new G4SubtractionSolid("shellBackWithHolesYellow", shellBackHole, subtractionBox, rotate, move);
    // green
    fMoveCut             = 90. * mm;
-   rotate               = new G4RotationMatrix;
+   rotate                             = new G4RotationMatrix;
    move                 = G4ThreeVector(fSubBoxX + fMoveCut, 0., 0.);
    auto* shellBackGreen = new G4SubtractionSolid("shellBackWithHolesGreen", shellBackHole, subtractionBox, rotate, move);
 

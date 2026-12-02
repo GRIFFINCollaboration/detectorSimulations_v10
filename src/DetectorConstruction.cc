@@ -104,24 +104,24 @@ bool operator==(const DetectorProperties& lhs, const DetectorProperties& rhs)
 
 DetectorConstruction::DetectorConstruction()
    : fWorldSizeX(10. * m), fWorldSizeY(10. * m), fWorldSizeZ(10. * m),
+     // Shield Selection Default
+     // Include suppressors by default. Back by default (Detector Forward). Chooses whether or not to include a hevimet
+     fUseTigressPositions(false), fDetectorShieldSelect(1), fExtensionSuppressorLocation(0), fHevimetSelector(0),
+     fCustomDetectorNumber(1), fCustomDetectorPosition(1),
      fBoxMat("G4_WATER"), fBoxThickness(0.0 * mm), fBoxInnerDimensions(G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm)),
      fBoxColour(G4ThreeVector(0.0, 0.0, 1.0)),
      fGridMat("G4_WATER"), fGridSize(0.0 * mm), fGridDimensions(G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm)),
      fGridColour(G4ThreeVector(1.0, 0.0, 0.0)),
-     fMatWorldName("G4_AIR"),
      // Generic Target Apparatus
      fSetGenericTargetMaterial(false), fSetGenericTargetDimensions(false), fSetGenericTargetPosition(false),
      // Field Box
      fSetFieldBoxMaterial(false), fSetFieldBoxDimensions(false), fSetFieldBoxPosition(false), fSetFieldBoxMagneticField(false),
-     // Shield Selection Default
-     // Include suppressors by default. Back by default (Detector Forward). Chooses whether or not to include a hevimet
-     fUseTigressPositions(false), fDetectorShieldSelect(1), fExtensionSuppressorLocation(0), fHevimetSelector(0),   //
-     fCustomDetectorNumber(1), fCustomDetectorPosition(1),                                                          // posNum
+     fMatWorldName("G4_AIR"),
+     fApparatusLayeredTarget(nullptr),
      // create commands for interactive definition
      fDetectorMessenger(new DetectorMessenger(this)),
      fGriffinDetectorsMapIndex(0), fGriffinDetectorsMap{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
      fDescantColor("white"), fDescantRotation{M_PI, 0., 0.},
-     fApparatusLayeredTarget(nullptr),
      fGridCell(false), fGriffin(false), fLaBr(false), fAncBgo(false), fNaI(false), fSceptar(false), fEightPi(false),
      fSpice(false), fPaces(false), fDescant(false), fTestcan(false),
      fTrifWindowThickness(6 * um), fTrifDegraderThickness(0), fTrifDegraderMat("G4_Al"), fTrifAluminised(true), fTrifFlatWindow(false)

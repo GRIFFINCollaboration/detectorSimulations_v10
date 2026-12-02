@@ -100,20 +100,20 @@ private:
    // parameters for the annular  //
    // planar detector crystal     //
    //-----------------------------//
-   G4double fSiDetCrystalThickness;
    G4double fSiDetCrystalOuterDiameter;
    G4double fSiDetCrystalInnerDiameter;
    G4double fSiDetCrystalActiveInnerDiameter;
    G4double fSiDetCrystalActiveOuterDiameter;
    G4double fSiDetRingRadii;
+   G4double fSiDetCrystalThickness;
    G4int    fSiDetRadialSegments;
    G4int    fSiDetPhiSegments;
 
    //-------------------------------//
    // parameters for the guard ring //
    //-------------------------------//
-   G4double fSiDetGuardRingInnerDiameter;
    G4double fSiDetGuardRingOuterDiameter;
+   G4double fSiDetGuardRingInnerDiameter;
 
    //------------------------------------------------//
    // internal methods in Build()

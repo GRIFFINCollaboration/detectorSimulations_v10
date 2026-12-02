@@ -28,10 +28,11 @@
 
 ApparatusGriffinStructure::ApparatusGriffinStructure()
    : fStructureMaterial("G4_Al"), fRodMaterial("G4_STAINLESS-STEEL"), fInnerDistanceToSquareFace(470.0 * mm), fSquareAndTriangleFaceThickness(95.0 * mm),
-     fSquareHoleLength(314.0 * mm), fSquareHoleRoundedEdgeRadius(20.0 * mm), fTriangleOuterHoleRadius(120.65 * mm), fTriangleInnerHoleRadius(101.7 * mm),
-     fSquareRodHoleRadius((31.75 * mm) / 2.0), fSquareRodHoleInnerRadius(568.14 * mm), fSquareRodPositionFromCenterOfSquareFace((350.0 * mm) / 2.0),
+     fSquareHoleLength(314.0 * mm), fSquareHoleRoundedEdgeRadius(20.0 * mm), fSquareRodHoleRadius((31.75 * mm) / 2.0),
+     fSquareRodHoleInnerRadius(568.14 * mm), fSquareRodPositionFromCenterOfSquareFace((350.0 * mm) / 2.0),
      fSquareRodTotalLength(570.0 * mm), fSquareBgoCutLength((118.5 * mm) * 2.0), fSquareBgoCutWidth(30.0 * mm), fSquareSquareAngle(144.74 * deg),
-     fSquareTriangleAngle(135.0 * deg), fLargeRingFrameInnerRadius(850.0 * mm), fLargeRingFrameOuterRadius(1100.0 * mm),
+     fSquareTriangleAngle(135.0 * deg), fTriangleOuterHoleRadius(120.65 * mm), fTriangleInnerHoleRadius(101.7 * mm),
+     fLargeRingFrameInnerRadius(850.0 * mm), fLargeRingFrameOuterRadius(1100.0 * mm),
      fLargeRingFrameThickness(50.8 * mm), fLargeRingFrameZPosition(240.0 * mm), fTriangleThetaAngle(54.735610317245360 * deg),
      // Check surfaces to determine any problematic overlaps. Turn this on to have Geant4 check the surfaces.
      // Do not leave this on, it will slow the DetectorConstruction process!
@@ -209,7 +210,7 @@ G4int ApparatusGriffinStructure::Build()
 
 G4int ApparatusGriffinStructure::Place(G4LogicalVolume* expHallLog, G4int selector)
 {
-   G4ThreeVector move   = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
+   G4ThreeVector     move   = G4ThreeVector(0.0 * mm, 0.0 * mm, 0.0 * mm);
    auto*         rotate = new G4RotationMatrix;
 
    G4double alpha = 0.;
@@ -333,7 +334,7 @@ G4int ApparatusGriffinStructure::BuildSquarePiece()
 G4int ApparatusGriffinStructure::BuildTrianglePiece()
 {
    G4Material* material = G4Material::GetMaterial(fStructureMaterial);
-   if(material != nullptr) {
+   if(material == nullptr) {
       G4cout << " ----> Material " << fStructureMaterial << " not found, cannot build the triangle piece! " << G4endl;
       return 0;
    }
@@ -445,8 +446,8 @@ G4SubtractionSolid* ApparatusGriffinStructure::SquarePiece() const
 {
    G4double innerRadius = 0.;
    G4double outerRadius = 0.;
-   G4double startPhi    = 0.0 * deg;
-   G4double endPhi      = 360.0 * deg;
+   G4double startPhi = 0.0 * deg;
+   G4double endPhi   = 360.0 * deg;
 
    G4double r           = fInnerDistanceToSquareFace + fSquareAndTriangleFaceThickness / 2.0;   // to centre of square solid
    G4double x           = r * tan(22.5 * deg);                                                  // half length of square side

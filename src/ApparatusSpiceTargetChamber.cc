@@ -51,14 +51,13 @@ G4double ApparatusSpiceTargetChamber::fTargetChamberDistanceFromTarget = 1 * CLH
 // The rods connecting the two have been set such that they match and an error statement prints if distance changed.
 
 ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //parameter chooses which lens is in place.
-   : fMagnetChamberClampMaterial("Peek"), fDownstreamConeMaterial("Aluminum"), fTargetChamberMaterial("Delrin"),
-     fElectroBoxMaterial("Aluminum"), fColdFingerMaterial("Copper"), fS3CableCaseMaterial("Delrin"),
-     fMagnetMaterial("NdFeB"), fPhotonShieldLayerOneMaterial("WTa"), fPhotonShieldLayerTwoMaterial("Tin"),
-     fPhotonShieldLayerThreeMaterial("Copper"), fPsClampMaterial("Aluminum"), fShieldCoverMaterial("Kapton"),
-     fMagnetCoverMaterial("Peek"), fPSBoltMaterial("Brass"), fTargetWheelMaterial("Aluminum"),
-     fTargetWheelGearMaterialA("Delrin"), fTargetWheelGearMaterialB("Aluminum"), fGearPlateMaterial("Aluminum"),
-     fTargetMountPlateMaterial("Peek"), fGearStickMaterial("Peek"), fConicalCollimatorMaterial("WTa"),
-     fXRayInsertMaterial("Copper"),
+   : fMagnetMaterial("NdFeB"), fTargetChamberMaterial("Delrin"), fDownstreamConeMaterial("Aluminum"),
+     fPhotonShieldLayerOneMaterial("WTa"), fPhotonShieldLayerTwoMaterial("Tin"), fPhotonShieldLayerThreeMaterial("Copper"),
+     fPsClampMaterial("Aluminum"), fMagnetChamberClampMaterial("Peek"), fTargetWheelMaterial("Aluminum"),
+     fGearStickMaterial("Peek"), fTargetWheelGearMaterialA("Delrin"), fTargetWheelGearMaterialB("Aluminum"),
+     fGearPlateMaterial("Aluminum"), fTargetMountPlateMaterial("Peek"), fElectroBoxMaterial("Aluminum"),
+     fPSBoltMaterial("Brass"), fShieldCoverMaterial("Kapton"), fMagnetCoverMaterial("Peek"), fColdFingerMaterial("Copper"),
+     fS3CableCaseMaterial("Delrin"), fConicalCollimatorMaterial("WTa"), fXRayInsertMaterial("Copper"),
      //-----------------------------
      // Dimensions of Target Chamber
      //-----------------------------
@@ -67,7 +66,7 @@ ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //p
      fTargetChamberMagnetIndent(3 * CLHEP::mm),
      fTargetChamberCylinderLipInnerRadius(48 * CLHEP::mm), fTargetChamberCylinderLipThickness(6 * CLHEP::mm), fTargetChamberCylinderDetOuterRadius(128 * CLHEP::mm),
      fTargetChamberCylinderDetThickness(10 * CLHEP::mm), fTargetChamberCylinderHoleLength(32 * CLHEP::mm), fTargetChamberCylinderHoleBreadth(17.7 * CLHEP::mm),
-     fTargetChamberCylinderHoleDistanceY(31.39 * CLHEP::mm), fTargetChamberCylinderHoleDistanceX(74.64 * CLHEP::mm),
+     fTargetChamberCylinderHoleDistanceX(74.64 * CLHEP::mm), fTargetChamberCylinderHoleDistanceY(31.39 * CLHEP::mm),
      // Sphere
      fTargetChamberSphereInnerRadius(97 * CLHEP::mm), fTargetChamberSphereOuterRadius(102 * CLHEP::mm), fTargetChamberSphereCentre(6 * CLHEP::mm),
      fTargetChamberSphereCuttingOuterRadius(21 * CLHEP::mm), fTargetChamberSphereCutOffPoint(92.8 * CLHEP::mm),
@@ -75,28 +74,15 @@ ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //p
      fFrontRingInnerRadius(15 * CLHEP::mm), fFrontRingOuterRadius(34 * CLHEP::mm), fFrontRingLength(11.4 * CLHEP::mm),
      fFrontRingCylinderOuterRadius(19 * CLHEP::mm), fFrontRingCylinderLength(52.607 * CLHEP::mm),
      fConeFrontInnerRad(48.801 * CLHEP::mm), fConeFrontOuterRad(52.801 * CLHEP::mm), fConeLength(92.868 * CLHEP::mm),
-     // -------------------------
-     // Dimensions of ElectroBox
-     // -------------------------
-     fElectroboxOuterBoxLength(269 * CLHEP::mm), fElectroboxInnerBoxLength(243.5 * CLHEP::mm), fElectroboxMidLength(660 * CLHEP::mm),
-     fElectroboxLipLength(21.5 * CLHEP::mm), fElectroboxLipInnerRadius(102 * CLHEP::mm), fElectroboxZOffset(-90 * CLHEP::mm),
-     // -------------------------
-     // Dimensions of ColdFinger
-     // -------------------------
-     fColdfingerThickness(8 * CLHEP::mm), fColdfingerLength(150 * CLHEP::mm), fColdfingerWidth(200 * CLHEP::mm),
-     fColdfingerZOffset(-130 * CLHEP::mm), fColdfingerHoleRadius(10 * CLHEP::mm),
-     // ----------------------
-     // Dimensions of Beam Pipe
-     // -----------------------
-     fPipeInnerRadius(5.0 * CLHEP::mm), fPipeOuterRadius(16.0 * CLHEP::mm), fPipeZLength(30.0 * CLHEP::mm),
      // --------------------------
      // Dimensions of Target Wheel
      // --------------------------
-     fTargetWheelRotation(30 * CLHEP::deg), fTargetWheelHoleSpaceAng(60 * CLHEP::deg), fTargetWheelRadius(40 * CLHEP::mm),
+     fTargetWheelRotation(30 * CLHEP::deg), fTargetWheelRadius(40 * CLHEP::mm),
      fTargetWheelThickness(3.1 * CLHEP::mm), fTargetWheelIndentRadius(28.9 * CLHEP::mm),
-     fTargetWheelExtLength(13.5 * CLHEP::mm), fTargetWheelExtInnerRad1(32 * CLHEP::mm), fTargetWheelExtInnerRad2(38 * CLHEP::mm),
-     fTargetWheelExtBaseRad(48.6 * CLHEP::mm), fTargetWheelExtTargLip(3 * CLHEP::mm), fTargetWheelExtBaseLip(3.2 * CLHEP::mm),
-     fTargetOffsetRadius(15 * CLHEP::mm),
+     fTargetOffsetRadius(15 * CLHEP::mm), fTargetWheelHoleSpaceAng(60 * CLHEP::deg),
+     fTargetWheelExtInnerRad1(32 * CLHEP::mm), fTargetWheelExtInnerRad2(38 * CLHEP::mm),
+     fTargetWheelExtBaseRad(48.6 * CLHEP::mm), fTargetWheelExtLength(13.5 * CLHEP::mm),
+     fTargetWheelExtTargLip(3 * CLHEP::mm), fTargetWheelExtBaseLip(3.2 * CLHEP::mm),
      // Mount Plate
      fTargetMountPlateRadius(87 * CLHEP::mm), fTargetMountPlateThickness(5 * CLHEP::mm), fTargetMountPlateCutDepth(3.1 * CLHEP::mm),
      fTargetMountPlateHoleRad(40 * CLHEP::mm),
@@ -116,20 +102,12 @@ ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //p
      fBunnyTargetThickness(0.5 * CLHEP::mm), fBunnyRodLength(7.5 * CLHEP::mm),
      fEvapTargetThickness(0.5 * CLHEP::mm), fEvapTargetRadius(9.0 * CLHEP::mm), fEvapTargetInner(4.0 * CLHEP::mm), fEvapTargetTabWidth(14.0 * CLHEP::mm),
      fEvapTargetTabExtra(0.5 * CLHEP::mm), fEvapTargetTabIndent(1.6 * CLHEP::mm), fEvapTargetScrewRad(2.0 * CLHEP::mm), fEvapTargetScrewHeight(1.6 * CLHEP::mm),
-     // ------------------------------------------
-     // Dimensions of Magnet Cover
-     // ------------------------------------------
-     fPsClampThicknessTop(1.5 * CLHEP::mm), fPsClampThicknessBottom(4 * mm), fPsClampThicknessCut(1 * CLHEP::mm), fPsClampThicknessInner(3 * CLHEP::mm),
-     fPsClampThicknessOuter(-4.9 * CLHEP::mm), fPsClampThicknessFace(1 * CLHEP::mm),
-     // Note both Magnets & Magnet Cover overlap with Target Chamber
-     // This was much easier than making the relevant cut-outs of Target Chamber & Magnet Cover
-     // The exposed not overlapped geometries are correct as a result.
-     //---------------------
-     // Dimensions of Magnet
-     //---------------------
-     fPlateOneThickness(3 * CLHEP::mm), fPlateOneLength(75 * CLHEP::mm), fPlateOneHeight(50 * CLHEP::mm), fPlateOneLowerHeight(20 * CLHEP::mm),
-     fCuttingBoxAngle(60 * CLHEP::deg),
-     fMagnetRadiusClampOffset(2.4 * CLHEP::mm),
+     //----------------------------
+     // Dimensions of Photon Shield
+     //----------------------------
+     fPhotonShieldFrontRadius(13.889 * CLHEP::mm), fPhotonShieldBackRadius(26.031 * CLHEP::mm), fPhotonShieldInnerRadius(5. * CLHEP::mm), fPhotonShieldLength(30. * CLHEP::mm),
+     fPhotonShieldLayerOneThickness(25 * CLHEP::mm), fPhotonShieldLayerTwoThickness(4 * CLHEP::mm),
+     fPhotonShieldLayerThreeThickness(fPhotonShieldLength - fPhotonShieldLayerOneThickness - fPhotonShieldLayerTwoThickness),
      // ----------------------------------
      // Dimensions of Photon Shield Clamps
      // ----------------------------------
@@ -140,26 +118,43 @@ ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //p
      // ---------------------------------
      fPsBoltHoleRadius(1.7 * CLHEP::mm), fPsBoltPlaceRadius(9 * CLHEP::mm), fPsBoltLength(50 * CLHEP::mm), fPsBoltRadius(1.5 * CLHEP::mm),
      fPsBoltBackShield(10.5 * CLHEP::mm), fPsNutLength(2.4 * CLHEP::mm), fPsNutRad(3.15 * CLHEP::mm),
+     // Note both Magnets & Magnet Cover overlap with Target Chamber
+     // This was much easier than making the relevant cut-outs of Target Chamber & Magnet Cover
+     // The exposed not overlapped geometries are correct as a result.
+     //---------------------
+     // Dimensions of Magnet
+     //---------------------
+     fPlateOneThickness(3 * CLHEP::mm), fPlateOneLength(75 * CLHEP::mm), fPlateOneHeight(50 * CLHEP::mm), fPlateOneLowerHeight(20 * CLHEP::mm),
+     fCuttingBoxAngle(60 * CLHEP::deg),
+     fMagnetRadiusClampOffset(2.4 * CLHEP::mm),
+     // ------------------------------------------
+     // Dimensions of Magnet Cover
+     // ------------------------------------------
+     fPsClampThicknessTop(1.5 * CLHEP::mm), fPsClampThicknessBottom(4 * mm), fPsClampThicknessCut(1 * CLHEP::mm), fPsClampThicknessInner(3 * CLHEP::mm),
+     fPsClampThicknessOuter(-4.9 * CLHEP::mm), fPsClampThicknessFace(1 * CLHEP::mm),
+     fPsClampTabHeight(fPhotonShieldLength),
+     // -------------------------
+     // Dimensions of ElectroBox
+     // -------------------------
+     fElectroboxOuterBoxLength(269 * CLHEP::mm), fElectroboxInnerBoxLength(243.5 * CLHEP::mm), fElectroboxMidLength(660 * CLHEP::mm),
+     fElectroboxLipLength(21.5 * CLHEP::mm), fElectroboxLipInnerRadius(102 * CLHEP::mm), fElectroboxZOffset(-90 * CLHEP::mm),
+     // -------------------------
+     // Dimensions of ColdFinger
+     // -------------------------
+     fColdfingerThickness(8 * CLHEP::mm), fColdfingerLength(150 * CLHEP::mm), fColdfingerWidth(200 * CLHEP::mm),
+     fColdfingerZOffset(-130 * CLHEP::mm), fColdfingerHoleRadius(10 * CLHEP::mm),
      // ------------------------------
      // Dimensions of Kapton Coatings
      // ------------------------------
      fShieldCoatingThickness(0.2 * CLHEP::mm),
-     // --------------------------
-     // Dimensions of Source
-     // --------------------------
-     fEffSourceHolderHeight(8.7 * CLHEP::mm), fEffSourceHolderRad(15.875 * CLHEP::mm), fEffSourceHolderInner(9.475 * CLHEP::mm), fEffSourceHoldPocket(3.4 * CLHEP::mm),
-     fEffSourceHoldPocketRad(12.75 * CLHEP::mm), fEffSourceScrewRad(1.9 * CLHEP::mm), fEffSourceScrewHeight(1.9 * CLHEP::mm),
-     fMEezagSourceHeight(3.18 * CLHEP::mm), fMEezagSourceRad(12.2 * CLHEP::mm), fMEezagSourceWall(0.5 * CLHEP::mm), fMEezagSourceRim(3. * CLHEP::mm),
-     fBracketSideLength(19.5 * mm), fBracketBackLength(30.7 * mm), fBracketDepth(3.2 * mm), fBracketBackWidth(3.5 * mm), fBracketSideWidth(4.0 * mm),
-     fBracketoffset(2.95 * mm), fBracketAngle(180. * CLHEP::deg), fBracketScrewRad(2.9 * mm), fBracketScrewHeight(2.5 * mm),
-     //----------------------------
-     // Dimensions of Photon Shield
-     //----------------------------
-     fPhotonShieldFrontRadius(13.889 * CLHEP::mm), fPhotonShieldBackRadius(26.031 * CLHEP::mm), fPhotonShieldLength(30. * CLHEP::mm), fPhotonShieldInnerRadius(5. * CLHEP::mm),
-     fPhotonShieldBackFacePos(-(fMagDistanceFromTarget + fPlateOneHeight + fPsClampThicknessBottom)),
-     fPhotonShieldLayerOneThickness(25 * CLHEP::mm), fPhotonShieldLayerTwoThickness(4 * CLHEP::mm),
-     fPhotonShieldLayerThreeThickness(fPhotonShieldLength - fPhotonShieldLayerOneThickness - fPhotonShieldLayerTwoThickness),
-     fPsClampTabHeight(fPhotonShieldLength),
+     // -------------------------------------
+     // individual offsets for visualisation
+     // -------------------------------------
+     fFrontDomeOffset(0 * CLHEP::mm), fMiddleRingOffset(0 * CLHEP::mm), fBackDetAndAlBoxOffset(0 * CLHEP::mm),
+     // ----------------------
+     // Dimensions of Beam Pipe
+     // -----------------------
+     fPipeInnerRadius(5.0 * CLHEP::mm), fPipeOuterRadius(16.0 * CLHEP::mm), fPipeZLength(30.0 * CLHEP::mm),
      // --------------------------------
      // Dimensions of Conical Collimator
      // --------------------------------
@@ -170,12 +165,17 @@ ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //p
      // Dimensions of X-ray Insert
      // --------------------------
      fInsertCylOuterRadius(8.5 * CLHEP::mm), fInsertCylInnerRadius(4.55 * CLHEP::mm), fInsertCylZLength(3.2 * CLHEP::mm),
+     fInsertEdgeZLength(3.4 * CLHEP::mm), fInsertHoleRadius(2 * CLHEP::mm),
      fInsertConeZLength(3.0 * CLHEP::mm), fInsertConeR1(3.15 * CLHEP::mm), fInsertConeR2(3.68 * CLHEP::mm),
-     fInsertEdgeAngle(37.275 * CLHEP::deg), fInsertEdgeZLength(3.4 * CLHEP::mm), fInsertHoleRadius(2 * CLHEP::mm),
-     // -------------------------------------
-     // individual offsets for visualisation
-     // -------------------------------------
-     fFrontDomeOffset(0 * CLHEP::mm), fMiddleRingOffset(0 * CLHEP::mm), fBackDetAndAlBoxOffset(0 * CLHEP::mm)
+     fInsertEdgeAngle(37.275 * CLHEP::deg),
+     // --------------------------
+     // Dimensions of Source
+     // --------------------------
+     fEffSourceHolderHeight(8.7 * CLHEP::mm), fEffSourceHolderRad(15.875 * CLHEP::mm), fEffSourceHolderInner(9.475 * CLHEP::mm), fEffSourceHoldPocket(3.4 * CLHEP::mm),
+     fEffSourceHoldPocketRad(12.75 * CLHEP::mm), fEffSourceScrewRad(1.9 * CLHEP::mm), fEffSourceScrewHeight(1.9 * CLHEP::mm),
+     fMEezagSourceHeight(3.18 * CLHEP::mm), fMEezagSourceRad(12.2 * CLHEP::mm), fMEezagSourceWall(0.5 * CLHEP::mm), fMEezagSourceRim(3. * CLHEP::mm),
+     fBracketSideLength(19.5 * mm), fBracketBackLength(30.7 * mm), fBracketDepth(3.2 * mm), fBracketBackWidth(3.5 * mm), fBracketSideWidth(4.0 * mm),
+     fBracketoffset(2.95 * mm), fBracketAngle(180. * CLHEP::deg), fBracketScrewRad(2.9 * mm), fBracketScrewHeight(2.5 * mm)
 {
    G4StrUtil::to_lower(Options);
    G4cout << G4endl << "SPICE Command String : " << Options;
@@ -211,8 +211,8 @@ ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //p
       fBunny = true;
       G4cout << G4endl << " Building Bunny-ear Target Pedestals.";
    }
-
    G4cout << G4endl;
+
    if(fSource) { fTargetMountPlateMaterial = "Aluminum"; }
 
    fTargetMountPlateZOffset = fTargetWheelFaceZ + fTargetWheelThickness + fTargetWheelExtLength - fTargetMountPlateCutDepth + fTargetMountPlateThickness / 2.;
@@ -243,6 +243,7 @@ ApparatusSpiceTargetChamber::ApparatusSpiceTargetChamber(G4String Options)   //p
 
    //Z direction of magnet nearest edge to Z=0 mm (actual target may be elsewhere)
    fMagDistanceFromTarget = fTargetChamberDistanceFromTarget + fTargetChamberCylinderLipThickness - fTargetChamberMagnetIndent;
+   fPhotonShieldBackFacePos = -(fMagDistanceFromTarget + fPlateOneHeight + fPsClampThicknessBottom);
 
    //Radial distance to the outer edge of the magnet
    fPlateOneEdgeX = (fTargetChamberCylinderFlatRadius - fPlateOneLength - fMagnetRadiusClampOffset);

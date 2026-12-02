@@ -55,10 +55,10 @@
 
 PrimaryGeneratorAction::PrimaryGeneratorAction(HistoManager* histoManager)
    : fParticleGun(new G4ParticleGun(1)),
-     //create a messenger for this class
-     fGunMessenger(new PrimaryGeneratorMessenger(this)),
      fDetector(histoManager->GetDetectorConstruction()),
      fHistoManager(histoManager),
+     //create a messenger for this class
+     fGunMessenger(new PrimaryGeneratorMessenger(this)),
      //defaults for gun properties
      fNumberOfDecayingLaBrDetectors(0), fEffEnergy(0.0), fEffDirection{0.0 * mm, 0.0 * mm, 0.0 * mm},
      fEffDirectionBool(false), fEffPositionBool(false), fEffParticleBool(false), fEffPolarization(false),
@@ -86,6 +86,10 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
+   if(fAngularCorrelation != AcType::NoAngularCorrelation) {
+      return GenerateAngularCorrelation(anEvent);
+   }
+
    if(fKentucky != nullptr) {
       return GenerateKentuckyPrimaries(anEvent);
    }
@@ -103,7 +107,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       // We need to figure out how atoms of La are in our simulation.
       // Of the total number of La atoms, 0.08881(71)% are 139La and are radioative.
       // Calculated activity = 146.82908820569 Bq
-      G4int detnumber = 0;
+      G4int    detnumber = 0;
 
       // Choose random detector
       // this is done in a weird way, why not just use numberOfDecayingLaBrDetectors*G4UniformRand() and cast it to a integer?
@@ -120,8 +124,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
       // Choose energy
       // 33.6% Beta Decay 788.742 keV Gamma-ray and 66.4% EC Decay 1435.795 keV Gamma-Ray
-      prob                  = 0.336;
-      sumProb               = 0;
+      prob    = 0.336;
+      sumProb = 0;
       G4double thisEnergy   = 0.;
       G4double randomEnergy = G4UniformRand();
 
@@ -416,7 +420,7 @@ void PrimaryGeneratorAction::GenerateKentuckyPrimaries(G4Event* anEvent)
    // calculate the position in the gas cell (depending on the size of the gas cell)
    // pencil beam shape
    G4double rho   = sqrt(G4UniformRand()) * 5. * mm;
-   G4double theta = G4UniformRand() * 2. * M_PI;
+   G4double theta = G4UniformRand() * 2. * M_PI * radian;
    G4double x     = rho * std::cos(theta);
    G4double y     = rho * std::sin(theta);
    // uniform distribution over length of gas cell
@@ -441,6 +445,82 @@ void PrimaryGeneratorAction::GenerateKentuckyPrimaries(G4Event* anEvent)
 
    // fire gun
    fParticleGun->GeneratePrimaryVertex(anEvent);
+}
+
+void PrimaryGeneratorAction::GenerateAngularCorrelation(G4Event* anEvent)
+{
+   // first ("feeding") gamma ray is always isotropical
+   // second ones direction depends on the fAngularCorrelation selected and the direction of the first gamma ray
+   // position is always the origin
+
+   fParticleGun->SetParticleDefinition(G4ParticleTable::GetParticleTable()->FindParticle("gamma"));
+
+   G4ThreeVector origin(0., 0., 0.);
+   fParticleGun->SetParticlePosition(origin);
+   fParticleGun->SetParticleEnergy(fEnergyFeeding);
+
+   G4double theta = std::acos(2. * G4UniformRand() - 1.) * radian;
+   G4double phi   = G4UniformRand() * 2. * M_PI * radian;
+
+   G4ThreeVector direction1(0., 0., 1.);
+   direction1.setTheta(theta);
+   direction1.setPhi(phi);
+
+   fParticleGun->SetParticleMomentumDirection(direction1);
+   fParticleGun->GeneratePrimaryVertex(anEvent);
+   if(fVerbosityLevel > 0) {
+      G4cout << __PRETTY_FUNCTION__ << ": created first gamma with energy " << fEnergyFeeding / keV << " keV, theta " << theta << ", and phi " << phi << G4endl;
+   }
+
+   // second gamma
+   fParticleGun->SetParticleEnergy(fEnergyDraining);
+   // quick and dirty method to get the distribution, i.e. select random theta, random y, check if y <= f(x)
+   // all our functions are in the y-range of 0-2
+   G4double newTheta, tmpY, wTheta;
+   G4double newPhi = G4UniformRand() * 2. * M_PI * radian;
+   do {
+      newTheta = G4UniformRand() * M_PI * radian;
+      tmpY     = G4UniformRand() * 2.;
+      wTheta   = 0.;
+      switch(fAngularCorrelation) {
+      case AcType::Z0:
+         // angle between the gammas should follow Z_0 = 1
+         wTheta = 2.;   // we accept any random theta for Z_0
+         break;
+      case AcType::Z2:
+         // angle between the gammas should follow Z_2 = 1 + P_2(cos(theta))
+         // P_2(cos(theta)) = 1./2.*(3.*std::pow(cos(theta), 2) - 1.);
+         wTheta = 1. + 1. / 2. * (3. * std::pow(std::cos(newTheta), 2) - 1.);
+         break;
+      case AcType::Z4:
+         // angle between the gammas should follow Z_4 = 1 + P_4(cos(theta))
+         // P_4(cos(theta)) = 1./8.*(35.*std::pow(cos(theta), 4) - 30.*std::pow(cos(theta), 2) + 3.);
+         wTheta = 1. + 1. / 8. * (35. * std::pow(std::cos(newTheta), 4) - 30. * std::pow(std::cos(newTheta), 2) + 3.);
+         break;
+      default:
+         std::cout << "Unknown angular correlation type " << static_cast<std::underlying_type<AcType>::type>(fAngularCorrelation) << ", only possible ones are " << static_cast<std::underlying_type<AcType>::type>(AcType::Z0) << ", " << static_cast<std::underlying_type<AcType>::type>(AcType::Z2) << ", and " << static_cast<std::underlying_type<AcType>::type>(AcType::Z4) << std::endl;
+         exit(1);
+      }
+      wTheta *= std::sin(newTheta);
+   } while(tmpY > wTheta);
+   // we use that theta to define a new direction, then we rotate it with the old theta and phi
+   G4ThreeVector direction2(std::sin(newTheta) * std::cos(newPhi), std::sin(newTheta) * std::sin(newPhi), std::cos(newTheta));
+   direction2.rotateY(direction1.theta());
+   direction2.rotateZ(direction1.phi());
+
+   if(fHistoManager->RecordGun()) {
+      fHistoManager->BeamEnergy(fEnergyFeeding);
+      fHistoManager->BeamTheta(theta);
+      fHistoManager->BeamPhi(phi);
+      fHistoManager->BeamPos(direction2);
+   }
+
+   fParticleGun->SetParticleMomentumDirection(direction2);
+   fParticleGun->GeneratePrimaryVertex(anEvent);
+   if(fVerbosityLevel > 0) {
+      G4cout << __PRETTY_FUNCTION__ << ": created second gamma with energy " << fEnergyDraining / keV << " keV, theta " << direction2.theta() << ", and phi " << direction2.phi() << G4endl;
+      G4cout << __PRETTY_FUNCTION__ << ": gamma 1 theta " << direction1.theta() / deg << " (" << theta / deg << "), phi " << direction1.phi() / deg << " (" << phi / deg << "), gamma 2 theta " << direction2.theta() / deg << ", phi " << direction2.phi() / deg << ", angle " << direction1.angle(direction2) / deg << " (newTheta " << newTheta / deg << ", newPhi " << newPhi / deg << ")" << G4endl;
+   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -92,7 +92,6 @@ private:
    G4double fMoveCut{0.};
 
    //for back polyhedra
-   G4double                fBackRadius{0.};
    std::array<G4double, 2> fInnerRadiusBack;
    std::array<G4double, 2> fOuterRadiusBack;
    std::array<G4double, 2> fZPlanesBack;

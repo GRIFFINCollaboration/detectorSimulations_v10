@@ -76,6 +76,7 @@ private:
    G4UIcmdWithADoubleAndUnit* fBeamSpotSigmaCmd{nullptr};
    G4UIcmdWithAnInteger*      fBeamDistroCmd{nullptr};
    G4UIcmdWithAString*        fBeamFileCmd{nullptr};
+   G4UIcmdWith3Vector*        fAngularCorrelationCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fKentuckyEnergyCmd{nullptr};
    G4UIcmdWithAString*        fKentuckyReactionCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fMinimumPhiCmd{nullptr};

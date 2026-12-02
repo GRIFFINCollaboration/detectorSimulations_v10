@@ -157,7 +157,6 @@ private:
    G4String fMagnetMaterial;                   //
    G4String fTargetChamberMaterial;            //
    G4String fDownstreamConeMaterial;           //
-   G4String fMountLead;                        //doesn't exist
    G4String fPhotonShieldLayerOneMaterial;     //
    G4String fPhotonShieldLayerTwoMaterial;     //
    G4String fPhotonShieldLayerThreeMaterial;   //

@@ -61,16 +61,15 @@ public:
 private:
    DetectorConstruction* fDetector{nullptr};
 
+   G4UIdirectory*             fDetSysDir{nullptr};
    G4UIdirectory*             fDetDir{nullptr};
    G4UIdirectory*             fAppDir{nullptr};
    G4UIdirectory*             fWorldDir{nullptr};
-   G4UIdirectory*             fDetSysDir{nullptr};
    G4UIcmdWithAString*        fWorldMaterialCmd{nullptr};
    G4UIcmdWith3VectorAndUnit* fWorldDimensionsCmd{nullptr};
    G4UIcmdWithABool*          fWorldVisCmd{nullptr};
    G4UIcmdWith3VectorAndUnit* fWorldMagneticFieldCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fWorldStepLimit{nullptr};
-   G4UIcmdWithoutParameter*   fUpdateCmd{nullptr};
 
    // Generic Target Apparatus
    G4UIcmdWithAString*        fGenericTargetCmd{nullptr};
@@ -90,11 +89,6 @@ private:
    //field for SPICE
    G4UIcmdWithAString* fTabMagneticFieldCmd{nullptr};   ///19/7
 
-   G4UIcmdWithAString*        fAddApparatusSpiceTargetChamberCmd{nullptr};
-   G4UIcmdWithoutParameter*   fAddApparatus8piVacuumChamberCmd{nullptr};
-   G4UIcmdWithADoubleAndUnit* fAddApparatus8piVacuumChamberAuxMatShellCmd{nullptr};
-   G4UIcmdWithAnInteger*      fAddApparatusGriffinStructureCmd{nullptr};
-
    G4UIcmdWithAString*        fAddBoxMatCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fAddBoxThicknessCmd{nullptr};
    G4UIcmdWith3VectorAndUnit* fAddBoxInnerDimensionsCmd{nullptr};
@@ -105,8 +99,15 @@ private:
    G4UIcmdWithADoubleAndUnit* fAddGridSizeCmd{nullptr};
    G4UIcmdWith3VectorAndUnit* fAddGridDimensionsCmd{nullptr};
    G4UIcmdWith3Vector*        fAddGridColourCmd{nullptr};
-   G4UIcmdWith3VectorAndUnit* fAddGridPosOffsetCmd{nullptr};
    G4UIcmdWithoutParameter*   fAddGridCmd{nullptr};
+   G4UIcmdWith3VectorAndUnit* fAddGridPosOffsetCmd{nullptr};
+
+   G4UIcmdWithAString*        fAddApparatusSpiceTargetChamberCmd{nullptr};
+   G4UIcmdWithoutParameter*   fAddApparatus8piVacuumChamberCmd{nullptr};
+   G4UIcmdWithADoubleAndUnit* fAddApparatus8piVacuumChamberAuxMatShellCmd{nullptr};
+   G4UIcmdWithAnInteger*      fAddApparatusGriffinStructureCmd{nullptr};
+
+   G4UIcmdWithoutParameter* fUpdateCmd{nullptr};
 
    // Detection Systems
    G4UIcmdWithAnInteger* fAddDetectionSystemGammaTrackingCmd{nullptr};
@@ -120,39 +121,41 @@ private:
    G4UIcmdWithAnInteger* fAddDetectionSystemDescantCmd{nullptr};
    G4UIcmdWith3Vector*   fAddDetectionSystemDescantAuxPortsCmd{nullptr};
 
-   G4UIcmdWithoutParameter*   fAddApparatusDescantStructureCmd{nullptr};
+   G4UIcmdWithoutParameter* fAddApparatusDescantStructureCmd{nullptr};
+   G4UIcmdWith3Vector*      fAddDetectionSystemTestcanCmd{nullptr};
+
    G4UIcmdWithAString*        fSetDetectionSystemDescantColorCmd{nullptr};
    G4UIcmdWith3Vector*        fSetDetectionSystemDescantRotationCmd{nullptr};
    G4UIcmdWith3VectorAndUnit* fAddDetectionSystemDescantCartCmd{nullptr};
    G4UIcmdWith3VectorAndUnit* fAddDetectionSystemDescantSpherCmd{nullptr};
 
-   G4UIcmdWith3Vector* fAddDetectionSystemTestcanCmd{nullptr};
+   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinForwardCmd{nullptr};
+   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinForwardDetectorCmd{nullptr};
+   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinBackCmd{nullptr};
+   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinBackDetectorCmd{nullptr};
+   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinCustomCmd{nullptr};
+   G4UIcmdWithAnInteger* fAddDetectionSystemGriffinCustomDetectorCmd{nullptr};
 
-   G4UIcmdWithAnInteger*    fAddDetectionSystemSceptarCmd{nullptr};
-   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinForwardCmd{nullptr};
-   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinForwardDetectorCmd{nullptr};
-   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinBackCmd{nullptr};
-   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinBackDetectorCmd{nullptr};
-   G4UIcmdWithoutParameter* fAddDetectionSystemSpiceCmd{nullptr};
-   G4UIcmdWithAString*      fAddDetectionSystemTrificCmd{nullptr};
-   G4UIcmdWithAString*      fAddMagnetSystemSpiceCmd{nullptr};
-   G4UIcmdWithAnInteger*    fAddDetectionSystemPacesCmd{nullptr};
-   G4UIcmdWithAnInteger*    fAddDetectionSystemGriffinHevimetCmd{nullptr};
-
-   G4UIcmdWithAnInteger*      fAddDetectionSystemGriffinCustomDetectorCmd{nullptr};
-   G4UIcmdWithAnInteger*      fAddDetectionSystemGriffinCustomCmd{nullptr};
    G4UIcmdWithAnInteger*      fAddDetectionSystemGriffinShieldSelectCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fAddDetectionSystemGriffinSetRadialDistanceCmd{nullptr};
    G4UIcmdWithAnInteger*      fAddDetectionSystemGriffinSetExtensionSuppLocationCmd{nullptr};
    G4UIcmdWith3Vector*        fAddDetectionSystemGriffinSetPositionCmd{nullptr};
    G4UIcmdWith3Vector*        fAddDetectionSystemGriffinSetDeadLayerCmd{nullptr};
-   G4UIcmdWithABool*          fUseTIGRESSPositionsCmd{nullptr};
+   G4UIcmdWithAnInteger*      fAddDetectionSystemGriffinHevimetCmd{nullptr};
 
+   G4UIcmdWithAnInteger*    fAddDetectionSystemSceptarCmd{nullptr};
+   G4UIcmdWithoutParameter* fAddDetectionSystemSpiceCmd{nullptr};
+   G4UIcmdWithAString*      fAddDetectionSystemTrificCmd{nullptr};
+   G4UIcmdWithAString*      fAddMagnetSystemSpiceCmd{nullptr};
+   G4UIcmdWithAnInteger*    fAddDetectionSystemPacesCmd{nullptr};
+
+   G4UIcmdWithABool* fUseTIGRESSPositionsCmd{nullptr};
+
+   G4UIcmdWithABool*          fTrifFlatCmd{nullptr};
+   G4UIcmdWithABool*          fTrifAluCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fTrifWinCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fTrifDegCmd{nullptr};
    G4UIcmdWithAString*        fTrifDMatCmd{nullptr};
-   G4UIcmdWithABool*          fTrifAluCmd{nullptr};
-   G4UIcmdWithABool*          fTrifFlatCmd{nullptr};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

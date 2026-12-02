@@ -55,12 +55,12 @@ private:
    std::vector<G4VPhysicalVolume*> fTargetLayerPhys;
    std::vector<G4double>           fTargetLayerThick;
 
+   G4double fBeamPos{0.};   //uses beam position to place targets
+
    G4double fTargetRadius{0.};
 
    //Independent stepping
    G4UserLimits* fStepLimit{nullptr};
-
-   G4double fBeamPos{0.};   //uses beam position to place targets
 };
 
 #endif

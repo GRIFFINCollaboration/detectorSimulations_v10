@@ -22,13 +22,13 @@ public:
 private:
    G4FieldManager* GetGlobalFieldManager();   // Returns the global Field Manager
 
-   G4FieldManager*         fFieldManager;
    G4ChordFinder*          fChordFinder;
-   G4Mag_UsualEqRhs*       fEquation;
-   G4MagneticField*        fMagneticField;
    G4MagIntegratorStepper* fStepper;
-   G4int                   fStepperType;
+   G4MagneticField*        fMagneticField;
+   G4Mag_UsualEqRhs*       fEquation;
    G4double                fMinStep;
+   G4int                   fStepperType;
+   G4FieldManager*         fFieldManager;
 };
 
 #endif

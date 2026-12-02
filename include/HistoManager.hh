@@ -44,7 +44,7 @@
 #include "DetectorConstruction.hh"
 #include "HistoMessenger.hh"
 
-const G4int MAXNTCOL = 21;
+const G4int MAXNTCOL = 24;
 
 const G4bool WRITEEKINHISTOS   = true;   //bools needed to write histos
 const G4bool WRITEEDEPHISTOS   = true;

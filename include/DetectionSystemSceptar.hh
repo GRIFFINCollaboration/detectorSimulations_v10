@@ -57,6 +57,7 @@ private:
    G4AssemblyVolume* fAssemblySquareSD{nullptr};
    G4AssemblyVolume* fAssemblyAngledSD{nullptr};
 
+   G4double fSeparateHemispheres;
    G4double fConvert;
    G4double fSquareScintillatorLength;
    G4double fSquareScintillatorWidth;
@@ -68,10 +69,10 @@ private:
    G4double fMylarThickness;
    G4double fScintGap;
    G4double fScintAngle1;
+   G4double fScintAngleMove;
    G4double fScintAngle2;
    G4double fScintAngle3;
    G4double fScintAngle4;
-   G4double fScintAngleMove;
    G4double fSquareScintRadialDistance;
    G4double fAngledScintRadialDistance;
    G4double fAngledScintMoveBack;
@@ -82,7 +83,6 @@ private:
    G4double fHevimetInnerRadius;
    G4double fHevimetOuterRadius;
    G4double fDelrinHoleRadius;
-   G4double fSeparateHemispheres;
 
    //##################################################################
    //### methods to construct all of the components of the detector ###

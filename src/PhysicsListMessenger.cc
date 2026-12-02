@@ -48,8 +48,8 @@ PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys)
      fElectCutCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/phys/setECut", this)),
      fProtoCutCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/phys/setPCut", this)),
      fAllCutCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/phys/setCuts", this)),
-     fECutCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/phys/TargetCuts", this)),
      fMCutCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/phys/DetectorCuts", this)),
+     fECutCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/phys/TargetCuts", this)),
      fPListCmd(new G4UIcmdWithAString("/DetSys/phys/SelectPhysics", this)),
      fConstructOpCmd(new G4UIcmdWithABool("/DetSys/phys/ConstructOpticalPhysics", this)),
      fSpiceStepperCmd(new G4UIcmdWithABool("/DetSys/phys/SpiceStepper", this))

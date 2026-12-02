@@ -49,8 +49,6 @@ private:
    double Angle(const double&, const double&) const;
    double SolidAngle(const double&, const double&) const;
 
-   EReaction fReaction;
-
    bool Open(const char* fileName, bool tabulated = false);
    bool Open(const std::string& fileName, bool tabulated = false)
    {
@@ -64,13 +62,16 @@ private:
 
    std::string fFilename;
 
-   TF1*   fCrossSectionFunction{nullptr};
    double fMax{0.};   // maximum value of cross section
 
    double fMinimumPhi{0.};
    double fMaximumPhi{0.};
    double fMinimumTheta{0.};
    double fMaximumTheta{0.};
+
+   EReaction fReaction;
+
+   TF1* fCrossSectionFunction{nullptr};
 
    double fZeroDegreeEnergy{0.};
    double fBeamEnergy{0.};

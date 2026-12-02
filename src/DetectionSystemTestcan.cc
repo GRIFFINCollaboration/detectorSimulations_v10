@@ -28,10 +28,10 @@
 
 DetectionSystemTestcan::DetectionSystemTestcan(G4double length, G4double radius)
    // can properties
-   : fScintillatorLength(length), fAlumCanThickness(1.0 * mm), fScintillatorInnerRadius(0.0 * mm),
-     fScintillatorOuterRadius(radius), fQuartzThickness(6.35 * mm), fQuartzRadius(radius + fAlumCanThickness),
-     fCanMaterial("G4_Al"), fLiquidMaterial("BC537"), fQuartzMaterial("G4_SILICON_DIOXIDE"),
+   : fScintillatorLength(length), fScintillatorInnerRadius(0.0 * mm), fScintillatorOuterRadius(radius),
+     fAlumCanThickness(1.0 * mm), fQuartzThickness(6.35 * mm), fQuartzRadius(radius + fAlumCanThickness),
      fStartPhi(0.0 * deg), fEndPhi(360.0 * deg),
+     fCanMaterial("G4_Al"), fLiquidMaterial("BC537"), fQuartzMaterial("G4_SILICON_DIOXIDE"),
      fLiquidColour(G4Colour(0.0 / 255.0, 255.0 / 255.0, 225.0 / 255.0)),
      fGreyColour(G4Colour(0.5, 0.5, 0.5)), fQuartzColour(G4Colour(1.0, 0.0, 1.0))
 {

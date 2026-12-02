@@ -91,24 +91,22 @@ private:
 
    G4double fCanLength;
    G4double fCanThickness;
-   G4double fCanThicknessFront;
-   G4double fCanInnerRadius;
-   G4double fLeadShieldThickness;
-   G4double fRadialDistance;
    G4String fCanMaterial;
    G4String fLiquidMaterial;
    G4String fLeadMaterial;
+   G4double fLeadShieldThickness;
+   G4double fCanBackThickness;
+   G4double fCanThicknessFront;
+   G4double fCanInnerRadius;
    G4bool   fIncludeLead;
 
-   G4double fCanBackThickness;
-
    // for making PMT cuts
-   G4double fStartPhi;
-   G4double fEndPhi;
    G4double fInnerRadiusWindow;
    G4double fOuterRadiusWindow5inch;
    G4double fOuterRadiusWindow3inch;
    G4double fHalfLengthZWindowCut;
+   G4double fStartPhi;
+   G4double fEndPhi;
    G4double fWhitePMTOffsetY;
    G4double fBluePMTOffsetX;
    G4double fRedPMTOffsetX;
@@ -116,6 +114,10 @@ private:
    G4double fYellowGreenPMTOffsetY;
    G4String fQuartzMaterial;
    G4double fOpticalWindowHalfThickness;
+
+   G4double fRadialDistance;
+
+   G4bool fSurfCheck;
 
    // Saint Gobain data files, 6 points around the front face of the can, and 6 on the back
    // from Dan Brennan
@@ -159,8 +161,6 @@ private:
    G4Colour fGreyColour;      // stainless steel pmt tube colour
    G4Colour fMagentaColour;   // optical window colour
    G4Colour fBlackColour;
-
-   G4bool fSurfCheck;
 
    G4int BuildCanVolume();
    G4int BuildDetectorVolume();

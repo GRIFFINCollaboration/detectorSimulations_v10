@@ -72,7 +72,7 @@ void HistoManager::Book()
    G4bool fileOpen = analysisManager->OpenFile(fFileName);
    if(!fileOpen) {
       G4String extension = analysisManager->GetFileType();
-      G4cout << "---> HistoManager::book(): cannot open " << fFileName << "." << extension << G4endl;
+      G4cout << "---> HistoManager::Book(): cannot open " << fFileName << "." << extension << G4endl;
       return;
    }
 
@@ -95,7 +95,7 @@ void HistoManager::Book()
       fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("posy");
       fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("posz");
       fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("time");
-      fNtColIdHit[colId++] = analysisManager->CreateNtupleIColumn("targetZ");   // 14 here
+      fNtColIdHit[colId++] = analysisManager->CreateNtupleIColumn("targetZ");   // 0 - 14 here
       if(fDetectorConstruction->Descant() || fDetectorConstruction->Testcan()) {
          G4cout << "Filling descant settings after " << colId << G4endl;
          fNtColIdHit[colId++] = analysisManager->CreateNtupleDColumn("eDepVector", fEdepVector);

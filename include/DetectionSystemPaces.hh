@@ -101,13 +101,13 @@ private:
 
    // distances from FRONT of detector facing the source, for assembly
    G4double fAluminumAnnulusTopDist;   // will be half the annulus thickness
-   G4double fAluminumAnnulusBotDist;
    G4double fCanisterDist;
    G4double fSiliconBlockDist;
    G4double fSiliconDeadLayerFrontDist;
    G4double fSiliconDeadLayerBackDist;
    G4double fTeflonAnnulusTopDist;
    G4double fTeflonAnnulusBotDist;
+   G4double fAluminumAnnulusBotDist;
 
    // detector placement and orientation scalars
    std::array<G4double, 5> fPacesPlacementDistance;

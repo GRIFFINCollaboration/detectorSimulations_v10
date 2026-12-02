@@ -62,6 +62,7 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
      fBeamSpotSigmaCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/BeamSpot", this)),      //Beam spot sigma
      fBeamDistroCmd(new G4UIcmdWithAnInteger("/DetSys/gun/TargetLayer", this)),           //with target, can apply a distribution
      fBeamFileCmd(new G4UIcmdWithAString("/DetSys/gun/FileDistro", this)),                //with target, can apply a distribution
+     fAngularCorrelationCmd(new G4UIcmdWith3Vector("/DetSys/gun/AngularCorrelation", this)),
      fKentuckyEnergyCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/KentuckyEnergy", this)),
      fKentuckyReactionCmd(new G4UIcmdWithAString("/DetSys/gun/KentuckyReaction", this)),
      fMinimumPhiCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/MinimumPhi", this)),
@@ -108,6 +109,9 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
    fBeamFileCmd->SetGuidance("Set beam distribution within a target using definitions in a data file");
    fBeamFileCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+   fAngularCorrelationCmd->SetGuidance("Set angular correlation as <z, low Energy, high Energy>, where z is the angular distribution to be used (0 = Z_0, 2 = Z_2, 4 = Z_4), and low/high Energy are the energies of the two gamma rays (in keV).");
+   fAngularCorrelationCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
    fKentuckyEnergyCmd->SetGuidance("Set neutron energy at zero-degree for Kentucky experiment.");
    fKentuckyEnergyCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
@@ -143,6 +147,7 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
    delete fBeamSpotSigmaCmd;
    delete fBeamDistroCmd;
    delete fBeamFileCmd;
+   delete fAngularCorrelationCmd;
    delete fKentuckyEnergyCmd;
    delete fKentuckyReactionCmd;
    delete fMinimumPhiCmd;
@@ -202,6 +207,10 @@ void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newVa
    if(command == fBeamFileCmd) {
       G4cout << "Beam Distribution from file " << newValue << " selected " << G4endl;
       fAction->PrepareBeamFile(newValue);
+      return;
+   }
+   if(command == fAngularCorrelationCmd) {
+      fAction->SetAngularCorrelation(fAngularCorrelationCmd->GetNew3VectorValue(newValue));
       return;
    }
    if(command == fKentuckyEnergyCmd) {

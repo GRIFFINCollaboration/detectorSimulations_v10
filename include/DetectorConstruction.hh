@@ -219,23 +219,20 @@ private:
    bool               CheckVolumeName(const G4String& volumeName);
    DetectorProperties ParseVolumeName(const G4String& volumeName);
 
-   G4int                 fGriffinDetectorsMapIndex;
-   std::array<G4int, 16> fGriffinDetectorsMap;
-
    G4double fWorldSizeX;
    G4double fWorldSizeY;
    G4double fWorldSizeZ;
    G4bool   fWorldVis;
    G4bool   fBuiltDetectors;
    G4double fGriffinFwdBackPosition;
+   G4bool   fUseTigressPositions;
    G4int    fDetectorShieldSelect;
    G4double fDetectorRadialDistance;
    G4int    fExtensionSuppressorLocation;
+   G4int    fHevimetSelector;
    G4int    fCustomDetectorNumber;
    G4int    fCustomDetectorPosition;
    G4int    fCustomDetectorVal;
-   G4int    fHevimetSelector;
-   G4bool   fUseTigressPositions;
 
    // Box
    G4String      fBoxMat;
@@ -279,10 +276,12 @@ private:
    ApparatusLayeredTarget* fApparatusLayeredTarget;
    DetectorMessenger*      fDetectorMessenger;
 
+   G4int                                   fGriffinDetectorsMapIndex;
+   std::array<G4int, 16>                   fGriffinDetectorsMap;
    std::array<std::array<G4double, 4>, 16> fGriffinDeadLayer;
 
-   G4ThreeVector fDescantRotation;
    G4String      fDescantColor;
+   G4ThreeVector fDescantRotation;
 
    G4ThreeVector fDetEffPosition;
 
@@ -294,10 +293,10 @@ private:
    G4bool fNaI;
    G4bool fSceptar;
    G4bool fEightPi;
-   G4bool fDescant;
-   G4bool fTestcan;
    G4bool fSpice;
    G4bool fPaces;
+   G4bool fDescant;
+   G4bool fTestcan;
 
    G4double fTrifWindowThickness;
    G4double fTrifDegraderThickness;
