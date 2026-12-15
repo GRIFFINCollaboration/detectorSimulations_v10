@@ -1,8 +1,5 @@
 #!/bin/bash
 
-#TODO:
-# add option to provide run macro (minus feeding, draining, and number of events)
-
 MaxThreads=10
 
 usage() {\
@@ -110,11 +107,12 @@ if [ "${Threads}" -le 0 ] ; then
    fi
 fi
 
-# if OutputDirectory is not an absolute path, prepend the current working directory
-OutputDirectory="$(realpath "${OutputDirectory}")"
 # if Macro is not an absolute path, prepend the current working directory
-Macro="$(realpath "${Macro}")"
+if [ ! -z "${Macro}" ] ; then
+   Macro="$(realpath "${Macro}")"
+fi
 
+# check if the output directory exists
 if [ -e "${OutputDirectory}" ] ; then
    echo "${OutputDirectory} already exists, not overwriting it."
    exit 1
@@ -122,6 +120,9 @@ fi
 
 # if we reach here, the output directory does not exist
 mkdir -p "${OutputDirectory}"
+
+# if OutputDirectory is not an absolute path, prepend the current working directory
+OutputDirectory="$(realpath "${OutputDirectory}")"
 
 echo "Writing to ${OutputDirectory} using ${Threads} threads"
 echo "Feeding gamma-ray energy  = ${FeedingEnergy}"
@@ -234,7 +235,7 @@ EOF
 done
 
 # move the macros and log-files to the output directory
-mv "${tmpDir}/*.mac" "${OutputDirectory}"
-mv "${tmpDir}/*.out" "${OutputDirectory}"
+mv "${tmpDir}/"*.mac "${OutputDirectory}/" || true
+mv "${tmpDir}/"*.out "${OutputDirectory}/" || true
 
 echo "Results moved to ${OutputDirectory}"
