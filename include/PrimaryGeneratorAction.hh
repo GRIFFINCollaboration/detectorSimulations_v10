@@ -135,7 +135,7 @@ private:
    BeamDistribution*          fBeamDistribution{nullptr};   //pointer to the BeamDistribution class
 
    //variables
-   G4int fVerbosityLevel;
+   G4int fVerbosityLevel{0};
 
    G4int                                  fNumberOfDecayingLaBrDetectors;
    G4double                               fEffEnergy;
