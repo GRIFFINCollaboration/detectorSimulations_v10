@@ -54,6 +54,9 @@ include_directories(include ${ROOT_INCLUDE_DIRS})
 # Find GSL library
 #
 find_package(GSL REQUIRED)
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+   include_directories(include /opt/local/include)
+endif()
 
 #----------------------------------------------------------------------------
 # Find HBOOK (optional package)
@@ -126,6 +129,10 @@ endif()
 add_executable(Griffinv10 Griffinv10.cc ${sources} ${headers} ${TOOLS_FORTRAN_OBJECTS})
 target_link_libraries(Griffinv10 ${Geant4_LIBRARIES} ${HBOOK_LIBRARIES} GSL::gsl GSL::gslcblas ${ROOT_LIBRARIES})
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+   set_target_properties(Griffinv10 PROPERTIES INSTALL_RPATH "${CMAKE_INSTALL_RPATH};${CMAKE_INSTALL_PREFIX}/lib;/opt/local/lib")
+endif()
+
 #----------------------------------------------------------------------------
 # Copy all scripts to the build directory, i.e. the directory in which we
 # build Griffinv10. This is so that we can run the executable directly because it
@@ -133,7 +140,7 @@ target_link_libraries(Griffinv10 ${Geant4_LIBRARIES} ${HBOOK_LIBRARIES} GSL::gsl
 #
 set(Griffinv10_SCRIPTS
    Griffinv10.in run.mac vis.mac PTCrossSections.dat DTCrossSections.dat DDCrossSections.dat RunAngularCorrelationSimulations.sh
-  )
+)
 
 foreach(_script ${Griffinv10_SCRIPTS})
   configure_file(
@@ -147,7 +154,7 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS Griffinv10 DESTINATION bin)
-install(TARGETS RunAngularCorrelationSimulations.sh DESTINATION bin)
+install(PROGRAMS RunAngularCorrelationSimulations.sh DESTINATION bin RENAME RunAngularCorrelationSimulations)
 
 #----------------------------------------------------------------------------
 # create a compile_commands.json file which can be used for clang-tidy
