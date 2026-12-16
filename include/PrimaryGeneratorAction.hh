@@ -37,6 +37,8 @@
 #ifndef PRIMARYGENERATORACTION_HH
 #define PRIMARYGENERATORACTION_HH
 
+#include <fstream>
+
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
 #include "G4ThreeVector.hh"
@@ -100,8 +102,9 @@ public:
       fConeAngleBool    = true;
       fEffDirectionBool = true;
    }
-   void SetConeMinAngle(G4double num1) { fAngleMinInit = num1; }
-   void SetBeamSpotSigma(G4double num1) { fBeamSpotSigma = num1; }
+   void SetConeMinAngle(G4double num) { fAngleMinInit = num; }
+   void SetBeamSpotSigma(G4double num) { fBeamSpotSigma = num; }
+   void BeamSpotRadius(G4double val) { fBeamSpotRadius = val; }
    void PassTarget(G4double);
    void PrepareBeamFile(const G4String&);
    void SetLayeredTargetBeamDistro(G4int layer);
@@ -122,6 +125,8 @@ public:
 
    void SetVerbosityLevel(G4int val) { fVerbosityLevel = val; }
 
+   void DebugFile(const std::string& file);
+
 private:
    G4ParticleGun*             fParticleGun{nullptr};        //pointer a to G4 class
    DetectorConstruction*      fDetector{nullptr};           //pointer to the geometry
@@ -130,7 +135,7 @@ private:
    BeamDistribution*          fBeamDistribution{nullptr};   //pointer to the BeamDistribution class
 
    //variables
-   G4int fVerbosityLevel;
+   G4int fVerbosityLevel{0};
 
    G4int                                  fNumberOfDecayingLaBrDetectors;
    G4double                               fEffEnergy;
@@ -148,6 +153,7 @@ private:
    G4bool   fConeAngleBool;
    G4double fAngleMinInit;
    G4double fBeamSpotSigma;
+   G4double fBeamSpotRadius;
 
    G4bool   fTargetDistro;
    G4double fLayerStart;
@@ -169,6 +175,8 @@ private:
    AcType   fAngularCorrelation{AcType::NoAngularCorrelation};
    G4double fEnergyFeeding{0.};
    G4double fEnergyDraining{0.};
+
+   std::ofstream fDebugFile;
 
    //functions
    void LaBrinit();

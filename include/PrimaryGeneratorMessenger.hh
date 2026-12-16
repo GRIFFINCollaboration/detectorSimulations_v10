@@ -74,6 +74,7 @@ private:
    G4UIcmdWithADoubleAndUnit* fConeAngleCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fConeMinAngleCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fBeamSpotSigmaCmd{nullptr};
+   G4UIcmdWithADoubleAndUnit* fBeamSpotRadiusCmd{nullptr};
    G4UIcmdWithAnInteger*      fBeamDistroCmd{nullptr};
    G4UIcmdWithAString*        fBeamFileCmd{nullptr};
    G4UIcmdWith3Vector*        fAngularCorrelationCmd{nullptr};
@@ -84,6 +85,7 @@ private:
    G4UIcmdWithADoubleAndUnit* fMinimumThetaCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fMaximumThetaCmd{nullptr};
    G4UIcmdWithAnInteger*      fVerbosityCmd{nullptr};
+   G4UIcmdWithAString*        fDebugFileCmd{nullptr};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -57,11 +57,12 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
      fEfficiencyPositionCmd(new G4UIcmdWith3VectorAndUnit("/DetSys/gun/position", this)),
      fEfficiencyParticleCmd(new G4UIcmdWithAString("/DetSys/gun/particle", this)),
      fEfficiencyPolarizationCmd(new G4UIcmdWith3Vector("/DetSys/gun/polarization", this)),
-     fConeAngleCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/coneMaxAngle", this)),      //SPICE cone angle value
-     fConeMinAngleCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/coneMinAngle", this)),   //SPICE cone angle value
-     fBeamSpotSigmaCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/BeamSpot", this)),      //Beam spot sigma
-     fBeamDistroCmd(new G4UIcmdWithAnInteger("/DetSys/gun/TargetLayer", this)),           //with target, can apply a distribution
-     fBeamFileCmd(new G4UIcmdWithAString("/DetSys/gun/FileDistro", this)),                //with target, can apply a distribution
+     fConeAngleCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/coneMaxAngle", this)),          //SPICE cone angle value
+     fConeMinAngleCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/coneMinAngle", this)),       //SPICE cone angle value
+     fBeamSpotSigmaCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/BeamSpot", this)),          //Beam spot sigma
+     fBeamSpotRadiusCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/BeamSpotRadius", this)),   //Beam spot sigma
+     fBeamDistroCmd(new G4UIcmdWithAnInteger("/DetSys/gun/TargetLayer", this)),               //with target, can apply a distribution
+     fBeamFileCmd(new G4UIcmdWithAString("/DetSys/gun/FileDistro", this)),                    //with target, can apply a distribution
      fAngularCorrelationCmd(new G4UIcmdWith3Vector("/DetSys/gun/AngularCorrelation", this)),
      fKentuckyEnergyCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/KentuckyEnergy", this)),
      fKentuckyReactionCmd(new G4UIcmdWithAString("/DetSys/gun/KentuckyReaction", this)),
@@ -69,7 +70,8 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
      fMaximumPhiCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/MaximumPhi", this)),
      fMinimumThetaCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/MinimumTheta", this)),
      fMaximumThetaCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/MaximumTheta", this)),
-     fVerbosityCmd(new G4UIcmdWithAnInteger("/DetSys/gun/verbose", this))
+     fVerbosityCmd(new G4UIcmdWithAnInteger("/DetSys/gun/verbose", this)),
+     fDebugFileCmd(new G4UIcmdWithAString("/DetSys/gun/DebugFile", this))
 {
    fNumberOfDecayingLaBrDetectorsCmd->SetGuidance("Set the number of radioactive LaBr detectors");
    fNumberOfDecayingLaBrDetectorsCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
@@ -103,6 +105,10 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
    fBeamSpotSigmaCmd->SetUnitCategory("Length");
    fBeamSpotSigmaCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+   fBeamSpotRadiusCmd->SetGuidance("Set radius for a uniform disc-like distribution of origins in angular correlations mode.");
+   fBeamSpotRadiusCmd->SetUnitCategory("Length");
+   fBeamSpotRadiusCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
    fBeamDistroCmd->SetGuidance("Set beam distribution within a target layer, zero indexed");
    fBeamDistroCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
@@ -132,6 +138,9 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
 
    fVerbosityCmd->SetGuidance("Set verbosity of PrimaryGeneratorAction. Call before setting Kentucky properties if this should be applied to that class as well.");
    fVerbosityCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+   fDebugFileCmd->SetGuidance("Provide file name for debug file for angular correlations. Writes energies, theta, and phi for the feeding and draining transitions to file.");
+   fDebugFileCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -145,6 +154,7 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
    delete fConeAngleCmd;
    delete fConeMinAngleCmd;
    delete fBeamSpotSigmaCmd;
+   delete fBeamSpotRadiusCmd;
    delete fBeamDistroCmd;
    delete fBeamFileCmd;
    delete fAngularCorrelationCmd;
@@ -155,6 +165,7 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
    delete fMinimumThetaCmd;
    delete fMaximumThetaCmd;
    delete fVerbosityCmd;
+   delete fDebugFileCmd;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -197,7 +208,11 @@ void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newVa
    }
    if(command == fBeamSpotSigmaCmd) {
       fAction->SetBeamSpotSigma(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(newValue));
-      G4cout << "Beam Spot sigma supplied" << G4endl;
+      G4cout << "Beam spot sigma supplied" << G4endl;
+      return;
+   }
+   if(command == fBeamSpotRadiusCmd) {
+      fAction->BeamSpotRadius(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(newValue));
       return;
    }
    if(command == fBeamDistroCmd) {
@@ -239,6 +254,10 @@ void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newVa
    }
    if(command == fVerbosityCmd) {
       fAction->SetVerbosityLevel(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
+      return;
+   }
+   if(command == fDebugFileCmd) {
+      fAction->DebugFile(newValue);
       return;
    }
 }
