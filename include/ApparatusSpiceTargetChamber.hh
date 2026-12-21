@@ -35,7 +35,7 @@
 #ifndef APPARATUSSPICETARGETCHAMBER_HH
 #define APPARATUSSPICETARGETCHAMBER_HH
 
-#include<array>
+#include <array>
 
 #include "G4SystemOfUnits.hh"
 #include "G4Types.hh"
