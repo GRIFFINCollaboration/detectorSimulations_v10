@@ -139,7 +139,7 @@ endif()
 # relies on these scripts being in the current working directory.
 #
 set(Griffinv10_SCRIPTS
-   Griffinv10.in run.mac vis.mac PTCrossSections.dat DTCrossSections.dat DDCrossSections.dat RunAngularCorrelationSimulations.sh
+   run.mac vis.mac PTCrossSections.dat DTCrossSections.dat DDCrossSections.dat RunAngularCorrelationSimulations.sh
 )
 
 foreach(_script ${Griffinv10_SCRIPTS})
