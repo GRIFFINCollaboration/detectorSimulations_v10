@@ -1,7 +1,7 @@
 # detectorSimulations_v10
 
 The detectorSimulations_v10 package contains the Geant4 simulations for GRIFFIN, TIGRESS, and all of their auxiliary detectors.
-Please note that in order to respect our non-disclosure agreements, all source containing third party IP have been omitted from this repo (see "Getting the code" on how to get the suppressed files).
+Please note that in order to respect our non-disclosure agreements, all source containing third party IP have been encrypted in this repo (see "Getting the code" on how to decrypt the suppressed files).
 
 ## Release
 
@@ -12,7 +12,7 @@ Please note that in order to respect our non-disclosure agreements, all source c
 ## Setup
 
 ### Requirements
-The main branch of detectorSimulations is confirmed to run on geant4.10.04 and ROOT 6.10.08. Do not use geant4.10.01 as it has a bug in the gamma de-excitation (see issue #35). For angular correlations there is a special branch (called angular-correlations) which runs with earlier geant4 versions.
+The main branch of detectorSimulations is confirmed to run on geant4.11.4.3 and ROOT 6.40.02. Do not use geant4.10.01 as it has a bug in the gamma de-excitation (see issue #35). For angular correlations there is a special branch (called angular-correlations) which runs with earlier geant4 versions, though the main branch can also be used for angular correlations. Another available branch is the geant4.10 branch, which is for geant4.10 versions as the name implies.
 
 The main (untested) change to the main branch compared to the angular-correlation branch is the removal of the explicit use of the obsolete G4FermiBreakup model in PhysListHadon. It has only been tested (so far) with a simulation of one million gamma rays of 1000 keV using only GRIFFIN (with 20 mm delrin). See also issue #40.
 
@@ -24,22 +24,24 @@ To setup the simulation package on a computer with GEANT4 already present, just 
 git clone https://github.com/GRIFFINCollaboration/detectorSimulations_v10.git
 `
 
-Then you'll need to get the files containing our NDA-protected parameters.
-To do this, register on gitlab.com, have your account added to the GRIFFINCollaboration (i.e. send an email to Vinzenz with your gitlab login name so that he can add you), and register your ssh-keys with gitlab.
-Then you can run the script SetupSuppressed.sh (in the detectorSimulation_v10 folder).
-This script can either be run as is, which will install the suppressed files in a sub-folder "suppressed" and create symbolic links in the src directory, or you can give it the path of the directory where you want the suppressed files installed (this directory has to be empty!).
+Then you'll need to get the key to decrypt the files containing our NDA-protected parameters. To do this, contact Vinzenz Bildstein or any of your collaborators that have the key. Once you have the key, you can run the command `git-crypt unlock <.key file>` to decrypt all suppressed files.
+The git-crypt program should be available on most linux systems via the package manager.
 
 ### Building
 
-The build process is pretty standard for a geant simulation; in a build directory (ie any clean new directory that isn't the source directory), do
+The build process is pretty standard for a geant simulation, do
 
 ```bash
-cmake path/to/detectorSimulations
-make clean
-make
+cmake -S path/to/detectorSimulations -B path/to/buildDirectory
+cmake --build path/to/buildDirectory
 ```
+optionally one can the use
+```
+cmake --install path/to/buildDirectory --prefix $HOME
+```
+to install the `Griffinv10` executable and the `RunAngularCorrelationSimulations` script for the user (both files get moved to $HOME/bin). Of course any other prefix other than $HOME can be used as well.
 
-Keep in mind that cmake does not regenerate all the files it uses every time it runs!  So if something changes and this build process suddenly fails, try deleting the build directory and starting over.
+Keep in mind that cmake does not automatically regenerate all the files it uses every time it runs! So if something changes and this build process suddenly fails, try re-running the above command with the `--fresh` option for the first command (the one with `-S` and `-B`), and `--clean-first` for the second command (the one with `--build`).
 
 ### Setup FAQ
 
