@@ -47,7 +47,6 @@
 #include "G4UIparameter.hh"
 #include "G4UIcmdWithADouble.hh"
 
-#include <string>
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 DetectorMessenger::DetectorMessenger(DetectorConstruction* Det)

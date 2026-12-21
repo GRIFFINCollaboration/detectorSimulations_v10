@@ -17,11 +17,8 @@
 
 #include "globals.hh"
 #include "G4MagneticField.hh"
-#include "G4ios.hh"
 
-#include <fstream>
 #include <vector>
-#include <cmath>
 
 class TabulatedMagneticField
 #ifndef STANDALONE

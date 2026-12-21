@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMANCILLARYBGO_HH
 #define DETECTIONSYSTEMANCILLARYBGO_HH
 
+#include <array>
+
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 #include "G4SubtractionSolid.hh"
 #include "G4IntersectionSolid.hh"
@@ -92,9 +94,9 @@ private:
    // private functions
    G4SubtractionSolid* BGOPiece() const;
    G4SubtractionSolid* VacuumPiece() const;
-   G4SubtractionSolid* AluminumCanPiece();
-   G4Tubs*             AluminumCanBackCover();
-   G4SubtractionSolid* HevimetPiece();
+   G4SubtractionSolid* AluminumCanPiece() const;
+   G4Tubs*             AluminumCanBackCover() const;
+   G4SubtractionSolid* HevimetPiece() const;
 
    G4int BuildBGOVolume();
    G4int BuildVacuumVolume();

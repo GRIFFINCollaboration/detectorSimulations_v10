@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMLANTHANUMBROMIDE_HH
 #define DETECTIONSYSTEMLANTHANUMBROMIDE_HH
 
+#include <array>
+
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 #include "G4Tubs.hh"
 #include "G4ThreeVector.hh"

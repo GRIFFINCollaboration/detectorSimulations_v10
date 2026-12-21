@@ -1,5 +1,4 @@
 #include "DetectorConstruction.hh"
-#include "DetectorMessenger.hh"
 
 #include "G4Material.hh"
 

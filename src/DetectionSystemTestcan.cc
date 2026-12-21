@@ -24,8 +24,6 @@
 
 #include "G4SystemOfUnits.hh"
 
-#include <string>
-
 DetectionSystemTestcan::DetectionSystemTestcan(G4double length, G4double radius)
    // can properties
    : fScintillatorLength(length), fScintillatorInnerRadius(0.0 * mm), fScintillatorOuterRadius(radius),

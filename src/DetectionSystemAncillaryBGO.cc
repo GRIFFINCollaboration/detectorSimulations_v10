@@ -463,7 +463,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::VacuumPiece() const
    return vacuumBlockWithBgoCutOut;
 }
 
-G4SubtractionSolid* DetectionSystemAncillaryBGO::AluminumCanPiece()
+G4SubtractionSolid* DetectionSystemAncillaryBGO::AluminumCanPiece() const
 {
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 120.0 * deg;
@@ -543,7 +543,7 @@ G4SubtractionSolid* DetectionSystemAncillaryBGO::AluminumCanPiece()
    return canBlockWithVacuumCutOut;
 }
 
-G4Tubs* DetectionSystemAncillaryBGO::AluminumCanBackCover()
+G4Tubs* DetectionSystemAncillaryBGO::AluminumCanBackCover() const
 {
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 120.0 * deg;
@@ -561,7 +561,7 @@ G4Tubs* DetectionSystemAncillaryBGO::AluminumCanBackCover()
    return canBlock;
 }
 
-G4SubtractionSolid* DetectionSystemAncillaryBGO::HevimetPiece()
+G4SubtractionSolid* DetectionSystemAncillaryBGO::HevimetPiece() const
 {   // this has been fix
    G4double startPhi = 0.0 * deg;
    G4double endPhi   = 120.0 * deg;

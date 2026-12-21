@@ -35,7 +35,6 @@
 #ifndef DETECTIONSYSTEM8PI_HH
 #define DETECTIONSYSTEM8PI_HH
 
-#include "DetectionSystem8pi.hh"
 #include "globals.hh"
 
 #include "G4AssemblyVolume.hh"

@@ -35,6 +35,8 @@
 #ifndef APPARATUSDESCANTSTRUCTURE_HH
 #define APPARATUSDESCANTSTRUCTURE_HH
 
+#include <array>
+
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 //#include "G4IntersectionSolid.hh"
 #include "G4VUserDetectorConstruction.hh"

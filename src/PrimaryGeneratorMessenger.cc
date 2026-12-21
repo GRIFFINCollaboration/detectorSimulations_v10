@@ -225,7 +225,7 @@ void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newVa
       return;
    }
    if(command == fAngularCorrelationCmd) {
-      fAction->SetAngularCorrelation(fAngularCorrelationCmd->GetNew3VectorValue(newValue));
+      fAction->SetAngularCorrelation(G4UIcmdWith3Vector::GetNew3VectorValue(newValue));
       return;
    }
    if(command == fKentuckyEnergyCmd) {

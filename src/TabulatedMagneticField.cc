@@ -4,6 +4,7 @@
 #include "G4ThreeVector.hh"
 
 #include <algorithm>   //for max_element
+#include <fstream>
 
 TabulatedMagneticField::TabulatedMagneticField(const char* filename, G4double zOffset, G4double zRotation)   //called in 'nonuniformfield'
    : fZoffset(zOffset), fZrotation(zRotation), fInvertX(false), fInvertY(false), fInvertZ(false)
@@ -54,7 +55,7 @@ TabulatedMagneticField::TabulatedMagneticField(const char* filename, G4double zO
    // Ignores other header information
    // The first line whose second character is '0' is considered to
    // be the last line of the header.
-   do {
+   do { // NOLINT(cppcoreguidelines-avoid-do-while)
       std::getline(file, line);
    } while(line[1] != '0');
 
@@ -82,9 +83,9 @@ TabulatedMagneticField::TabulatedMagneticField(const char* filename, G4double zO
             fYField[ix][iy][iz] = by * fieldUnit;
             fZField[ix][iy][iz] = bz * fieldUnit;
 
-            if(bx > fMaxbx) { fMaxbx = bx; }   // no unit as read-out in terminal
-            if(by > fMaxby) { fMaxby = by; }
-            if(bz > fMaxbz) { fMaxbz = bz; }
+            fMaxbx = std::max(bx, fMaxbx);   // no unit as read-out in terminal
+            fMaxby = std::max(by, fMaxby);
+            fMaxbz = std::max(bz, fMaxbz);
          }
       }
    }

@@ -1,3 +1,5 @@
+#include <array>
+
 #include "DetectorMessenger.hh"
 
 #include "G4Material.hh"

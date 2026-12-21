@@ -35,6 +35,8 @@
 #ifndef HISTOMANAGER_HH
 #define HISTOMANAGER_HH
 
+#include <array>
+
 #include "globals.hh"
 #include "G4RootAnalysisManager.hh"
 #include "g4hntools_defs.hh"
@@ -181,7 +183,7 @@ private:
    std::array<int16_t, 10>                 fAngleDistro;        //this variable will hold the histogran ID for various beam distribution histograms
 };
 
-enum HISTONAME {
+enum class HISTONAME : std::uint16_t {
    kNullName = 0,
    kAstatsParticleTypeInEachStep,
    kAstatsParticleTypeInEachEvent,

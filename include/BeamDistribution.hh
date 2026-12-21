@@ -2,12 +2,8 @@
 #define BEAMDISTRIBUTION_HH
 
 #include "globals.hh"
-#include "G4ios.hh"
 
-#include <fstream>
 #include <vector>
-#include <cmath>
-#include <string>
 
 class BeamDistribution {
 public:

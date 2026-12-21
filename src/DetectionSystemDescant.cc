@@ -26,8 +26,6 @@
 
 #include "G4SystemOfUnits.hh"
 
-#include <string>
-
 DetectionSystemDescant::DetectionSystemDescant(G4bool leadShield)
    // can properties
    : fCanLength(150.0 * mm), fCanThickness(1.5 * mm), fCanMaterial("G4_Al"), fLiquidMaterial("BC537"),
@@ -1696,7 +1694,7 @@ G4SubtractionSolid* DetectionSystemDescant::CanVolume(G4bool insideVol, G4double
 }
 
 // This method does the actual cutting of the surface.
-G4SubtractionSolid* DetectionSystemDescant::CutVolumeOnFourPoints(G4int idx, G4bool insideVol, G4double volumeLength, std::array<G4double, 6> detectorPhi, G4SubtractionSolid* volume, const G4ThreeVector& frontP1, const G4ThreeVector& frontP2)
+G4SubtractionSolid* DetectionSystemDescant::CutVolumeOnFourPoints(G4int idx, G4bool insideVol, G4double volumeLength, std::array<G4double, 6> detectorPhi, G4SubtractionSolid* volume, const G4ThreeVector& frontP1, const G4ThreeVector& frontP2) const
 {
    G4double maxZ     = 500.0 * mm;
    G4double theta    = 0;
