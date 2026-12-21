@@ -37,6 +37,8 @@
 #ifndef EVENTACTION_HH
 #define EVENTACTION_HH
 
+#include <array>
+
 #include "G4UserEventAction.hh"
 #include "globals.hh"
 #include "HistoManager.hh"

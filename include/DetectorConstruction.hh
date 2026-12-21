@@ -38,6 +38,7 @@
 #define DETECTORCONSTRUCTION_HH
 
 #include <unordered_map>
+#include <array>
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

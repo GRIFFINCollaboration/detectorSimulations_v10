@@ -1,5 +1,6 @@
 #include "Kentucky.hh"
 
+#include <algorithm>
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -62,7 +63,7 @@ bool Kentucky::Open(const char* fileName, bool tabulated)
          stream.str(line);
 
          fEnergy.push_back(0.);
-         fCoeff.emplace_back(std::vector<double>());
+         fCoeff.emplace_back();
 
          stream >> fEnergy.back();
          fEnergy.back() *= CLHEP::eV;   // ENDF is in eV
@@ -90,8 +91,8 @@ bool Kentucky::Open(const char* fileName, bool tabulated)
             stream.clear();
             stream.str(line.substr(25));
             fEnergy.push_back(0.);
-            fCosThCm.emplace_back(std::vector<double>());
-            fCoeff.emplace_back(std::vector<double>());
+            fCosThCm.emplace_back();
+            fCoeff.emplace_back();
             stream >> fEnergy.back();
             fEnergy.back() *= CLHEP::eV;   // ENDF is in eV
             if(fVerboseLevel > 3) {
@@ -294,12 +295,8 @@ void Kentucky::Energy(double val)
       if(fVerboseLevel > 0) {
          G4cout << __PRETTY_FUNCTION__ << " energy " << fBeamEnergy / CLHEP::keV << " keV out of range " << fEnergy[0] << " - " << fEnergy.back() << G4endl;   // NOLINT(cppcoreguidelines-pro-bounds-array-to-pointer-decay)
       }
-      if(fBeamEnergy < fEnergy[0]) {
-         fBeamEnergy = fEnergy[0];
-      }
-      if(fBeamEnergy > fEnergy.back()) {
-         fBeamEnergy = fEnergy.back();
-      }
+      fBeamEnergy = std::max(fBeamEnergy, fEnergy[0]);
+      fBeamEnergy = std::min(fBeamEnergy, fEnergy.back());
    }
    // calculate maximum cross section
    fMax = fCrossSectionFunction->GetMaximum(fMinimumTheta, fMaximumTheta);

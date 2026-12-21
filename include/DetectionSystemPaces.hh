@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMPACES_HH
 #define DETECTIONSYSTEMPACES_HH
 
+#include <array>
+
 #include "G4AssemblyVolume.hh"
 #include "G4LogicalVolume.hh"
 #include "globals.hh"

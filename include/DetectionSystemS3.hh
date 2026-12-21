@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMS3_HH
 #define DETECTIONSYSTEMS3_HH
 
+#include <array>
+
 #include "G4ThreeVector.hh"
 #include "G4Tubs.hh"
 #include "G4AssemblyVolume.hh"
@@ -95,7 +97,7 @@ private:
    G4int BuildInnerGuardRing();
    G4int BuildOuterGuardRing();
 
-   G4Tubs* BuildCrystal(G4int myRingID);
+   G4Tubs* BuildCrystal(G4int myRingID) const;
 };
 
 #endif

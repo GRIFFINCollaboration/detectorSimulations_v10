@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMGRIFFIN_HH
 #define DETECTIONSYSTEMGRIFFIN_HH
 
+#include <array>
+
 #include "G4SubtractionSolid.hh"
 #include "G4UnionSolid.hh"
 #include "G4AssemblyVolume.hh"

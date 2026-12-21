@@ -1,6 +1,7 @@
 #include "PhysicsUtilities.hh"
 
 #include <cmath>
+#include <array>
 #include "globals.hh"
 #include "G4SystemOfUnits.hh"
 

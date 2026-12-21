@@ -26,6 +26,7 @@
 #include "G4VisAttributes.hh"
 #include "G4Colour.hh"
 
+#include <algorithm>
 #include <cmath>
 
 #include "HistoManager.hh"
@@ -1781,7 +1782,7 @@ void ApparatusSpiceTargetChamber::PlaceXrayInsert(G4LogicalVolume* expHallLog)
    ShieldBack -= (fInsertEdgeZLength + fInsertCylZLength / 2);
 
    G4double ZPosition = CollimatorEnd;
-   if(ShieldBack < ZPosition) { ZPosition = ShieldBack; }
+   ZPosition = std::min(ShieldBack, ZPosition);
    G4ThreeVector move(0, 0, ZPosition);
 
    fXRayInsertPhys = new G4PVPlacement(new G4RotationMatrix(),   //rotation

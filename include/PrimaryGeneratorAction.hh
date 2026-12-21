@@ -38,6 +38,7 @@
 #define PRIMARYGENERATORACTION_HH
 
 #include <fstream>
+#include <array>
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -109,7 +110,7 @@ public:
    void PrepareBeamFile(const G4String&);
    void SetLayeredTargetBeamDistro(G4int layer);
 
-   void SetAngularCorrelation(G4ThreeVector num)
+   void SetAngularCorrelation(const G4ThreeVector& num)
    {
       fAngularCorrelation = static_cast<AcType>(num.x());
       fEnergyDraining     = num.y() * keV;
@@ -168,10 +169,10 @@ private:
    Kentucky* fKentucky{nullptr};
 
    // angular correlation settings
-   enum class AcType { Z0                   = 0,
-                       Z2                   = 2,
-                       Z4                   = 4,
-                       NoAngularCorrelation = 10 };
+   enum class AcType : std::uint8_t { Z0                   = 0,
+                                      Z2                   = 2,
+                                      Z4                   = 4,
+                                      NoAngularCorrelation = 10 };
    AcType   fAngularCorrelation{AcType::NoAngularCorrelation};
    G4double fEnergyFeeding{0.};
    G4double fEnergyDraining{0.};

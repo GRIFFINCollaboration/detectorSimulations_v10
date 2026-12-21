@@ -35,6 +35,8 @@
 #ifndef DETECTIONSYSTEMDESCANT_HH
 #define DETECTIONSYSTEMDESCANT_HH
 
+#include <array>
+
 #include "G4SystemOfUnits.hh"   // new version geant4.10 requires units
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
@@ -166,7 +168,7 @@ private:
    G4int BuildDetectorVolume();
 
    G4SubtractionSolid* CanVolume(G4bool insideVol, G4double volumeLength, std::array<std::array<G4double, 3>, 12> detector, std::array<G4double, 6> detectorPhi);
-   G4SubtractionSolid* CutVolumeOnFourPoints(G4int idx, G4bool insideVol, G4double volumeLength, std::array<G4double, 6> detectorPhi, G4SubtractionSolid* volume, const G4ThreeVector& frontP1, const G4ThreeVector& frontP2);
+   G4SubtractionSolid* CutVolumeOnFourPoints(G4int idx, G4bool insideVol, G4double volumeLength, std::array<G4double, 6> detectorPhi, G4SubtractionSolid* volume, const G4ThreeVector& frontP1, const G4ThreeVector& frontP2) const;
 
    G4ThreeVector GetDirectionXYZ(G4double theta, G4double phi);
 

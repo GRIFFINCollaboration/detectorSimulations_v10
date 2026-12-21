@@ -1,10 +1,6 @@
 #ifndef PHYSICS_UTILITIES_HH
 #define PHYSICS_UTILITIES_HH
 
-#include <cstdio>
-#include <iostream>
-#include <iomanip>
-
 namespace Physics {
 double bwe(int, int, int);
 

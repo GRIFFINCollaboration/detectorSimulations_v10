@@ -33,6 +33,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#include <cmath>
+
 #include "PrimaryGeneratorAction.hh"
 #include "PrimaryGeneratorMessenger.hh"   // for command-based data input
 
@@ -97,11 +99,13 @@ void PrimaryGeneratorAction::DebugFile(const std::string& file)
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
    if(fAngularCorrelation != AcType::NoAngularCorrelation) {
-      return GenerateAngularCorrelation(anEvent);
+      GenerateAngularCorrelation(anEvent);
+      return;
    }
 
    if(fKentucky != nullptr) {
-      return GenerateKentuckyPrimaries(anEvent);
+      GenerateKentuckyPrimaries(anEvent);
+      return;
    }
 
    //G4cout<<G4endl<<fParticleGun->GetParticleDefinition()->GetParticleName()<<G4endl;
@@ -492,9 +496,12 @@ void PrimaryGeneratorAction::GenerateAngularCorrelation(G4Event* anEvent)
    fParticleGun->SetParticleEnergy(fEnergyDraining);
    // quick and dirty method to get the distribution, i.e. select random theta, random y, check if y <= f(x)
    // all our functions are in the y-range of 0-2
-   G4double newTheta, tmpY, wTheta;
+   G4double newTheta = std::numeric_limits<G4double>::quiet_NaN();
+   G4double tmpY = std::numeric_limits<G4double>::quiet_NaN();
+   G4double wTheta = std::numeric_limits<G4double>::quiet_NaN();
    G4double newPhi = G4UniformRand() * 2. * M_PI * radian;
-   do {
+   // this will always evaluate at least once, since NaN > NaN returns false
+   while(tmpY > wTheta) {
       newTheta = G4UniformRand() * M_PI * radian;
       tmpY     = G4UniformRand() * 2.;
       wTheta   = 0.;
@@ -514,11 +521,11 @@ void PrimaryGeneratorAction::GenerateAngularCorrelation(G4Event* anEvent)
          wTheta = 1. + 1. / 8. * (35. * std::pow(std::cos(newTheta), 4) - 30. * std::pow(std::cos(newTheta), 2) + 3.);
          break;
       default:
-         std::cout << "Unknown angular correlation type " << static_cast<std::underlying_type<AcType>::type>(fAngularCorrelation) << ", only possible ones are " << static_cast<std::underlying_type<AcType>::type>(AcType::Z0) << ", " << static_cast<std::underlying_type<AcType>::type>(AcType::Z2) << ", and " << static_cast<std::underlying_type<AcType>::type>(AcType::Z4) << std::endl;
+         std::cout << "Unknown angular correlation type " << static_cast<std::underlying_type_t<AcType>>(fAngularCorrelation) << ", only possible ones are " << static_cast<std::underlying_type_t<AcType>>(AcType::Z0) << ", " << static_cast<std::underlying_type_t<AcType>>(AcType::Z2) << ", and " << static_cast<std::underlying_type_t<AcType>>(AcType::Z4) << std::endl;
          exit(1);
       }
       wTheta *= std::sin(newTheta);
-   } while(tmpY > wTheta);
+   }
    // we use that theta to define a new direction, then we rotate it with the old theta and phi
    G4ThreeVector direction2(std::sin(newTheta) * std::cos(newPhi), std::sin(newTheta) * std::sin(newPhi), std::cos(newTheta));
    direction2.rotateY(direction1.theta());

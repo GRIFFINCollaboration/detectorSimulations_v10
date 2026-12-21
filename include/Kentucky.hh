@@ -25,10 +25,10 @@
 
 class Kentucky {
 public:
-   enum class EReaction { kPT,
-                          kDT,
-                          kDD,
-                          kUndefined };
+   enum class EReaction : std::uint8_t { kPT,
+                                         kDT,
+                                         kDD,
+                                         kUndefined };
 
    Kentucky(const G4double& minimumPhi, const G4double& maximumPhi, const G4double& minimumTheta, const G4double& maximumTheta);
    ~Kentucky() { delete fCrossSectionFunction; };

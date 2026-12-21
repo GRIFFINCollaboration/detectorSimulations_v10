@@ -965,11 +965,11 @@ void DetectionSystemGriffin::ConstructDetector()
    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
    /* now we add the corner tubes which extend the rounded corners to the back of the can
-	 *
-	 * This is extremely similar to the previous loop but they are not exactly the same. While it would be
-	 * possible to consolidate them into one, they would only share the rotation variables, so it
-	 * might not be a huge benefit.
-	 */
+    *
+    * This is extremely similar to the previous loop but they are not exactly the same. While it would be
+    * possible to consolidate them into one, they would only share the rotation variables, so it
+    * might not be a huge benefit.
+    */
 
    std::array<G4Tubs*, 4> tubeLocation;
 

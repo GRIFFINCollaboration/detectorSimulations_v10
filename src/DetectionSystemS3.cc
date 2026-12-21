@@ -209,7 +209,7 @@ G4int DetectionSystemS3::BuildOuterGuardRing()
 // Build one segment of S3
 // the geometry depends on the distance from the center
 ///////////////////////////////////////////////////////
-G4Tubs* DetectionSystemS3::BuildCrystal(G4int RingID)
+G4Tubs* DetectionSystemS3::BuildCrystal(G4int RingID) const
 {
    // define angle, length, thickness, and inner and outer diameter
    // of silicon detector segment

@@ -39,7 +39,6 @@
 #include "RunAction.hh"
 
 #include <iostream>
-#include <fstream>
 
 #include "G4Event.hh"
 
@@ -48,7 +47,7 @@
 EventAction::EventAction(RunAction* run, HistoManager* hist)
    : fRunAction(run),
      fHistoManager(hist),
-     fPrintModulo(1000), fNumberOfHits(0), fNumberOfSteps(0)
+     fPrintModulo(10000), fNumberOfHits(0), fNumberOfSteps(0)
 {
 }
 
